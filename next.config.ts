@@ -4,6 +4,10 @@ import type { NextConfig } from "next";
 // Only the paths listed for this site are sent here; everything else stays on the current Replit app.
 const config: NextConfig = {
   images: { unoptimized: true },
+  // Study Destination is merged into the Country Map, whose best-fit finder does the same job.
+  async redirects() {
+    return [{ source: "/study-destination", destination: "/where-to-study", permanent: true }];
+  },
   async rewrites() {
     return {
       beforeFiles: [],
