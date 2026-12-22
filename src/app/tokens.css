@@ -1,0 +1,45 @@
+/* Copied from lurnable-2027 apps/web/src/app/globals.css. Do not edit here: change it there, then copy.
+   `npm run check:tokens` fails in CI when the two drift. */
+:root {
+  --ink: #1e174d;
+  --ink-soft: #4a4470;
+  --red: #ff2d2d;
+  --lime: #c8f560;
+  --lavender: #e9e4ff;
+  --paper: #ffffff; /* white page (design reset, Dec 2026); the old lavender tint is --paper-tint */
+  --paper-tint: #f7f6fb;
+  --card: #ffffff;
+  --line: #e3e0ef;
+
+  /* Brand accents (founder, 19 Dec 2026): the logo navy, red and lime stay the core; coral, gold and
+     indigo from the brand palette are the accents, used sparingly so screens stay calm.
+     Use the -ink variants for small text on white (they pass WCAG AA); the plain ones for fills,
+     large text and lines. One lime and one red only. */
+  --indigo: #6366f1;
+  --indigo-ink: #4f46e5;
+  --indigo-tint: #eef0fe;
+  --coral: #e8473f;
+  --coral-ink: #c2352e;
+  --coral-tint: #fdeceb;
+  --gold: #c9a352;
+  --gold-ink: #8a6a1f;
+  --gold-tint: #faf4e6;
+  --lime-tint: #effcd2;
+  --lime-ink: #3d5a00; /* text on lime tints (passes AA) */
+  --gold-soft: #efdcaa; /* large gold panels: lighter, so navy text stays crisp */
+
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Figtree Variable", system-ui, sans-serif;
+
+  /* The only type sizes (docs/design-reset.md). Nothing anyone reads goes below --fs-small. */
+  --fs-label: 0.875rem;   /* 14px: uppercase labels, badges, counts */
+  --fs-small: 0.9375rem;  /* 15px: secondary text */
+  --fs-body: 1rem;        /* 16px */
+  --fs-lead: 1.125rem;    /* 18px */
+  --fs-title: 1.5rem;     /* 24px */
+  --fs-heading: 2rem;     /* 32px */
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --gutter: 16px;
+}
