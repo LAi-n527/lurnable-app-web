@@ -10,7 +10,7 @@ const fmt = (gbp, cur) => { const r = RATES[cur]; const dec = (gbp % 1) && cur !
 const regions = REG.map(([c,l]) => ({ label: l, pick: () => this.setState({ cur: c }), style: (this.state.cur === c) ? 'border:1.5px solid #1e174d;background:#1e174d;color:#fff;border-radius:99px;padding:6px 12px;font:800 13px Figtree,sans-serif;cursor:pointer' : 'border:1.5px solid #e2dff2;background:#fff;color:#1e174d;border-radius:99px;padding:6px 12px;font:700 13px Figtree,sans-serif;cursor:pointer' }));
 const cur = this.state.cur;
 const curNote = cur === 'GBP' ? 'Prices in GBP' : 'Approx. in Your Currency · Charged in GBP';
-const p = { one: fmt(49.99,cur), full: fmt(99,cur), poly: fmt(1500,cur), ucp: fmt(950,cur), uep1: fmt(2000,cur), uep2: fmt(1500,cur) };
+const p = { one: fmt(49,cur), full: fmt(99,cur), poly: fmt(1500,cur), ucp: fmt(950,cur), uep1: fmt(2000,cur), uep2: fmt(1500,cur) };
 const S = [
  { label:'Exploring, With No Clear Direction Yet', title:'Polymaths', why:'Let Them Try Real Problems Across Subjects &amp; Industries, &amp; Build Skills, Before Choosing Anything.'.replace(/&amp;/g,'&'), tags:['Ages 12+',p.poly+' a Year'], cta:'About Polymaths', cta2:'Book a Free Consultation' },
  { label:'Choosing Subjects or a Career Direction', title:'Career Assessment + UCP', why:'Start With a Career Assessment to See Which Fields Suit Them, Then Narrow It Down With an Advisor in UCP.', tags:['Ages 13+','From '+p.one,'UCP '+p.ucp], cta:'Explore Career Assessments', cta2:'About UCP' },

@@ -10,7 +10,7 @@ const fmt = (gbp, cur) => { const r = RATES[cur]; const dec = (gbp % 1) && cur !
 const regions = REG.map(([c,l]) => ({ label: l, pick: () => this.setState({ cur: c }), style: (this.state.cur === c) ? 'border:1.5px solid #1e174d;background:#1e174d;color:#fff;border-radius:99px;padding:6px 12px;font:800 13px Figtree,sans-serif;cursor:pointer' : 'border:1.5px solid #e2dff2;background:#fff;color:#1e174d;border-radius:99px;padding:6px 12px;font:700 13px Figtree,sans-serif;cursor:pointer' }));
 const cur = this.state.cur;
 const curNote = cur === 'GBP' ? 'Prices in GBP' : 'Approx. in Your Currency · Charged in GBP';
-const p = { one: fmt(49.99,cur), full: fmt(99,cur) };
+const p = { one: fmt(49,cur), full: fmt(99,cur) };
 return { regions, curNote, p };
 }
 }

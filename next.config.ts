@@ -6,7 +6,11 @@ const config: NextConfig = {
   images: { unoptimized: true },
   // Study Destination is merged into the Country Map, whose best-fit finder does the same job.
   async redirects() {
-    return [{ source: "/study-destination", destination: "/where-to-study", permanent: true }];
+    return [
+      { source: "/study-destination", destination: "/where-to-study", permanent: true },
+      // Career ROI is merged into University ROI ("Is My Degree Worth It?").
+      { source: "/career-roi", destination: "/university-roi", permanent: true },
+    ];
   },
   async rewrites() {
     return {

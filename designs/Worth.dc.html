@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicine Application Planner · Free Tools · Lurnable.app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1e174d;text-decoration:none}a:hover{opacity:.85}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;color:#1e174d;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;box-sizing:border-box}
+.cmp{border-collapse:separate;border-spacing:0;overflow:clip}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="font-family:Figtree,system-ui,sans-serif;color:#4a4470;background:#fff;width:100%">
+
+<header id="top" style="background:#1e174d">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="#" style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 300 300" role="img" aria-label="Lurnable" style="border-radius:9px;flex:none"><rect width="300" height="300" fill="#2b2366"/><g fill="#fe0000"><path d="M111 23.5H179.5L127.5 223H58Z"/><path d="M171.5 153H241.5L224.5 219C219.5 238 208 254 192 264C177 272 160 275 142.5 276L140 251.2C155 249 166 243 173 235C176.5 231 178.8 227 179.5 223.4H152.5Z"/></g></svg><span style="font:800 21px Figtree,sans-serif;color:#fff">Lurnable</span></a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px;font-weight:600">
+<a href="#assess" style="color:#fff">Career Assessments</a>
+<a href="#advisory" style="color:#fff">Advisory Programmes</a>
+<a href="#results" style="color:#fff">Impact &amp; Outcomes</a>
+<a href="#" style="color:#c8f560">Free Tools</a>
+<a href="#" style="color:#c9c3ec">Sign In</a>
+<a href="#" style="background:#c8f560;color:#1e174d;padding:10px 16px;border-radius:10px;font-weight:800">Book a Free Consultation</a>
+</nav>
+</div>
+
+<div class="wrap" style="padding-top:30px;padding-bottom:44px">
+<div style="font-size:14px;color:#c9c3ec"><a href="/games" style="color:#c9c3ec">Free Tools</a> › <a href="/games" style="color:#c9c3ec">Money</a> › <span style="color:#fff">University ROI</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:14px">
+<div style="flex:1 1 560px;min-width:0"><h1 style="color:#fff;font-size:50px;line-height:1.06;font-weight:800">University ROI: <span style="color:#c8f560">Is My Degree Worth It?</span></h1>
+<p style="color:#c9c3ec;font-size:18px;margin:12px 0 0;max-width:620px">Real Graduate Earnings by Subject, the Cost of the Course &amp; What You'd Repay.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="background:#c8f560;color:#1e174d;font-size:13px;font-weight:800;border-radius:99px;padding:7px 12px">Free · No Sign-Up</span><span style="border:1px solid #3a3270;color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:7px 12px">Official UK Figures</span><span style="border:1px solid #3a3270;color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:7px 12px">Checked {{ checked }}</span></div>
+</div>
+</div>
+</header>
+
+<section class="wrap" style="padding-top:36px">
+<div style="background:#fef6e1;border-radius:14px;padding:12px 16px;font-size:14px;color:#1e174d"><b>Good to Know:</b> Typical UK Figures, Not a Prediction for You.</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:14px">
+<div style="flex:1 1 360px;min-width:0;border:1.5px solid #eeecf6;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div><div style="font-size:14px;font-weight:800;color:#4f46e5">Step 1</div><h2 style="font-size:26px;font-weight:800;margin-top:4px">Your Course</h2></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#1e174d">Subject<select onChange="{{ pickSubject }}" value="{{ subject }}" style="border:1.5px solid #e2dff2;border-radius:12px;padding:12px;font:500 15px Figtree,sans-serif;background:#fff;color:#1e174d;width:100%"><sc-for list="{{ options }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#1e174d">Course Length<div style="display:flex;gap:8px"><sc-for list="{{ lengths }}" as="y"><button type="button" onClick="{{ y.pick }}" style="{{ y.style }}">{{ y.label }}</button></sc-for></div></div>
+</div>
+<div style="flex:1.4 1 460px;min-width:0;background:#f7f6fc;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:14px;font-weight:800;color:#3d5a00">Step 2 · Your Snapshot</div>
+<h2 style="font-size:26px;font-weight:800">{{ s.title }}</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><sc-for list="{{ s.stats }}" as="t"><div style="background:#fff;border-radius:14px;padding:14px"><div style="font:800 26px 'Bricolage Grotesque',sans-serif;color:#1e174d">{{ t.value }}</div><div style="font-size:13px;font-weight:700;color:#1e174d">{{ t.label }}</div><div style="font-size:12px;color:#6b6690;margin-top:2px">{{ t.note }}</div></div></sc-for></div>
+<div style="background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:14px;font-weight:800;color:#1e174d">Earnings 5 Years After Graduating</div>
+<sc-for list="{{ s.bars }}" as="b"><div style="display:grid;grid-template-columns:minmax(0,130px) 1fr auto;gap:10px;align-items:center;font-size:14px;color:#1e174d"><span style="font-weight:700">{{ b.label }}</span><span style="height:12px;border-radius:99px;background:#eeecf6;overflow:hidden"><span style="{{ b.bar }}"></span></span><b>{{ b.value }}</b></div></sc-for>
+</div>
+<p style="font-size:12px;margin:0;color:#6b6690">{{ source }}</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:40px">
+<div style="font-size:14px;font-weight:800;color:#b42318">Your Next Step</div><h2 style="font-size:34px;font-weight:800;margin-top:6px">Turn Your Plan Into a Stronger Application</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:18px">
+<div style="flex:1 1 320px;min-width:0;border:1.5px solid #eeecf6;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:800;color:#4f46e5">Free · Next Tool</div><h3 style="font-size:22px">Student Finance</h3><p style="font-size:15px;margin:0">What You Can Borrow for Fees &amp; Living.</p><a href="/student-finance-calculator" style="margin-top:auto;font-weight:800;color:#1e174d">Open the Calculator →</a></div>
+<div style="flex:1.4 1 460px;min-width:0;background:#fdeceb;border-radius:20px;padding:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+<div style="flex:1 1 300px;min-width:0"><div style="font-size:14px;font-weight:800;color:#b42318">Advisory Programme · UCP</div><h3 style="font-size:24px;margin-top:4px">Pick the Subject That Fits, Not Just the Salary.</h3><p style="font-size:15px;margin:8px 0 0;color:#1e174d">UCP Helps You Choose Subjects &amp; Careers With an Advisor.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><a href="#" style="background:#1e174d;color:#fff;padding:13px 18px;border-radius:12px;font-weight:800;text-align:center">About UCP</a><a href="#" style="background:#fff;color:#1e174d;padding:12px 18px;border-radius:12px;font-weight:800;text-align:center">Book a Free Consultation</a></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:40px">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between"><div><div style="font-size:14px;font-weight:800;color:#3d5a00">Related Free Tools</div><h2 style="font-size:30px;font-weight:800;margin-top:6px">You Might Also Find Useful</h2></div><a href="#" style="font-weight:800;color:#4f46e5">All Free Tools →</a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px">
+<a href="/subject-builder" style="background:#eef0ff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;min-height:86px"><span style="font:800 17px 'Bricolage Grotesque',sans-serif;color:#1e174d">Subject Builder</span><span style="font-size:13px;color:#1e174d;opacity:.85">Subjects to Degrees →</span></a><a href="/cost-of-living" style="background:#effcd2;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;min-height:86px"><span style="font:800 17px 'Bricolage Grotesque',sans-serif;color:#1e174d">Cost of Living</span><span style="font-size:13px;color:#1e174d;opacity:.85">City by City →</span></a><a href="/freedom-number" style="background:#fef6e1;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;min-height:86px"><span style="font:800 17px 'Bricolage Grotesque',sans-serif;color:#1e174d">Freedom Number</span><span style="font-size:13px;color:#1e174d;opacity:.85">Plan Your Money Goals →</span></a><a href="/career-assessments" style="background:#1e174d;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px;min-height:86px"><span style="font:800 17px 'Bricolage Grotesque',sans-serif;color:#fff">Find Careers That Fit Me</span><span style="font-size:13px;color:#fff;opacity:.85">Lurnable Atlas · Opening Soon →</span></a>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:40px">
+<div style="display:flex;flex-wrap:wrap;gap:28px">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px"><div><div style="font-size:14px;font-weight:800;color:#4f46e5">About This Tool</div><h2 style="font-size:30px;font-weight:800;margin-top:6px">How It Works</h2></div><div style="background:#effcd2;border-radius:20px;padding:22px;display:flex;gap:14px;align-items:flex-start"><img src="/_blob/f83f0f5abc06ad4a59c375a564fd4eb3" alt="Atri, Lurnable's AI coach" style="width:64px;height:auto;flex:none"><div><div style="font:800 19px 'Bricolage Grotesque',sans-serif;color:#1e174d">Still Have a Question?</div><p style="font-size:14px;margin:4px 0 12px;color:#1e174d">Ask Atri Any Time, or Message Our Team on WhatsApp. Real Answers, No Sales Pressure.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><a href="#" style="background:#1e174d;color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;font-size:14px">Ask Atri</a><a href="#" style="background:#fff;color:#1e174d;padding:10px 14px;border-radius:10px;font-weight:800;font-size:14px">WhatsApp Us</a></div></div></div></div>
+<div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px"><details style="border:1.5px solid #eeecf6;border-radius:14px;padding:14px 16px" open><summary style="font-weight:800;color:#1e174d">Where Do the Earnings Come From?</summary><p style="font-size:15px;margin:8px 0 0">Government Records of Real Graduates: the Middle Earner, 5 Years After Their First Degree.</p></details><details style="border:1.5px solid #eeecf6;border-radius:14px;padding:14px 16px"><summary style="font-weight:800;color:#1e174d">Will I Earn This?</summary><p style="font-size:15px;margin:8px 0 0">Not Necessarily. Half Earned More &amp; Half Less. University, Region &amp; Job All Matter.</p></details><details style="border:1.5px solid #eeecf6;border-radius:14px;padding:14px 16px"><summary style="font-weight:800;color:#1e174d">How Is the Repayment Worked Out?</summary><p style="font-size:15px;margin:8px 0 0">9% of Income Over £25,000 a Year, on the Current Student Loan Plan.</p></details><details style="border:1.5px solid #eeecf6;border-radius:14px;padding:14px 16px"><summary style="font-weight:800;color:#1e174d">Why UK Only?</summary><p style="font-size:15px;margin:8px 0 0">We Only Show Official Figures. Other Countries Are Coming.</p></details><details style="border:1.5px solid #eeecf6;border-radius:14px;padding:14px 16px"><summary style="font-weight:800;color:#1e174d">Where Is Career ROI?</summary><p style="font-size:15px;margin:8px 0 0">It's Now Part of This Tool.</p></details></div></div>
+</section>
+
+<section class="wrap" style="padding-top:44px;padding-bottom:52px">
+<div style="background:#f3d68a;border-radius:24px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px">
+<div style="flex:1 1 380px;min-width:0"><h2 style="font-size:30px">Weighing Up a Degree?</h2><p style="font-size:15px;margin:6px 0 0;color:#1e174d">Talk It Through With Us, Free. We'll Help You Plan Your Next Steps.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="#" style="background:#1e174d;color:#fff;padding:14px 20px;border-radius:12px;font-weight:800">Book a Free Consultation</a><a href="#" style="background:#fff;padding:14px 20px;border-radius:12px;font-weight:800">WhatsApp Us</a><a href="#" style="background:#fff;padding:14px 20px;border-radius:12px;font-weight:800">Ask Atri</a></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:26px">
+<span style="font-size:13px;font-weight:800;color:#4a4470">Supported By</span>
+<img src="/_blob/1eac24329f974530db79ddb694ae4d7f" alt="Innovate UK" style="height:30px"><img src="/_blob/632a1677a6bae8cfc602fc50f9b470b8" alt="UCL EDUCATE" style="height:26px"><img src="/_blob/a52e793985073cf1984d2efa9442ceb3" alt="SETsquared Partnership" style="height:30px"><img src="/_blob/e2972b28730707411e33542efa1cb8ed" alt="NatWest Accelerator" style="height:30px"><img src="/_blob/0cd53891dab88bd9d89ade0d1c3e295b" alt="EDUCATE Ventures Research" style="height:26px">
+</div>
+</section>
+
+<footer style="background:#1e174d;color:#c9c3ec">
+<div class="wrap" style="padding-top:40px;padding-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;font-size:14px">
+<div><div style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 300 300" role="img" aria-label="Lurnable" style="border-radius:8px;flex:none"><rect width="300" height="300" fill="#2b2366"/><g fill="#fe0000"><path d="M111 23.5H179.5L127.5 223H58Z"/><path d="M171.5 153H241.5L224.5 219C219.5 238 208 254 192 264C177 272 160 275 142.5 276L140 251.2C155 249 166 243 173 235C176.5 231 178.8 227 179.5 223.4H152.5Z"/></g></svg><span style="font:800 19px Figtree,sans-serif;color:#fff">Lurnable</span></div><p style="margin:10px 0 0">Decision Intelligence for Education &amp; Careers</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Career Assessments</div><a href="#" style="color:#fff">Lurnable Atlas</a><a href="#" style="color:#fff">Compare Prices</a><a href="#" style="color:#fff">Join the Waitlist</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Advisory Programmes</div><a href="#" style="color:#fff">Polymaths</a><a href="#" style="color:#fff">UCP</a><a href="#" style="color:#fff">UEP</a><a href="#" style="color:#fff">Impact &amp; Outcomes</a><a href="#" style="color:#fff">Lurnable for Good</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Free Tools</div><a href="#" style="color:#fff">Careers &amp; Subjects</a><a href="#" style="color:#fff">Universities</a><a href="#" style="color:#fff">Oxford &amp; Cambridge</a><a href="#" style="color:#fff">Medicine</a><a href="#" style="color:#fff">Data &amp; Guides</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Lurnable</div><a href="#" style="color:#fff">About</a><a href="#" style="color:#fff">Meet Atri</a><a href="#" style="color:#fff">Contact</a><a href="#" style="color:#fff">Clued</a><a href="#" style="color:#fff">Linkuble</a></div>
+</div>
+<div class="wrap" style="border-top:1px solid #3a3270;padding-top:16px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px"><span>© 2026 Lurnable Ltd · UKPRN 10089493</span><span style="display:flex;gap:18px"><a href="#" style="color:#c9c3ec">Privacy</a><a href="#" style="color:#c9c3ec">Terms</a><a href="#" style="color:#c9c3ec">Cookies</a></span></div>
+</footer>
+<a href="#top" aria-label="Back to Top" style="position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;background:#c8f560;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(30,23,77,.25);z-index:50"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="#1e174d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2398}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { subject: 'Computer Science', years: 3 }; }
+renderVals() {
+const D = [{"n": "Accounting", "m": 37700, "e": 87.5}, {"n": "Adult Nursing", "m": 35900, "e": 94.2}, {"n": "Aeronautical & Aerospace Engineering", "m": 43200, "e": 89.6}, {"n": "Anatomy, Physiology & Pathology", "m": 40600, "e": 91.1}, {"n": "Architecture", "m": 31100, "e": 86.7}, {"n": "Art", "m": 23800, "e": 82.0}, {"n": "Biology", "m": 34000, "e": 89.3}, {"n": "Biomedical Sciences", "m": 42500, "e": 90.4}, {"n": "Building", "m": 49000, "e": 88.8}, {"n": "Business Studies", "m": 34800, "e": 83.7}, {"n": "Chemical, Process & Energy Engineering", "m": 47600, "e": 89.3}, {"n": "Chemistry", "m": 38100, "e": 91.7}, {"n": "Civil Engineering", "m": 41400, "e": 88.3}, {"n": "Classics", "m": 33300, "e": 88.8}, {"n": "Computer Games & Animation", "m": 31100, "e": 81.9}, {"n": "Computer Science", "m": 41700, "e": 86.5}, {"n": "Creative Writing", "m": 25300, "e": 82.0}, {"n": "Dentistry", "m": 59900, "e": 94.2}, {"n": "Design Studies", "m": 28200, "e": 86.0}, {"n": "Drama", "m": 25600, "e": 88.7}, {"n": "Economics", "m": 51200, "e": 87.9}, {"n": "Education", "m": 26700, "e": 88.8}, {"n": "Electrical & Electronic Engineering", "m": 44600, "e": 89.4}, {"n": "English Literature", "m": 30400, "e": 88.1}, {"n": "Film & Photography", "m": 26400, "e": 84.7}, {"n": "Finance", "m": 40300, "e": 87.4}, {"n": "French Studies", "m": 35900, "e": 86.9}, {"n": "Geography (Human)", "m": 37000, "e": 90.9}, {"n": "Geography (Physical)", "m": 34800, "e": 91.5}, {"n": "History", "m": 33000, "e": 89.5}, {"n": "Journalism", "m": 29600, "e": 88.3}, {"n": "Law", "m": 33300, "e": 87.5}, {"n": "Management Studies", "m": 38100, "e": 85.7}, {"n": "Marketing", "m": 34800, "e": 86.8}, {"n": "Mathematics", "m": 43600, "e": 88.9}, {"n": "Mechanical Engineering", "m": 43600, "e": 89.5}, {"n": "Media Studies", "m": 27400, "e": 85.5}, {"n": "Medicine", "m": 56400, "e": 92.2}, {"n": "Mental Health Nursing", "m": 40300, "e": 92.3}, {"n": "Midwifery", "m": 37700, "e": 94.5}, {"n": "Music", "m": 25600, "e": 86.5}, {"n": "Pharmacy", "m": 43900, "e": 91.4}, {"n": "Philosophy", "m": 34000, "e": 86.4}, {"n": "Physics", "m": 43900, "e": 89.7}, {"n": "Physiotherapy", "m": 36600, "e": 93.2}, {"n": "Politics", "m": 37000, "e": 86.0}, {"n": "Psychology", "m": 29600, "e": 89.5}, {"n": "Social Work", "m": 32900, "e": 91.4}, {"n": "Sociology", "m": 29600, "e": 88.5}, {"n": "Software Engineering", "m": 44700, "e": 87.6}, {"n": "Sport & Exercise Sciences", "m": 30700, "e": 91.0}, {"n": "Statistics", "m": 48300, "e": 91.4}, {"n": "Teacher Training", "m": 34400, "e": 91.7}, {"n": "Veterinary Medicine", "m": 45400, "e": 95.4}, {"n": "Zoology", "m": 25600, "e": 90.4}];
+const ALL = 33300, FEE = 9790, THRESH = 25000, CHECKED = '22 Dec 2026';
+const st = this.state;
+const r = D.find(x => x.n === st.subject) || D[0];
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+const on = 'flex:1;border:1.5px solid #1e174d;background:#1e174d;color:#fff;border-radius:12px;padding:10px 0;font:800 15px Figtree,sans-serif;cursor:pointer';
+const off = 'flex:1;border:1.5px solid #e2dff2;background:#fff;color:#1e174d;border-radius:12px;padding:10px 0;font:700 15px Figtree,sans-serif;cursor:pointer';
+const lengths = [3,4,5,6].map(y => ({ label: y + ' Years', style: st.years === y ? on : off, pick: () => this.setState({ years: y }) }));
+const repay = Math.max(0, (r.m - THRESH) * 0.09 / 12);
+const max = Math.max(r.m, ALL);
+const bar = (v, c) => 'display:block;height:100%;border-radius:99px;background:' + c + ';width:' + Math.round(100 * v / max) + '%';
+const s = { title: r.n,
+  stats: [
+    { value: gbp(r.m), label: 'Typical Earnings', note: '5 Years After Graduating' },
+    { value: r.e.toFixed(0) + '%', label: 'In Work or Study', note: '5 Years After Graduating' },
+    { value: gbp(FEE * st.years), label: 'Tuition Fees', note: st.years + ' Years at ' + gbp(FEE) },
+    { value: gbp(repay) + '/mo', label: 'Loan Repayment', note: 'At Typical Earnings' } ],
+  bars: [ { label: r.n, value: gbp(r.m), bar: bar(r.m, '#4f46e5') }, { label: 'All Subjects', value: gbp(ALL), bar: bar(ALL, '#c9c3ec') } ] };
+return { checked: CHECKED, options: D.map(x => ({ v: x.n, l: x.n })), subject: st.subject, lengths, s,
+  pickSubject: (e) => this.setState({ subject: e.target.value }),
+  source: 'Sources: Department for Education, Graduate Labour Market Outcomes (2023–24 Tax Year); GOV.UK Student Finance 2026–27 & Loan Repayment. Checked ' + CHECKED + '.' };
+}
+}
+</script>
+</body>
+</html>
