@@ -28,7 +28,7 @@ const LINKS: Record<string, string> = {
  "ucp": "/ucp",
  "uep": "/uep",
  "lurnable atlas": "/career-assessments",
- "compare prices": "/career-assessments#prices",
+ "compare prices": "/career-assessments#price",
  "careers & subjects": "/games",
  "universities": "/games",
  "oxford & cambridge": "/oxford-college-selector",
