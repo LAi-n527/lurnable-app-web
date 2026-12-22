@@ -20,45 +20,45 @@ if (isOx) {
   const r = D.ox.find(x => x[0] === st.ox) || D.ox[0];
   offer = r[4];
   snap = { title: r[0] + ' at Oxford', offer: r[4],
-    stats: [{ value: r[2] + '%', label: 'Successful', note: 'Share of Applicants Offered a Place' }, { value: r[1] + '%', label: 'Interviewed', note: 'Share of Applicants Shortlisted' }, { value: String(r[3]), label: 'Students a Year', note: 'Average Intake' }],
-    source: 'Source: University of Oxford, Official Course Page (3-Year Average, 2023–25). Last Checked ' + CHECKED + '.',
+    stats: [{ value: r[2] + '%', label: 'Successful', note: '2023–25 Average' }, { value: r[1] + '%', label: 'Interviewed', note: '2023–25 Average' }, { value: String(r[3]), label: 'Students a Year', note: 'Average Intake' }],
+    source: 'Source: University of Oxford Course Page · Checked ' + CHECKED,
     url: 'https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/' + r[5] };
-  col = { title: 'Oxford Doesn\u2019t Publish Offers by College & Subject', hasTable: false,
-    intro: 'Oxford Publishes Its Figures by Course and, Separately, by College, Not the Two Together. So We Don\u2019t Show a College Ranking for ' + r[0] + ', & We Don\u2019t Estimate One.',
+  col = { title: 'No College-by-Subject Figures From Oxford', hasTable: false,
+    intro: 'Oxford Doesn\u2019t Publish Them, So We Don\u2019t Rank or Estimate Colleges for ' + r[0] + '.',
     rows: [],
     notes: [
-      { bg: '#eef0ff', title: 'Choosing a College', text: 'Pick a College That Offers Your Course &, Ideally, One Whose Size, Location & Accommodation Suit You. You Can Also Make an Open Application & Let Oxford Choose.' },
-      { bg: '#effcd2', title: 'Shortlisted Applicants Are Shared', text: 'If You\u2019re Shortlisted, Other Colleges Can Interview You & Offer You a Place, So Your First Choice Isn\u2019t Your Only Chance.' },
-      { bg: '#fef6e1', title: 'What Decides an Offer', text: 'Your Grades, Any Admissions Test, Written Work Where Required, Your Interview & Your School Reference, Looked at Together.' } ],
+      { bg: '#eef0ff', title: 'Choose a College', text: 'Any College That Offers Your Course, or an Open Application.' },
+      { bg: '#effcd2', title: 'You Can Be Reallocated', text: 'If Shortlisted, Other Colleges Can Interview & Offer You a Place.' },
+      { bg: '#fef6e1', title: 'What Decides an Offer', text: 'Grades, Tests, Written Work, Interview & Reference, Together.' } ],
     links: [{ label: 'Oxford Admissions Statistics', href: 'https://www.ox.ac.uk/about/facts-and-figures/admissions-statistics/undergraduate-students' }, { label: r[0] + ' Course Page', href: snap.url }],
-    source: 'Last Checked ' + CHECKED + '.' };
+    source: 'Checked ' + CHECKED };
 } else {
   const r = D.camAll.find(x => x[0] === st.cam) || D.camAll[0];
   const o = D.camOffer[r[0]];
   offer = o ? o[0] : '';
   snap = { title: r[0] + ' at Cambridge', offer: o ? o[0] : 'See the Course Page',
-    stats: [{ value: pct(r[1], r[2]), label: 'Offer Rate', note: 'Offers ÷ Applications' }, { value: r[1].toLocaleString('en-GB'), label: 'Applications', note: '2025 Cycle' }, { value: String(r[2]), label: 'Offers', note: '2025 Cycle' }],
-    source: 'Source: University of Cambridge, Undergraduate Admissions Statistics, 2025 Cycle (Published May 2026)' + (o ? '. Minimum Offer From the Official Course Page' : '') + '. Last Checked ' + CHECKED + '.',
+    stats: [{ value: pct(r[1], r[2]), label: 'Offer Rate', note: '2025 Cycle' }, { value: r[1].toLocaleString('en-GB'), label: 'Applications', note: '2025 Cycle' }, { value: String(r[2]), label: 'Offers', note: '2025 Cycle' }],
+    source: 'Source: University of Cambridge Admissions Statistics, 2025 Cycle · Checked ' + CHECKED,
     url: o ? 'https://www.undergraduate.study.cam.ac.uk/courses/' + o[1] : 'https://www.undergraduate.study.cam.ac.uk/courses' };
   const rows = D.cam[r[0]];
-  const base = { bg: '#eef0ff', title: 'Colleges Assess to the Same Standard', text: 'Strong Applicants Can Be Offered a Place by Another College Through the Winter Pool, So a College\u2019s Rate Is Not Your Chance There.' };
-  const small = { bg: '#fef6e1', title: 'Small Numbers Swing', text: 'Where a College Had Few Applications for a Subject, One or Two Offers Change Its Rate a Lot. Treat Differences as a Rough Guide.' };
+  const base = { bg: '#eef0ff', title: 'Same Standard Everywhere', text: 'Another College Can Offer You a Place Through the Winter Pool.' };
+  const small = { bg: '#fef6e1', title: 'Small Numbers Swing', text: 'Treat Small Differences as a Rough Guide.' };
   if (rows) {
     const max = Math.max.apply(null, rows.map(x => x[2] / x[1]));
     const MATURE = ['Hughes Hall', "St Edmund's", 'Wolfson'];
-    const list = rows.slice().sort((a, b) => ((a[1] < 20) - (b[1] < 20)) || ((b[2] / b[1]) - (a[2] / a[1]))).map(x => ({ name: x[0], tag: (x[3] ? ' · Women Only' : MATURE.indexOf(x[0]) >= 0 ? ' · Aged 21+ Only' : '') + (x[1] < 20 ? ' · Few Applications' : ''), apps: String(x[1]), offers: String(x[2]), rate: pct(x[1], x[2]),
+    const list = rows.slice().sort((a, b) => ((a[1] < 20) - (b[1] < 20)) || ((b[2] / b[1]) - (a[2] / a[1]))).map(x => ({ name: x[0], tag: (x[3] ? ' · Women Only' : MATURE.indexOf(x[0]) >= 0 ? ' · 21+ Only' : '') + (x[1] < 20 ? ' · Small' : ''), apps: String(x[1]), offers: String(x[2]), rate: pct(x[1], x[2]),
       bar: 'display:block;height:100%;border-radius:99px;background:#4f46e5;width:' + Math.round(100 * (x[2] / x[1]) / max) + '%' }));
     col = { title: r[0] + ' at Each Cambridge College', hasTable: true,
-      intro: 'Applications & Offers for ' + r[0] + ' at Each College in the 2025 Cycle, Highest Offer Rate First, With Colleges That Had Fewer Than 20 Applications Listed Last. The Course-Wide Rate Was ' + pct(r[1], r[2]) + '.',
+      intro: '2025 Cycle · Course-Wide Rate ' + pct(r[1], r[2]) + ' · Under 20 Applications Listed Last',
       rows: list, notes: [base, small],
       links: [{ label: 'Cambridge Statistics Dashboard', href: 'https://www.undergraduate.study.cam.ac.uk/apply/before/application-statistics' }, { label: 'Cambridge Admissions Statistics 2025 (PDF)', href: 'https://www.undergraduate.study.cam.ac.uk/sites/default/files/2026-05/ug_admissions_statistics_2025_cycle.pdf' }],
-      source: 'Source: University of Cambridge, Applications & Offers by College & Course, 2025 Cycle. College Figures Add Up to the Course Totals. Last Checked ' + CHECKED + '.' };
+      source: 'Source: University of Cambridge, 2025 Cycle · Checked ' + CHECKED };
   } else {
     col = { title: 'College Figures for ' + r[0], hasTable: false,
-      intro: 'Cambridge Publishes College-by-Course Figures in Its Statistics Dashboard. We Show Them Here for Subjects Marked ★; for ' + r[0] + ', Open the Dashboard Below.',
+      intro: 'See Cambridge\u2019s Dashboard for ' + r[0] + '. Subjects Marked ★ Show Them Here.',
       rows: [], notes: [base, small],
       links: [{ label: 'Cambridge Statistics Dashboard', href: 'https://www.undergraduate.study.cam.ac.uk/apply/before/application-statistics' }],
-      source: 'Last Checked ' + CHECKED + '.' };
+      source: 'Checked ' + CHECKED };
   }
 }
 const B = {
@@ -66,15 +66,14 @@ const B = {
   Reach: ['Reach', 'background:#fdeceb;color:#b42318'],
   Possible: ['Possible', 'background:#fef6e1;color:#8a5a00'],
   Strong: ['Strong', 'background:#effcd2;color:#3d5a00'] };
-let key = 'none', text = 'Choose Your Predicted Grades to See How They Compare With the Published Offer.';
+let key = 'none', text = 'Add Your Predicted Grades to Compare.';
 if (st.grades && offer) {
   const g = score(st.grades), o = score(offer);
   const uni = isOx ? 'Oxford' : 'Cambridge';
-  if (g < o) { key = 'Reach'; text = 'Your Predicted Grades Are Below the Published Offer of ' + offer + '. Check Whether a Contextual Offer Applies to You, & Keep a Strong Alternative on Your List.'; }
-  else if (g === o) { key = 'Possible'; text = 'Your Predicted Grades Meet the Published Offer. At ' + uni + ', Admissions Tests, Written Work & Interviews Usually Decide Who Gets an Offer.'; }
-  else { key = 'Strong'; text = 'Your Predicted Grades Are Above the Published Offer. That Helps, but Most Applicants Have Strong Grades Too, So Tests & Interviews Still Decide.'; }
-  if (offer.indexOf('A*') >= 0) text += ' Check Which Subjects Need the A* Grades.';
-} else if (st.grades && !offer) { text = 'We Don\u2019t Hold the Offer for This Subject Yet. See the Official Course Page.'; }
+  if (g < o) { key = 'Reach'; text = 'Below the Offer. Check for a Contextual Offer & Keep a Strong Backup.'; }
+  else if (g === o) { key = 'Possible'; text = 'Meets the Offer. Tests & Interviews Usually Decide.'; }
+  else { key = 'Strong'; text = 'Above the Offer. Tests & Interviews Still Decide.'; }
+} else if (st.grades && !offer) { text = 'See the Course Page for the Offer.'; }
 const band = { label: B[key][0], text, style: B[key][1] + ';font-size:13px;font-weight:800;border-radius:99px;padding:5px 12px' };
 return { checked: CHECKED, unis, isOx, isCam: !isOx, oxOptions, camOptions, gradeOptions, oxSubject: st.ox, camSubject: st.cam, grades: st.grades,
   pickOx: (e) => this.setState({ ox: e.target.value }), pickCam: (e) => this.setState({ cam: e.target.value }), pickGrades: (e) => this.setState({ grades: e.target.value }),
