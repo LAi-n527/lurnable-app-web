@@ -15,7 +15,7 @@ async function signedInUser(req: Request): Promise<{ email: string; name: string
   const cookie = req.headers.get("cookie");
   if (!OLD_APP || !cookie) return null;
   try {
-    const r = await fetch(`${OLD_APP}/api/auth/user`, { headers: { cookie, accept: "application/json" }, cache: "no-store" });
+    const r = await fetch(`${OLD_APP}/api/auth/user`, { headers: { cookie, accept: "application/json", ...(process.env.ORIGIN_SECRET ? { "x-origin-secret": process.env.ORIGIN_SECRET } : {}) }, cache: "no-store" });
     if (!r.ok) return null;
     const u = await r.json();
     const email = String(u?.email ?? "").trim().toLowerCase();

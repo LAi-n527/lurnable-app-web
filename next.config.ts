@@ -7,6 +7,8 @@ const OLD_APP = (process.env.OLD_APP_ORIGIN || "").replace(/\/$/, "");
 
 const config: NextConfig = {
   images: { unoptimized: true },
+  // The old app accepts uploads up to 25 MB; the proxy step must pass them on whole (default is 10 MB).
+  experimental: { proxyClientMaxBodySize: "30mb" },
   // Old URLs → new pages (list and reasons in src/lib/redirects.ts).
   async redirects() {
     return redirectList;
