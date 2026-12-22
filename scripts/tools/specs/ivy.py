@@ -1,5 +1,5 @@
 import json
-S=[('Harvard',None,'Class of 2030 Rate Not Yet Published',1),('Yale',4.2,'2,328 Admitted of 54,919',1),('Princeton',4.0,'About 4%; 46,618 Applied',1),('Columbia',4.2,'2,581 Admitted of 61,031',1),
+S=[('Harvard',None,'Class of 2030 Rate Not Yet Published',1),('Yale',4.2,'2,328 Admitted of 54,919',1),('Princeton',None,'Just Over 4% · 46,618 Applied',1),('Columbia',4.2,'2,581 Admitted of 61,031',1),
    ('Penn',5.8,'3,575 Admitted of 61,264',0),('Brown',5.4,'2,564 Admitted of 47,937',0),('Dartmouth',5.8,'1,687 Admitted of 28,863',0),('Cornell',None,'5,776 Admitted; Applications Not Yet Published',0)]
 spec = dict(
  comp='IvyCalc', slug='ivy-calculator', group='Universities & Admissions', crumb='Ivy League Calculator',
