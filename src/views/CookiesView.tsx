@@ -6,6 +6,7 @@ import { css, useBoard } from "@/lib/board";
 import { linkFor } from "@/lib/links";
 import { FormHost } from "@/components/FormHost";
 import { Taster } from "@/components/Taster";
+import { AtlasBuy, AtlasWhen } from "@/components/AtlasSale";
 import { Component as Logic } from "./CookiesLogic";
 
 export default function CookiesView(props: Record<string, unknown> = {}) {

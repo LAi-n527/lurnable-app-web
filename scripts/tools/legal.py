@@ -125,10 +125,10 @@ def legal(comp, slug, name, h1a, h1b, sub, updated, desc):
 
 
 legal("Privacy", "privacy-policy", "privacy", "Privacy", "Policy",
-      "How We Collect, Use & Protect Your Personal Information.", "Last Updated: May 2026",
+      "How We Collect, Use & Protect Your Personal Information.", "Last Updated: December 2026",
       "How Lurnable collects, uses and protects personal data, including children's data, and your rights under UK GDPR.")
 legal("Terms", "terms-of-service", "terms", "Terms of", "Service",
-      "The Terms for Using Lurnable's Websites, Tools & Programmes.", "Last Updated: May 2026",
+      "The Terms for Using Lurnable's Websites, Tools & Programmes.", "Last Updated: December 2026",
       "The terms and conditions for using Lurnable's websites, free tools, assessments and advisory programmes.")
 legal("Cookies", "cookie-policy", "cookie", "Cookie", "Policy",
       "How We Use Cookies & Similar Technologies, & How to Manage Them.", "Last Updated: May 2026",
