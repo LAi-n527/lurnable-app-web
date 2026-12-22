@@ -1,0 +1,38 @@
+# Lurnable
+
+> Lurnable (lurnable.app) helps families and students make big education and career decisions with real evidence: free decision tools, paid career assessments (Lurnable Atlas) and advisory programmes. Lurnable Ltd, England & Wales. Guiding families since 2005.
+
+## Career Assessments
+- [Lurnable Atlas](https://lurnable.app/career-assessments): one report covering careers, subjects, courses & universities, and where to study. £49. Full Atlas adds a 30-minute advisor session: £99.
+
+## Advisory Programmes
+- [Advisory Programmes](https://lurnable.app/advisory): overview of adviser-led programmes.
+- [Polymaths](https://lurnable.app/polymaths): interdisciplinary skills programme.
+- [UCP](https://lurnable.app/ucp): career pathway programme.
+- [UEP](https://lurnable.app/uep): university application programme.
+- [Impact & Outcomes](https://lurnable.app/success-stories)
+
+## Free Tools: UK Admissions
+- [Oxford College Selector](https://lurnable.app/oxford-college-selector) · [Cambridge College Selector](https://lurnable.app/cambridge-college-selector)
+- [Oxford](https://lurnable.app/oxford-calculator), [Cambridge](https://lurnable.app/cambridge-calculator), [LSE](https://lurnable.app/lse-calculator), [Imperial](https://lurnable.app/imperial-calculator) & [Ivy League](https://lurnable.app/ivy-calculator) admissions calculators: published rates plus a Reach / Possible / Strong band.
+- [Oxbridge Observatory](https://lurnable.app/oxbridge-observatory) · [College Profiles: Oxford](https://lurnable.app/colleges/oxford), [Cambridge](https://lurnable.app/colleges/cambridge)
+- [Compare Universities](https://lurnable.app/compare) · [UCAS Points Calculator](https://lurnable.app/ucas-points-calculator) · [GPA Converter](https://lurnable.app/gpa-converter)
+
+## Free Tools: Medicine
+- [UCAT Guide](https://lurnable.app/ucat) · [UK Medical Schools](https://lurnable.app/medical-schools) · [Oxford vs Cambridge Medicine](https://lurnable.app/oxbridge-medicine) · [Medicine Application Planner](https://lurnable.app/medicine-chances)
+
+## Free Tools: Money & Planning
+- [Student Finance Calculator](https://lurnable.app/student-finance-calculator) · [Cost of Living](https://lurnable.app/cost-of-living) · [Is My Degree Worth It?](https://lurnable.app/university-roi) · [Freedom Number](https://lurnable.app/freedom-number) · [Gap Year Planner](https://lurnable.app/gap-year-planner)
+
+## Free Tools: Careers & Subjects
+- [Career Draft](https://lurnable.app/career-draft) · [Ambition Engine](https://lurnable.app/ambition-engine) · [Subject Builder](https://lurnable.app/subject-builder) · [After GCSEs](https://lurnable.app/post-gcse) · [After Graduation](https://lurnable.app/after-graduation)
+
+## Free Tools: India
+- [IIT Predictor](https://lurnable.app/iit-predictor) · [Possible IIM Routes](https://lurnable.app/iim-predictor) · [IIM Observatory](https://lurnable.app/iim-observatory) · [IIT vs the World](https://lurnable.app/iit-vs-world) · [India Career ROI](https://lurnable.app/india-roi) · [Entrance Exams](https://lurnable.app/entrance-exams) · [CUET Hub](https://lurnable.app/cuet)
+
+## Trust
+- [Data Sources & Evidence Method](https://lurnable.app/data-sources): every official figure the tools use, with its source and cycle, checked monthly.
+- [Privacy Policy](https://lurnable.app/privacy-policy) · [Terms of Service](https://lurnable.app/terms-of-service) · [Contact](https://lurnable.app/contact)
+
+## Related
+- [lurnable.com](https://www.lurnable.com): company site. [lurnable.ai](https://lurnable.ai): platform for schools & universities. [Clued](https://clued.media): Lurnable's publication.

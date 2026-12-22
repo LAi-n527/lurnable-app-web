@@ -194,4 +194,5 @@ write("Contact", "contact", "Contact Lurnable · Talk to Us About Your Next Step
       "Contact Lurnable: book a free consultation, message us on WhatsApp on +44 7830 850845, or email info@lurnable.com.",
       hero("Contact", "Let's Talk About", "Your Next Step", "Book a Free Consultation, Message Us on WhatsApp or Send Us an Email.",
            ["Free Consultation", "UK & India"]) + contact, "Contact")
+subprocess.run(["python3", f"{ROOT}/scripts/seo-pages.py"])
 print("done")

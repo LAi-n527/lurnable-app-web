@@ -186,6 +186,9 @@ class Emit:
             self.used.add("Taster")
             style = a.get("style")
             return "<Taster" + (" style=" + css_obj(style) if style else "") + " />"
+        if n.tag == "x-atri":
+            self.used.add("AtriLauncher")
+            return "<AtriLauncher>" + "".join(self.node(k) for k in n.kids) + "</AtriLauncher>"
         if n.tag == "x-buy":
             self.used.add("AtlasBuy")
             return "<AtlasBuy product=" + json.dumps(a.get("data-product", "atlas")) + " />"
@@ -258,7 +261,7 @@ def main():
         links = {k: (v.replace("audience=parent", "programme=" + prog) if "lurnable.ai/ask" in v else v) for k, v in links.items()}
     e = Emit(links)
     body = "".join(e.node(k) for k in p.root.kids)
-    keys = sorted(e.used - e.loopvars - {"css", "linkFor", "FormHost", "Taster", "AtlasBuy", "AtlasWhen", "true", "false", "null", "undefined", "React", "String", "Math", "JSON"})
+    keys = sorted(e.used - e.loopvars - {"css", "linkFor", "FormHost", "Taster", "AtlasBuy", "AtlasWhen", "AtriLauncher", "true", "false", "null", "undefined", "React", "String", "Math", "JSON"})
     view = f'''"use client";
 // Generated from the approved design ({os.path.basename(src)}) by scripts/dc2tsx.py. Edit the design, then regenerate.
 /* eslint-disable */
@@ -268,6 +271,7 @@ import {{ linkFor }} from "@/lib/links";
 import {{ FormHost }} from "@/components/FormHost";
 import {{ Taster }} from "@/components/Taster";
 import {{ AtlasBuy, AtlasWhen }} from "@/components/AtlasSale";
+import {{ AtriLauncher }} from "@/components/AtriLauncher";
 import {{ Component as Logic }} from "./{comp}Logic";
 
 export default function {comp}View(props: Record<string, unknown> = {{}}) {{
