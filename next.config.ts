@@ -1,11 +1,8 @@
 import type { NextConfig } from "next";
 
-// Static pages only: lurnable.com's Replit backend (UCP system, Proposal & Invoice, LADI) stays where it is,
-// and the edge router sends just the listed public paths here (docs/front-end/go-live-plan.md).
+// Public pages are prerendered; the few server routes (/api/atlas/*) keep secrets off the browser.
+// Only the paths listed for this site are sent here; everything else stays on the current Replit app.
 const config: NextConfig = {
-  output: "export",
-  // Production: no trailing slash (matches the edge router). PREVIEW=1 builds folder-style pages for review hosting.
-  trailingSlash: process.env.PREVIEW === "1",
   images: { unoptimized: true },
 };
 

@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/figtree";
-import "./tokens.css";
-import "./site.css";
+import "./board.css";
 import { Consent } from "@/components/Consent";
 
 export const metadata: Metadata = {
@@ -25,7 +22,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <body id="top">
-        <a className="skip" href="#main">Skip to Content</a>
         {children}
         <Consent />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />

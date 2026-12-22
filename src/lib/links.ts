@@ -1,0 +1,58 @@
+// Generated from scripts/links.json. Where each button or link label goes.
+const LINKS: Record<string, string> = {
+ "lurnable": "/",
+ "career assessments": "/career-assessments",
+ "advisory programmes": "/advisory",
+ "impact & outcomes": "/success-stories",
+ "free tools": "/games",
+ "sign in": "/auth",
+ "book a free consultation": "/contact",
+ "whatsapp us": "https://wa.me/447830850845",
+ "ask atri": "/atri",
+ "about polymaths": "/polymaths",
+ "about ucp": "/ucp",
+ "about uep": "/uep",
+ "explore career assessments": "/career-assessments",
+ "try free: what kind of work fits me?": "/career-assessments#free-step",
+ "join the waitlist": "/career-assessments#waitlist",
+ "lurnable for good": "/for-charities",
+ "about": "https://www.lurnable.com/about",
+ "contact": "/contact",
+ "privacy": "/privacy-policy",
+ "terms": "/terms-of-service",
+ "cookies": "/cookie-policy",
+ "clued": "https://clued.media",
+ "linkuble": "https://linkuble.com",
+ "meet atri": "/atri",
+ "polymaths": "/polymaths",
+ "ucp": "/ucp",
+ "uep": "/uep",
+ "lurnable atlas": "/career-assessments",
+ "compare prices": "/career-assessments#prices",
+ "careers & subjects": "/games",
+ "universities": "/games",
+ "oxford & cambridge": "/oxford-college-selector",
+ "medicine": "/medicine-chances",
+ "data & guides": "/games",
+ "subject builder": "/subject-builder",
+ "admission calculator": "/admission-calculator",
+ "college selectors": "/oxford-college-selector",
+ "medicine planner": "/medicine-chances",
+ "study destination": "/where-to-study",
+ "career explorer": "/career-draft",
+ "all free tools": "/games",
+ "compare all programmes": "/advisory#compare",
+ "compare programmes": "/advisory#compare",
+ "our programmes": "/advisory",
+ "talk to us first": "/contact",
+ "see all impact & outcomes": "/success-stories",
+ "ask us a question": "/contact",
+ "start": "/career-assessments#free-step",
+ "ucl, lse, imperial, eth zurich, nus & more": "/success-stories"
+};
+
+/** The destination for a button label that is only known at run time (e.g. the stage picker). */
+export function linkFor(label: unknown): string {
+  const key = String(label ?? "").replace(/\s*[→↓]\s*$/, "").trim().toLowerCase();
+  return LINKS[key] ?? "/contact";
+}
