@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Tools · Lurnable.app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1e174d;text-decoration:none}a:hover{opacity:.85}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;color:#1e174d;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;box-sizing:border-box}
+.cmp{border-collapse:separate;border-spacing:0;overflow:clip}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="font-family:Figtree,system-ui,sans-serif;color:#4a4470;background:#fff;width:100%">
+
+<header id="top" style="background:#1e174d">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="#" style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 300 300" role="img" aria-label="Lurnable" style="border-radius:9px;flex:none"><rect width="300" height="300" fill="#2b2366"/><g fill="#fe0000"><path d="M111 23.5H179.5L127.5 223H58Z"/><path d="M171.5 153H241.5L224.5 219C219.5 238 208 254 192 264C177 272 160 275 142.5 276L140 251.2C155 249 166 243 173 235C176.5 231 178.8 227 179.5 223.4H152.5Z"/></g></svg><span style="font:800 21px Figtree,sans-serif;color:#fff">Lurnable</span></a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px;font-weight:600">
+<a href="#assess" style="color:#fff">Career Assessments</a>
+<a href="#advisory" style="color:#fff">Advisory Programmes</a>
+<a href="#results" style="color:#fff">Impact &amp; Outcomes</a>
+<a href="#tools" style="color:#c8f560">Free Tools</a>
+<a href="#" style="color:#c9c3ec">Sign In</a>
+<a href="#" style="background:#c8f560;color:#1e174d;padding:10px 16px;border-radius:10px;font-weight:800">Book a Free Consultation</a>
+</nav>
+</div>
+
+<div class="wrap" style="padding-top:34px;padding-bottom:40px">
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 560px;min-width:0"><div style="display:inline-flex;align-items:center;gap:8px;color:#c8f560;font-size:14px;font-weight:700;border:1px solid #3a3270;border-radius:99px;padding:6px 12px"><span style="width:7px;height:7px;border-radius:50%;background:#c8f560"></span>{{ total }} Free Tools · No Sign-Up</div>
+<h1 style="color:#fff;font-size:52px;line-height:1.05;font-weight:800;margin-top:16px">Free Tools for Every <span style="color:#c8f560">Big Decision</span></h1>
+<p style="color:#c9c3ec;font-size:18px;margin:12px 0 0;max-width:600px">Careers, Subjects, Universities, Money &amp; Countries. Get a Clear, Evidence-Based Answer in Minutes.</p></div>
+<div style="flex:1 1 380px;min-width:0"><div style="background:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#6b6690" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="#6b6690" stroke-width="2.2" stroke-linecap="round"/></svg><input aria-label="Search Tools" type="search" onInput="{{ onSearch }}" placeholder="Search Tools, e.g. Medicine, Oxford, Cost" style="flex:1;min-width:0;border:0;outline:0;font:500 15px Figtree,sans-serif;padding:10px 0"><button type="button" onClick="{{ goTools }}" style="background:#c8f560;border:0;border-radius:10px;padding:10px 14px;font:800 14px Figtree,sans-serif;color:#1e174d;cursor:pointer">Search</button></div>
+<div style="color:#c9c3ec;font-size:13px;margin-top:10px">Most Used: <a href="#" style="color:#fff;font-weight:700">Oxford College Selector</a> · <a href="#" style="color:#fff;font-weight:700">Medicine Application Planner</a> · <a href="#" style="color:#fff;font-weight:700">Admission Calculator</a></div></div>
+</div>
+</div>
+</header>
+
+<section id="tools" class="wrap" style="padding-top:28px;scroll-margin-top:20px">
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ chips }}" as="c"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
+<a href="#" style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:stretch;border-radius:22px;overflow:hidden;border:1.5px solid #eeecf6;background:#fff">
+<div style="flex:1 1 380px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:8px;justify-content:center"><div style="font-size:14px;font-weight:800;color:#0f766e">Featured · Free</div><h2 style="font-size:30px;font-weight:800">Where Should I Study?</h2><p style="font-size:15px;margin:0;color:#1e174d">An Interactive Map of Every Country: Costs, Visas, Work After Study, Jobs &amp; Safety, in Your Own Currency.</p><span style="margin-top:6px;align-self:flex-start;background:#1e174d;color:#fff;padding:12px 16px;border-radius:12px;font-weight:800">Open the Map →</span></div>
+<div class="feat-img" style="flex:1.3 1 420px;min-width:0;min-height:220px;background:#eef0f4 url(/img/f53fcb31cea32e79484f4eb2736106e3.jpg) center/cover"></div></a>
+<sc-for list="{{ groups }}" as="g"><div style="background:{{ g.bg }};border-radius:22px;padding:22px;margin-top:14px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px"><h2 style="font-size:24px;font-weight:800">{{ g.title }} <span style="font:700 14px Figtree,sans-serif;color:{{ g.ink }}">· {{ g.count }}</span></h2><a href="{{ g.nextHref }}" target="{{ g.target }}" rel="{{ g.rel }}" style="font-size:13px;font-weight:800;color:{{ g.ink }}">Next Step: {{ g.next }} →</a></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px"><sc-for list="{{ g.items }}" as="t"><a class="tcard" href="{{ t.href }}" style="background:#fff;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:74px;box-shadow:0 1px 0 rgba(30,23,77,.06)"><span style="font:800 16px/1.3 'Bricolage Grotesque',sans-serif;color:#1e174d">{{ t.q }}</span><span style="font-size:13px;color:{{ g.ink }};font-weight:700">{{ t.name }} →</span></a></sc-for></div></div></sc-for><sc-if value="{{ empty }}"><div style="border:1.5px solid #eeecf6;border-radius:22px;padding:22px;margin-top:14px;font-size:16px;color:#1e174d"><strong>No Tools Match “{{ q }}”.</strong> Try Another Word, or <a href="/contact" style="color:#4f46e5;font-weight:800">Book a Free Consultation</a> & We’ll Point You to the Right Help.</div></sc-if>
+</section>
+
+<section class="wrap" style="padding-top:36px">
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 360px;min-width:0;border:1.5px solid #eeecf6;border-radius:22px;padding:22px"><div style="font-size:14px;font-weight:800;color:#4f46e5">Quick Decision Quizzes</div><h2 style="font-size:24px;font-weight:800;margin-top:4px">Two-Minute Quizzes That Make You Think</h2><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><a href="#" style="background:#f4f2fb;border-radius:12px;padding:12px 14px;font-weight:800;color:#1e174d">What Kind of Work Fits Me? →</a><a href="#" style="background:#f4f2fb;border-radius:12px;padding:12px 14px;font-weight:800;color:#1e174d">Which Uni Is My Number One? →</a><a href="#" style="background:#f4f2fb;border-radius:12px;padding:12px 14px;font-weight:800;color:#1e174d">Which Country Fits Me? →</a></div></div>
+<div style="flex:1 1 360px;min-width:0;border:1.5px solid #eeecf6;border-radius:22px;padding:22px"><div style="font-size:14px;font-weight:800;color:#3d5a00">Guides &amp; Data</div><h2 style="font-size:24px;font-weight:800;margin-top:4px">Source-Checked Guides</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><a href="#" style="background:#f7f6fc;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;color:#1e174d">UCAT &amp; Medicine →</a><a href="#" style="background:#f7f6fc;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;color:#1e174d">CUET →</a><a href="#" style="background:#f7f6fc;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;color:#1e174d">Oxbridge Guide →</a><a href="#" style="background:#f7f6fc;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;color:#1e174d">Grammar Schools →</a><a href="#" style="background:#f7f6fc;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;color:#1e174d">After GCSEs →</a><a href="#" style="background:#f7f6fc;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;color:#1e174d">Entrance Exams →</a></div></div>
+<div style="flex:1 1 300px;min-width:0;background:#1e174d;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px"><div style="font-size:14px;font-weight:800;color:#c8f560">Beyond the Tools</div><h2 style="font-size:24px;font-weight:800;color:#fff">Tools Give You Answers. We Help You Decide.</h2><p style="font-size:14px;color:#c9c3ec;margin:0">A Career Assessment Shows What Fits. An Advisor Helps You Act on It.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto"><a href="#" style="background:#c8f560;color:#1e174d;padding:11px 14px;border-radius:11px;font-weight:800;font-size:14px">Career Assessments</a><a href="#" style="background:#fff;color:#1e174d;padding:11px 14px;border-radius:11px;font-weight:800;font-size:14px">Advisory Programmes</a></div></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:44px;padding-bottom:52px">
+<div style="background:#f3d68a;border-radius:24px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px">
+<div style="flex:1 1 380px;min-width:0"><h2 style="font-size:30px">Not Sure Where to Start?</h2><p style="font-size:15px;margin:6px 0 0;color:#1e174d">Tell Us the Decision You're Facing. We'll Point You to the Right Tool, or the Right Help.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="#" style="background:#1e174d;color:#fff;padding:14px 20px;border-radius:12px;font-weight:800">Book a Free Consultation</a><a href="#" style="background:#fff;padding:14px 20px;border-radius:12px;font-weight:800">WhatsApp Us</a><a href="#" style="background:#fff;padding:14px 20px;border-radius:12px;font-weight:800">Ask Atri</a></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:26px">
+<span style="font-size:13px;font-weight:800;color:#4a4470">Supported By</span>
+<img src="/_blob/1eac24329f974530db79ddb694ae4d7f" alt="Innovate UK" style="height:30px"><img src="/_blob/632a1677a6bae8cfc602fc50f9b470b8" alt="UCL EDUCATE" style="height:26px"><img src="/_blob/a52e793985073cf1984d2efa9442ceb3" alt="SETsquared Partnership" style="height:30px"><img src="/_blob/e2972b28730707411e33542efa1cb8ed" alt="NatWest Accelerator" style="height:30px"><img src="/_blob/0cd53891dab88bd9d89ade0d1c3e295b" alt="EDUCATE Ventures Research" style="height:26px">
+</div>
+</section>
+
+<footer style="background:#1e174d;color:#c9c3ec">
+<div class="wrap" style="padding-top:40px;padding-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;font-size:14px">
+<div><div style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 300 300" role="img" aria-label="Lurnable" style="border-radius:8px;flex:none"><rect width="300" height="300" fill="#2b2366"/><g fill="#fe0000"><path d="M111 23.5H179.5L127.5 223H58Z"/><path d="M171.5 153H241.5L224.5 219C219.5 238 208 254 192 264C177 272 160 275 142.5 276L140 251.2C155 249 166 243 173 235C176.5 231 178.8 227 179.5 223.4H152.5Z"/></g></svg><span style="font:800 19px Figtree,sans-serif;color:#fff">Lurnable</span></div><p style="margin:10px 0 0">Decision Intelligence for Education &amp; Careers</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Career Assessments</div><a href="#" style="color:#fff">Lurnable Atlas</a><a href="#" style="color:#fff">Compare Prices</a><a href="#" style="color:#fff">Join the Waitlist</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Advisory Programmes</div><a href="#" style="color:#fff">Polymaths</a><a href="#" style="color:#fff">UCP</a><a href="#" style="color:#fff">UEP</a><a href="#" style="color:#fff">Impact &amp; Outcomes</a><a href="#" style="color:#fff">Lurnable for Good</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Free Tools</div><a href="#" style="color:#fff">Careers &amp; Subjects</a><a href="#" style="color:#fff">Universities</a><a href="#" style="color:#fff">Oxford &amp; Cambridge</a><a href="#" style="color:#fff">Medicine</a><a href="#" style="color:#fff">Data &amp; Guides</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Lurnable</div><a href="#" style="color:#fff">About</a><a href="#" style="color:#fff">Meet Atri</a><a href="#" style="color:#fff">Contact</a><a href="#" style="color:#fff">Clued</a><a href="#" style="color:#fff">Linkuble</a></div>
+</div>
+<div class="wrap" style="border-top:1px solid #3a3270;padding-top:16px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px"><span>© 2026 Lurnable Ltd · UKPRN 10089493</span><span style="display:flex;gap:18px"><a href="#" style="color:#c9c3ec">Privacy</a><a href="#" style="color:#c9c3ec">Terms</a><a href="#" style="color:#c9c3ec">Cookies</a></span></div>
+</footer>
+<a href="#top" aria-label="Back to Top" style="position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;background:#c8f560;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(30,23,77,.25);z-index:50"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="#1e174d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3570}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { cat: 'all', q: '' }; }
+renderVals() {
+const G = [
+ { k: 'careers', title: 'Careers & Subjects', bg: '#eef0ff', ink: '#4f46e5', next: 'Lurnable Atlas, Then UCP', nextHref: '/career-assessments', items: [
+  ['Which Careers Suit Me?', 'Career Explorer', '/career-explorer'],
+  ["What's My Career DNA?", 'Career Draft', '/career-draft'],
+  ['How Do I Get There?', 'Ambition Engine', '/ambition-engine'],
+  ['Which Subjects Should I Take?', 'Subject Builder', '/subject-builder'],
+  ['Which Career Pays Off Most?', 'Career ROI', '/career-roi'],
+  ['What Comes After GCSEs?', 'Post-GCSE Pathways Quiz', '/post-gcse'],
+  ['What Should I Do After University?', 'After Graduation Quiz', '/after-graduation'] ] },
+ { k: 'unis', title: 'Universities & Admissions', bg: '#fdeceb', ink: '#b42318', next: 'UEP', nextHref: '/uep', items: [
+  ['How Do My Grades Compare With Entry Requirements?', 'Admission Calculator', '/admission-calculator'],
+  ['Which Uni Is My Number One?', 'University XI', '/university-xi'],
+  ['Which Uni Wins Head-to-Head?', 'Compare Universities', '/compare'],
+  ['Which Courses Fit Me?', 'Course Explorer', '/course-explorer'],
+  ['Which Universities Should Be on My List?', 'Shortlist Builder', '/shortlist-builder'],
+  ['How Do I Compare for LSE?', 'LSE Calculator', '/lse-calculator'],
+  ['How Do I Compare for Imperial?', 'Imperial Calculator', '/imperial-calculator'],
+  ['How Do I Compare for the Ivy League?', 'Ivy League Calculator', '/ivy-calculator'],
+  ['How Many UCAS Points Do I Have?', 'UCAS Points Calculator', '/ucas-points-calculator'],
+  ['What Is My GPA in UK Grades?', 'GPA Converter', '/gpa-converter'] ] },
+ { k: 'oxbridge', title: 'Oxford & Cambridge', bg: '#f4f2fb', ink: '#1e174d', next: 'UEP', nextHref: '/uep', items: [
+  ['Which Oxford College Suits Me?', 'Oxford College Selector', '/oxford-college-selector'],
+  ['Which Cambridge College Suits Me?', 'Cambridge College Selector', '/cambridge-college-selector'],
+  ['How Do I Compare for Oxford?', 'Oxford Calculator', '/oxford-calculator'],
+  ['How Do I Compare for Cambridge?', 'Cambridge Calculator', '/cambridge-calculator'],
+  ['How Competitive Is Each College, by Subject?', 'Oxbridge Observatory', '/oxbridge-observatory'],
+  ['What Is Each College Really Like?', 'College Profiles', '/colleges/oxford'] ] },
+ { k: 'medicine', title: 'Medicine', bg: '#effcd2', ink: '#3d5a00', next: 'UEP', nextHref: '/uep', items: [
+  ['How Does My UCAT Compare? Plan My Medicine Application', 'Medicine Application Planner', '/medicine-chances'],
+  ['Which Medical Schools Use the UCAT, & How?', 'UCAT Guide', '/ucat'],
+  ['What Does Each Medical School Look For?', 'Medical Schools Guide', '/medical-schools'],
+  ['What About Medicine at Oxford or Cambridge?', 'Oxbridge Medicine Guide', '/oxbridge-medicine'] ] },
+ { k: 'money', title: 'Money', bg: '#fef6e1', ink: '#8a5a00', next: 'Linkuble Scholarships', nextHref: 'https://linkuble.com', items: [
+  ['What Will University Really Cost?', 'Student Finance', '/student-finance-calculator'],
+  ['How Much Will I Spend on Living?', 'Cost of Living', '/cost-of-living'],
+  ['Is This Degree Worth the Money?', 'University ROI', '/university-roi'],
+  ["What's My Freedom Number?", 'Freedom Number', '/freedom-number'],
+  ['Should I Take a Gap Year?', 'Gap Year Planner', '/gap-year-planner'] ] },
+ { k: 'abroad', title: 'Study Abroad', bg: '#e6f6f3', ink: '#0f766e', next: 'UEP', nextHref: '/uep', items: [
+  ['Where Should I Study?', 'Country Map', '/where-to-study'],
+  ['Which Country Fits Me?', 'Study Destination Finder', '/study-destination'],
+  ['What Is It Like to Study in Each Country?', 'Country Guides', '/countries'] ] },
+ { k: 'india', title: 'India Entrance & Admissions', bg: '#fff1e8', ink: '#c2410c', next: 'UEP', nextHref: '/uep', items: [
+  ['Which IIT Could I Get?', 'IIT Predictor', '/iit-predictor'],
+  ['Which IIM Programme Fits Me?', 'IIM Predictor', '/iim-predictor'],
+  ['How Do IIM Undergraduate Routes Compare?', 'IIM Observatory', '/iim-observatory'],
+  ['Which Courses Can I Reach Through CUET?', 'CUET Hub', '/cuet'],
+  ['Is My Indian Degree Worth the Cost?', 'India Career ROI', '/india-roi'],
+  ['How Does IIT Compare With the World?', 'IIT vs The World', '/iit-vs-world'],
+  ['Which Entrance Exams Should I Know About?', 'Entrance Exams Guide', '/entrance-exams'] ] }
+];
+const C = [['all', 'All Tools']].concat(G.map(g => [g.k, g.title]));
+const chips = C.map(([k,l]) => ({ label: l, pick: () => this.setState({ cat: k }), style: this.state.cat === k ? 'border:1.5px solid #1e174d;background:#1e174d;color:#fff;border-radius:99px;padding:8px 14px;font:800 14px Figtree,sans-serif;cursor:pointer' : 'border:1.5px solid #e2dff2;background:#fff;color:#1e174d;border-radius:99px;padding:8px 14px;font:700 14px Figtree,sans-serif;cursor:pointer' }));
+const q = (this.state.q || '').trim().toLowerCase();
+const groups = G.filter(g => this.state.cat === 'all' || this.state.cat === g.k).map(g => {
+  const items = g.items.map(([qq, name, href]) => ({ q: qq, name, href })).filter(t => !q || (t.q + ' ' + t.name + ' ' + g.title).toLowerCase().includes(q));
+  const ext = g.nextHref.indexOf('http') === 0;
+  return Object.assign({}, g, { target: ext ? '_blank' : undefined, rel: ext ? 'noopener noreferrer' : undefined, items, count: items.length + (items.length === 1 ? ' Tool' : ' Tools') });
+}).filter(g => g.items.length);
+const total = G.reduce((n, g) => n + g.items.length, 0);
+return { chips, groups, total, q: this.state.q, empty: groups.length === 0,
+  onSearch: (e) => this.setState({ q: e.target.value, cat: 'all' }),
+  goTools: () => { const el = document.getElementById('tools'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } };
+}
+}
+</script>
+</body>
+</html>

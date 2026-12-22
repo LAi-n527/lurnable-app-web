@@ -116,7 +116,7 @@ def attr_val(name, v):
         return "{css(" + expr + ")}" if name == "style" else "{" + expr + "}"
     if BIND.search(v):
         tpl = BIND.sub(lambda mm: "${" + mm.group(1) + "}", v.replace("`", "\\`"))
-        return "{`" + tpl + "`}"
+        return ("{css(`" + tpl + "`)}") if name == "style" else ("{`" + tpl + "`}")
     if name == "style":
         return css_obj(v)
     return json.dumps(v)

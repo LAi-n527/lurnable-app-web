@@ -30,3 +30,9 @@ details summary::-webkit-details-marker { display: none; }
   header nav[aria-label="Main"] { gap: 12px !important; }
   header nav[aria-label="Main"] a:not(:last-child) { display: none; }
 }
+
+/* Free Tools hub on phones: compact tool cards and a short map strip. */
+@media (max-width: 720px) {
+  .tcard { min-height: 0 !important; padding: 12px 14px !important; }
+  .feat-img { flex: 1 1 100% !important; min-height: 140px !important; height: 140px; }
+}
