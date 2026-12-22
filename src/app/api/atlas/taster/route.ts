@@ -21,7 +21,7 @@ function allowed(id: string) {
 }
 
 export async function GET(req: Request) {
-  const secret = process.env.ATLAS_APP_SECRET;
+  const secret = (process.env.ATLAS_APP_SECRET ?? process.env.ATLAS_APP_SECRE);
   if (!secret) return NextResponse.json({ error: "not_configured" }, { status: 503 });
   const country = new URL(req.url).searchParams.get("country") ?? "UK";
   if (!COUNTRIES.has(country)) return NextResponse.json({ error: "invalid" }, { status: 400 });
@@ -31,7 +31,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const secret = process.env.ATLAS_APP_SECRET;
+  const secret = (process.env.ATLAS_APP_SECRET ?? process.env.ATLAS_APP_SECRE);
   if (!secret) return NextResponse.json({ error: "not_configured" }, { status: 503 });
   let body: { answers?: Record<string, unknown>; country?: string; website?: string };
   try { body = await req.json(); } catch { return NextResponse.json({ error: "bad_request" }, { status: 400 }); }

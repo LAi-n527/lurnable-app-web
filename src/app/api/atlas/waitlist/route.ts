@@ -7,7 +7,7 @@ const WHO = new Set(["parent", "student_18_plus"]);
 const PATHS = new Set(["careers", "subjects", "course", "country", "full", "unsure"]);
 
 export async function POST(req: Request) {
-  const secret = process.env.ATLAS_APP_SECRET;
+  const secret = (process.env.ATLAS_APP_SECRET ?? process.env.ATLAS_APP_SECRE);
   if (!secret) return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
 
   let body: Record<string, unknown>;
