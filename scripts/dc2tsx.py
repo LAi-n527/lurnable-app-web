@@ -245,6 +245,10 @@ def main():
     p = P()
     p.feed(text)
     links = {k.lower(): v for k, v in json.load(open(links_path)).items()}
+    # Enquiries go to the lurnable.ai Front Desk; programme pages name their programme.
+    prog = {"UCP": "ucp", "UEP": "uep", "Polymaths": "polymaths", "Advisory": "advisory"}.get(comp)
+    if prog:
+        links = {k: (v.replace("audience=parent", "programme=" + prog) if "lurnable.ai/ask" in v else v) for k, v in links.items()}
     e = Emit(links)
     body = "".join(e.node(k) for k in p.root.kids)
     keys = sorted(e.used - e.loopvars - {"css", "linkFor", "FormHost", "Taster", "true", "false", "null", "undefined", "React", "String", "Math", "JSON"})
