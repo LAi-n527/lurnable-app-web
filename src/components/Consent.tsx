@@ -1,7 +1,7 @@
 // Cookie choice, shared with the Replit pages on lurnable.app through the same localStorage key ("lurnable-gdpr-consent").
 // Analytics loads only after "Accept", only on lurnable.app (never on the vercel.app preview), and only once GA_ID is set
-// to the Lurnable.App GA4 property's measurement ID (founder to confirm).
-const GA_ID = "";
+// to the Lurnable.App GA4 property ("LurnableApp" web stream).
+const GA_ID = "G-2HK9RGXHSG";
 
 const SCRIPT = `(function(){
 var KEY='lurnable-gdpr-consent',TS='lurnable-gdpr-timestamp',ID=${JSON.stringify(GA_ID)};
