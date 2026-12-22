@@ -1,6 +1,12 @@
 "use client";
 import { useState, type CSSProperties } from "react";
 
+const SMALL = new Set(["a","an","the","of","to","in","on","at","for","or","and","but","by","as"]);
+// Answer labels arrive in sentence case from lurnable.ai; Lurnable pages show labels in Title Case.
+function titleCase(s: string): string {
+  return s.split(" ").map((w, i) => (i > 0 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(" ");
+}
+
 type Question = { id: string; text: string; scale: { points: number; labels: string[] } };
 type Card = {
   title: string; worlds: string[]; headline: string; line: string;
@@ -89,7 +95,7 @@ export function Taster({ style }: { style?: CSSProperties }) {
       <div style={{ display: "grid", gap: 8 }}>
         {Array.from({ length: q.scale.points }, (_, k) => k + 1).map((v) => (
           <button key={v} type="button" style={{ ...BTN, ...(answers[q.id] === v ? { borderColor: "#1e174d", background: "#f4f2fb" } : {}) }} onClick={() => answer(q, v)} disabled={state === "loading"}>
-            {q.scale.labels[v - 1] ?? String(v)}
+            {titleCase(q.scale.labels[v - 1] ?? String(v))}
           </button>
         ))}
       </div>
