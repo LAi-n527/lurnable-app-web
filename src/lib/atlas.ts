@@ -1,10 +1,10 @@
-// Atlas products on lurnable.ai (confirmed in lurnable.ai PR 457, 22 Dec 2026).
-// Buy buttons send `product` with no `path`; they go live only when /api/atlas/availability says on_sale.
-// Until PR 457 is merged and live, lurnable.app shows the waitlist only.
+// Atlas products on lurnable.ai. Prices and whether each can be bought come live from
+// lurnable.ai's /api/atlas/availability (see src/app/api/atlas/availability). Buy shows for a
+// product only when `available` is true; otherwise Join the Waitlist. Checkout sends only `product`.
 export const ATLAS_PRODUCTS = {
   atlas: { product: "atlas", name: "Lurnable Atlas", priceGbp: 49 },
   full: { product: "full", name: "Full Atlas", priceGbp: 99 },
 } as const;
 
-/** Waitlist `path` values lurnable.ai accepts. */
+/** Waitlist `path` values lurnable.ai accepts (waitlist only; not used for sales). */
 export type WaitlistPath = "atlas" | "full" | "unsure";

@@ -186,6 +186,13 @@ class Emit:
             self.used.add("Taster")
             style = a.get("style")
             return "<Taster" + (" style=" + css_obj(style) if style else "") + " />"
+        if n.tag == "x-buy":
+            self.used.add("AtlasBuy")
+            return "<AtlasBuy product=" + json.dumps(a.get("data-product", "atlas")) + " />"
+        if n.tag == "x-when":
+            self.used.add("AtlasWhen")
+            inner = "".join(self.node(k) for k in n.kids)
+            return "<AtlasWhen when=" + json.dumps(a.get("data-when", "soon")) + ">" + inner + "</AtlasWhen>"
         if n.tag == "x-form":
             self.used.add("FormHost")
             style = a.get("style")
@@ -251,7 +258,7 @@ def main():
         links = {k: (v.replace("audience=parent", "programme=" + prog) if "lurnable.ai/ask" in v else v) for k, v in links.items()}
     e = Emit(links)
     body = "".join(e.node(k) for k in p.root.kids)
-    keys = sorted(e.used - e.loopvars - {"css", "linkFor", "FormHost", "Taster", "true", "false", "null", "undefined", "React", "String", "Math", "JSON"})
+    keys = sorted(e.used - e.loopvars - {"css", "linkFor", "FormHost", "Taster", "AtlasBuy", "AtlasWhen", "true", "false", "null", "undefined", "React", "String", "Math", "JSON"})
     view = f'''"use client";
 // Generated from the approved design ({os.path.basename(src)}) by scripts/dc2tsx.py. Edit the design, then regenerate.
 /* eslint-disable */
@@ -260,6 +267,7 @@ import {{ css, useBoard }} from "@/lib/board";
 import {{ linkFor }} from "@/lib/links";
 import {{ FormHost }} from "@/components/FormHost";
 import {{ Taster }} from "@/components/Taster";
+import {{ AtlasBuy, AtlasWhen }} from "@/components/AtlasSale";
 import {{ Component as Logic }} from "./{comp}Logic";
 
 export default function {comp}View(props: Record<string, unknown> = {{}}) {{
