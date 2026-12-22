@@ -37,6 +37,9 @@ def field_html(f):
     elif f['type'] == 'number':
         ph = f.get('ph', '')
         inner = (f'<label style="{LBL}">{label}<input type="number" inputmode="numeric" min="0" placeholder="{ph}" value="{{{{ val_{k} }}}}" onInput="{{{{ ch_{k} }}}}" style="{SEL}"></label>')
+    elif f['type'] == 'text':
+        ph = f.get('ph', '')
+        inner = (f'<label style="{LBL}">{label}<input type="text" placeholder="{ph}" value="{{{{ val_{k} }}}}" onInput="{{{{ ch_{k} }}}}" style="{SEL}"></label>')
     elif f['type'] == 'quiz':
         Q = f'quiz_{k}'
         inner = (f'<div style="display:flex;flex-direction:column;gap:12px">'
@@ -99,9 +102,12 @@ F.forEach(f => {
       bar: 'display:block;height:100%;border-radius:99px;background:#4f46e5;width:' + Math.round(100 * A.length / N) + '%',
       back: () => this.setState({ [k]: A.slice(0, -1) }), restart: () => this.setState({ [k]: [] }),
       opts: q.opts.map(o => ({ label: o[1], desc: o[2] || '', pick: () => this.setState({ [k]: A.concat([o[0]]) }) })) }; }
+  if (f.type === 'text') { out['val_' + k] = st[k] || ''; out['ch_' + k] = (e) => this.setState({ [k]: e.target.value }); }
   if (f.type === 'number') { out['val_' + k] = st[k] === '' || st[k] == null ? '' : String(st[k]); out['ch_' + k] = (e) => this.setState({ [k]: e.target.value === '' ? '' : Number(e.target.value) }); }
 });
-const H = { gbp, pct, barStyle, bandStyle };
+const self = this; const cache = this._c || (this._c = {});
+const get = (url) => { if (typeof window === 'undefined') return null; if (!(url in cache)) { cache[url] = null; fetch(url).then(r => r.json()).then(j => { cache[url] = j; self.setState({ _t: Date.now() }); }).catch(() => { cache[url] = { error: true }; self.setState({ _t: Date.now() }); }); } return cache[url]; };
+const H = { gbp, pct, barStyle, bandStyle, get };
 const s = (function (st, H) {
 __COMPUTE__
 })(st, H);
