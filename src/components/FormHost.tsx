@@ -1,4 +1,5 @@
 "use client";
+import type { WaitlistPath } from "@/lib/atlas";
 import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 
 type Kind = "waitlist" | "good";
@@ -31,7 +32,7 @@ export function FormHost({ kind, style, children }: { kind: Kind | string; style
         const r = await fetch("/api/atlas/waitlist", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: f.get("email"), who: f.get("who") || "parent", path: "unsure", consent: true }),
+          body: JSON.stringify({ email: f.get("email"), who: f.get("who") || "parent", path: "unsure" as WaitlistPath, consent: true }),
         });
         if (!r.ok) throw new Error(String(r.status));
         setStatus({ tone: "ok", text: "You\u2019re on the List. We\u2019ll Email You as Soon as Career Assessments Open." });

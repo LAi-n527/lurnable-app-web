@@ -4,7 +4,8 @@ import { NextResponse } from "next/server";
 // ATLAS_APP_SECRET is set in Vercel's environment settings, never in this repo.
 const ATLAS_BASE = process.env.ATLAS_API_BASE ?? "https://lurnable.ai";
 const WHO = new Set(["parent", "student_18_plus"]);
-const PATHS = new Set(["careers", "subjects", "course", "country", "full", "unsure"]);
+// lurnable.ai PR 457: the waitlist path is "atlas", "full" or "unsure".
+const PATHS = new Set(["atlas", "full", "unsure"]);
 
 export async function POST(req: Request) {
   const secret = (process.env.ATLAS_APP_SECRET ?? process.env.ATLAS_APP_SECRE);
