@@ -55,6 +55,7 @@ export const redirectList: R[] = [
   r("/for-students", "/advisory"),
   r("/for-parents", "/advisory"),
   r("/for-india", "/advisory"),
+  r("/for-uae", "/advisory"),
   r("/for-schools", "https://lurnable.ai"),
   r("/for-educators", "https://lurnable.ai"),
   r("/counselling-options-compared", "/advisory"),

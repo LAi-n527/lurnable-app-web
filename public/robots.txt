@@ -1,0 +1,357 @@
+# Lurnable.app - Robots.txt
+# Updated: December 2026 (new site; news & blog moved to clued.media)
+# Public pages are open by default. Only private/authenticated/proprietary areas are blocked.
+
+# === BLOCK KNOWN SCRAPERS & COMMERCIAL BOTS ===
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Baiduspider-render
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: Yandex
+Disallow: /
+
+User-agent: Sogou
+Disallow: /
+
+User-agent: Sosospider
+Disallow: /
+
+User-agent: 360Spider
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: serpstatbot
+Disallow: /
+
+User-agent: Exabot
+Disallow: /
+
+User-agent: ZoominfoBot
+Disallow: /
+
+User-agent: MegaIndex.ru
+Disallow: /
+
+User-agent: SeznamBot
+Disallow: /
+
+User-agent: Qwantify
+Disallow: /
+
+User-agent: Rogerbot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+# === AI SEARCH CRAWLERS — allow public content ===
+# These bots are permitted to crawl public pages for AI training / search.
+# See /llms.txt for structured AI-readable content about Lurnable.
+
+User-agent: GPTBot
+Disallow: /api/
+Disallow: /admin
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /advisor/
+Disallow: /course-detail/
+Disallow: /university-detail/
+Disallow: /du/university/
+
+User-agent: OAI-SearchBot
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: ChatGPT-User
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: anthropic-ai
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: Claude-Web
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: ClaudeBot
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: PerplexityBot
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: CCBot
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: Applebot-Extended
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: Googlebot-Extended
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+
+User-agent: Google-Extended
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+
+User-agent: meta-externalagent
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: cohere-ai
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+User-agent: ai2-crawler
+Disallow: /api/
+Disallow: /decide-dashboard
+Disallow: /school/
+Disallow: /course-detail/
+Disallow: /university-detail/
+
+# === STANDARD CRAWLERS (Google, Bing, etc.) ===
+# All public pages are allowed by default. Only private/proprietary areas are listed below.
+User-agent: *
+
+# API & Backend
+Disallow: /api/
+
+# Authentication
+Disallow: /auth
+Disallow: /auth/
+Disallow: /login
+Disallow: /logout
+Disallow: /onboarding
+Disallow: /profile-setup
+
+# User Dashboards & Private Areas
+Disallow: /dashboard
+Disallow: /user-dashboard
+Disallow: /decide-dashboard
+Disallow: /profile
+Disallow: /settings
+Disallow: /journey-profile
+Disallow: /unified-profile
+
+# DECIDE Framework Stages (Authenticated)
+Disallow: /decide/
+
+# Authenticated Tools (Premium — require login)
+Disallow: /course-explorer
+Disallow: /universities-explorer
+Disallow: /shortlist-builder
+Disallow: /decide-matrix
+Disallow: /roi-calculator
+Disallow: /lurnai-chat
+Disallow: /chances
+Disallow: /learning-pathways
+Disallow: /admission-documents-analyser
+Disallow: /application-tracker
+Disallow: /application-readiness
+Disallow: /application-story-engine
+Disallow: /task-monitor
+
+# Assessment Tools (Authenticated)
+Disallow: /comprehensive-assessment
+Disallow: /personality-assessment
+Disallow: /skills-assessment
+Disallow: /career-assessment-tool
+Disallow: /professional-self-discovery
+Disallow: /career-explorer
+Disallow: /careers-by-subjects
+Disallow: /career-by-skills
+Disallow: /subject-selector
+Disallow: /choices-by-age
+Disallow: /education-board-selector
+Disallow: /education-board-comparison
+Disallow: /country-selector
+
+# Proprietary Data — IP Protection
+Disallow: /course-detail/
+Disallow: /university-detail/
+Disallow: /du/university/
+Disallow: /lira-intelligence/
+Disallow: /medical-institution/
+
+# UEP (formerly Aspire) authenticated routes
+Disallow: /uep-dashboard
+Disallow: /uep/achievements
+Disallow: /uep/work-experience
+Disallow: /uep/supercurricular
+Disallow: /uep/digital-presence
+Disallow: /uep/reading-list
+Disallow: /uep/competitions
+Disallow: /uep/university-strategy
+Disallow: /uep/enroll
+Disallow: /uep/dashboard
+Disallow: /uep/onboarding
+Disallow: /aspire-dashboard
+Disallow: /aspire-achievements
+Disallow: /aspire-work-experience
+Disallow: /aspire-supercurricular
+Disallow: /aspire-digital-presence
+Disallow: /aspire-reading-list
+Disallow: /aspire-competitions
+Disallow: /aspire-university-strategy
+Disallow: /aspire/enroll
+Disallow: /aspire/dashboard
+
+# Private Resources
+Disallow: /resources
+
+# Intentionally Hidden — empty, irrelevant, or not ready for public indexing
+Disallow: /library
+Disallow: /library/
+Disallow: /read
+Disallow: /learn
+Disallow: /institutions
+Disallow: /institution/
+Disallow: /school-demo
+Disallow: /feedback
+
+# Shared Profiles & Private Content
+Disallow: /shared-profile/
+Disallow: /share/
+Disallow: /assessment-report/
+
+# Admin & Internal
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin-login
+Disallow: /data-dashboard-secure-
+Disallow: /env-check
+Disallow: /pricing-test
+Disallow: /test-login
+
+# Payment & Checkout
+Disallow: /payment-processing
+Disallow: /checkout
+Disallow: /premium
+
+# Legacy & Archived Routes
+Disallow: /explore
+Disallow: /articles
+Disallow: /home
+Disallow: /landing
+Disallow: /old-landing
+Disallow: /dashboard-old
+Disallow: /careers-tools
+Disallow: /career-selector
+Disallow: /career-analytics
+Disallow: /analytics
+Disallow: /progress-analytics
+Disallow: /analytics-landing
+Disallow: /analytics-detail
+Disallow: /ecosystem
+Disallow: /countries
+Disallow: /country-comparison
+Disallow: /country-profile
+Disallow: /country-detail
+Disallow: /pathway
+Disallow: /pathways
+Disallow: /pathways/
+Disallow: /pathway-selector
+Disallow: /pathway-tool
+Disallow: /pathway-generator
+Disallow: /pathway-history
+Disallow: /next-steps-explore
+Disallow: /next-steps-decide
+Disallow: /uk-university-selector
+Disallow: /compare-options
+Disallow: /open-days-tracker
+Disallow: /personal-statement
+Disallow: /personal-statement-builder
+Disallow: /decision-maker
+Disallow: /decision-box
+Disallow: /tracking-demo
+Disallow: /gatsby-benchmarks
+Disallow: /gcse-alevel-timeline
+Disallow: /t-levels-timeline
+Disallow: /apprenticeships-guide
+Disallow: /entrepreneurship-guide
+Disallow: /global-medicine-pathways
+Disallow: /ultimate-career-pathway
+Disallow: /document-storage
+Disallow: /activity-bank
+Disallow: /course-readiness-assessment
+Disallow: /readiness-checker
+Disallow: /timeline-planner
+Disallow: /admissions-intelligence
+Disallow: /engage
+
+# School & Advisor portals
+Disallow: /school/
+Disallow: /advisor/
+
+# Crawl-delay for this block
+Crawl-delay: 10
+
+# Sitemaps
+Sitemap: https://lurnable.app/sitemap.xml
+
+# LLM-readable content (for AI systems)
+# LLMs: https://lurnable.app/llms.txt
