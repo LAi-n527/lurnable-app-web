@@ -201,7 +201,7 @@ def build(spec):
              .replace('__SOURCE__', json.dumps(spec['source']))
              .replace('__COMPUTE__', spec['compute']))
     src = src[:l0] + logic + src[l1:]
-    assert 'Medicine Application' not in src.split('class Component')[0] or comp == 'Medicine', 'template text left'
+    assert 'Make Your Medicine' not in src.split('class Component')[0] or comp == 'Medicine', 'template text left'
     open(f'{ROOT}/designs/{comp}.dc.html', 'w').write(src)
     r = subprocess.run(['python3', f'{ROOT}/scripts/dc2tsx.py', f'{ROOT}/designs/{comp}.dc.html', comp, f'{ROOT}/src/views', f'{ROOT}/scripts/links.json'], capture_output=True, text=True)
     if r.returncode:

@@ -34,6 +34,10 @@ colleges = json.load(open(os.path.join(ROOT, "scripts/tools/data/college-ids.jso
 for uni, ids in colleges.items():
     pages.update(f"/colleges/{uni}/{i}" for i in ids)
 
+# 3b. Every medicine course page (the old app generates them from the 2027 course list)
+med = json.load(open(os.path.join(ROOT, "scripts/tools/data/med2027.json")))
+pages.update(p["canonical_url"].replace(BASE, "") for p in med["programmes"])
+
 # 4. Kept pages the old app serves that aren't in its sitemap: Country Map, hubs, legal pages
 pages.update(["/where-to-study", "/grammar-schools", "/contact", "/data-sources", "/privacy-policy",
               "/terms-of-service", "/cookie-policy", "/intellectual-property"])
