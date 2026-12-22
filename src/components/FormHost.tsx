@@ -27,10 +27,6 @@ export function FormHost({ kind, style, children }: { kind: Kind | string; style
         return;
       }
       setBusy(true);
-      if (!f.get("consent")) {
-        setStatus({ tone: "error", text: "Please Tick \u201cEmail Me When Atlas Opens\u201d So We Can Let You Know." });
-        return;
-      }
       try {
         const r = await fetch("/api/atlas/waitlist", {
           method: "POST",
