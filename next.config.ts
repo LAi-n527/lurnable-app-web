@@ -13,10 +13,15 @@ const config: NextConfig = {
   },
   // Thin detail pages stay live but out of Google's index.
   async headers() {
-    return noindexPaths.map((source) => ({
-      source,
-      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
-    }));
+    return [
+      ...noindexPaths.map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
+      // Never let Vercel's CDN cache what the old app returns (dashboards, logins, /api).
+      // Only affects passed-through paths; this site's own pages are unaffected.
+      { source: "/:path*", headers: [{ key: "x-vercel-enable-rewrite-caching", value: "0" }] },
+    ];
   },
   async rewrites() {
     return {
