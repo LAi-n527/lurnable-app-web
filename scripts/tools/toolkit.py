@@ -69,7 +69,7 @@ RESULT = '''<div style="flex:1.4 1 460px;min-width:0;background:#f7f6fc;border-r
 <sc-for list="{{{{ s.bars }}}}" as="b"><div style="display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:10px;align-items:center;font-size:14px;color:#1e174d"><span style="font-weight:700;min-width:0">{{{{ b.label }}}}</span><span style="height:12px;border-radius:99px;background:#eeecf6;overflow:hidden"><span style="{{{{ b.bar }}}}"></span></span><b>{{{{ b.value }}}}</b></div></sc-for>
 </div></sc-if>
 <sc-if value="{{{{ s.hasRows }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="background:#fff;border-radius:14px;padding:6px 16px;display:flex;flex-direction:column">
-<sc-for list="{{{{ s.rows }}}}" as="r"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:11px 0;border-bottom:1px solid #f0eef8;font-size:14px;color:#1e174d"><span style="font-weight:700;min-width:0;flex:1 1 180px">{{{{ r.a }}}}<span style="display:block;font-size:12px;font-weight:500;color:#6b6690">{{{{ r.n }}}}</span></span><span style="{{{{ r.bs }}}}">{{{{ r.b }}}}</span></div></sc-for>
+<sc-for list="{{{{ s.rows }}}}" as="r"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:11px 0;border-bottom:1px solid #f0eef8;font-size:14px;color:#1e174d"><span style="font-weight:700;min-width:0;flex:1 1 180px"><a href="{{{{ r.h }}}}" style="color:#1e174d">{{{{ r.a }}}}</a><span style="display:block;font-size:12px;font-weight:500;color:#6b6690">{{{{ r.n }}}}</span></span><span style="{{{{ r.bs }}}}">{{{{ r.b }}}}</span></div></sc-for>
 </div></sc-if>
 <sc-if value="{{{{ s.hasList }}}}" hint-placeholder-val="{{{{ true }}}}"><div style="background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
 <div style="font-size:14px;font-weight:800;color:#1e174d">{{{{ s.listTitle }}}}</div>
@@ -114,7 +114,7 @@ __COMPUTE__
 s.hasBand = !!s.band; if (s.band && !s.bandStyle) s.bandStyle = bandStyle(s.band);
 s.hasLead = !!s.lead; s.hasStats = !!(s.stats && s.stats.length); s.hasBars = !!(s.bars && s.bars.length);
 s.hasRows = !!(s.rows && s.rows.length); s.hasList = !!(s.list && s.list.length);
-(s.rows || []).forEach(r => { if (!r.bs) r.bs = r.band ? bandStyle(r.band) : 'font-weight:800'; if (r.band && !r.b) r.b = r.band; if (!r.n) r.n = ''; });
+(s.rows || []).forEach(r => { if (!r.bs) r.bs = r.band ? bandStyle(r.band) : 'font-weight:800'; if (r.band && !r.b) r.b = r.band; if (!r.n) r.n = ''; if (!r.h) r.h = undefined; });
 out.s = s;
 out.source = 'Sources: ' + __SOURCE__ + ' Checked ' + CHECKED + '.';
 return out;
