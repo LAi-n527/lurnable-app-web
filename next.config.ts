@@ -3,6 +3,8 @@ import { redirectList, noindexPaths } from "./src/lib/redirects";
 
 // Public pages are prerendered; the few server routes (/api/atlas/*) keep secrets off the browser.
 // Only the paths listed for this site are sent here; everything else stays on the current Replit app.
+const OLD_APP = (process.env.OLD_APP_ORIGIN || "").replace(/\/$/, "");
+
 const config: NextConfig = {
   images: { unoptimized: true },
   // Old URLs → new pages (list and reasons in src/lib/redirects.ts).
@@ -24,11 +26,18 @@ const config: NextConfig = {
       // lurnable.app, so reviewers can click through tools that haven't been rebuilt. On lurnable.app
       // itself this never applies, because the router only sends this site the pages it has.
       fallback: [
+        // Preview only (*.vercel.app): pages this site doesn't have are shown from the live lurnable.app.
         {
           source: "/:path*",
           has: [{ type: "host", value: "(?<sub>.+)\\.vercel\\.app" }],
           destination: "https://lurnable.app/:path*",
         },
+        // Switch-over: once lurnable.app points here, every path this site doesn't have (sign-in,
+        // dashboards, /school/*, /s/:code, resets, /api, /assets, detail pages...) is passed to the old
+        // Replit app at OLD_APP_ORIGIN (its own .replit.app address). Unset = off, so it can't loop.
+        ...(OLD_APP
+          ? [{ source: "/:path*", missing: [{ type: "host" as const, value: "(?<sub>.+)\\.vercel\\.app" }], destination: `${OLD_APP}/:path*` }]
+          : []),
       ],
     };
   },

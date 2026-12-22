@@ -2,7 +2,8 @@
 // Source of truth: project doc claude/lurnable-app-url-inventory-dec-2026.md.
 // All permanent (301/308) so Google moves each page's value to the new address.
 
-type R = { source: string; destination: string; permanent: true };
+type Q = { type: "query"; key: string };
+type R = { source: string; destination: string; permanent: true; missing?: Q[] };
 const r = (source: string, destination: string): R => ({ source, destination, permanent: true });
 
 const CLUED = "https://clued.media";
@@ -48,7 +49,8 @@ export const redirectList: R[] = [
   r("/study-abroad-medical", "/medicine-chances"),
 
   // Old marketing pages
-  r("/pricing", "/career-assessments"),
+  // Stripe still returns some gift/cancel flows to /pricing?cancelled|gift-sent|error: those stay with the old app.
+  { ...r("/pricing", "/career-assessments"), missing: ["cancelled", "gift-sent", "error"].map((key) => ({ type: "query" as const, key })) },
   r("/aspire", "/uep"),
   r("/ucp-teens", "/ucp"),
   r("/ucp-athletes", "/ucp"),
