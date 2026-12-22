@@ -1,0 +1,21 @@
+{
+  "updated": "2026-12-22",
+  "note": "Every official figure the free tools use. The monthly check compares each source with what we hold and reports what changed.",
+  "sources": [
+    {"tool": "/student-finance-calculator", "data": "Student Finance England maintenance & tuition loan rates", "cycle": "2026-27", "source": "https://www.gov.uk/student-finance/new-fulltime-students", "usuallyPublished": "Spring", "checked": "2026-12-22", "next": "2027-03-01"},
+    {"tool": "/cost-of-living", "data": "UK Student visa money requirement", "cycle": "From 30 Nov 2026", "source": "https://www.gov.uk/student-visa/money", "usuallyPublished": "When changed", "checked": "2026-12-22", "next": "2027-01-22"},
+    {"tool": "/university-roi", "data": "DfE LEO graduate earnings by subject (CAH3)", "cycle": "2023-24 tax year", "source": "https://explore-education-statistics.service.gov.uk/find-statistics/graduate-labour-markets", "usuallyPublished": "June", "checked": "2026-12-22", "next": "2027-06-15"},
+    {"tool": "/oxford-calculator, /oxbridge-observatory, /oxbridge-college-explorer", "data": "Oxford course success rates (3-year averages) & typical offers", "cycle": "2023-25", "source": "https://www.ox.ac.uk/admissions/undergraduate/courses", "usuallyPublished": "July", "checked": "2026-12-22", "next": "2027-07-15"},
+    {"tool": "/oxford-calculator", "data": "Oxford admissions tests", "cycle": "2027 entry", "source": "https://www.ox.ac.uk/admissions/undergraduate/applying-to-oxford/guide/admissions-tests", "usuallyPublished": "Spring", "checked": "2026-12-22", "next": "2027-04-01"},
+    {"tool": "/cambridge-calculator, /oxbridge-observatory, /oxbridge-college-explorer/cambridge", "data": "Cambridge applications & offers by course and college", "cycle": "2025 cycle", "source": "https://www.undergraduate.study.cam.ac.uk/apply/statistics", "usuallyPublished": "May-June", "checked": "2026-12-22", "next": "2027-06-01"},
+    {"tool": "/lse-calculator", "data": "LSE applications & places per programme; standard offers", "cycle": "2025 / 2027 entry", "source": "https://www.lse.ac.uk/study-at-lse/undergraduate", "usuallyPublished": "Autumn", "checked": "2026-12-22", "next": "2027-10-01"},
+    {"tool": "/imperial-calculator", "data": "Imperial applications & offers by department; minimum entry standards", "cycle": "2025 / 2027 entry", "source": "https://www.imperial.ac.uk/admin-services/strategic-planning/statistics/transparency-information/", "usuallyPublished": "Spring", "checked": "2026-12-22", "next": "2027-04-01"},
+    {"tool": "/ivy-calculator", "data": "Ivy League admit rates (Harvard & Cornell pending)", "cycle": "Class of 2030", "source": "Each university's admissions announcement", "usuallyPublished": "March-November", "checked": "2026-12-22", "next": "2027-01-22"},
+    {"tool": "/medicine-chances", "data": "UCAT test-cohort deciles", "cycle": "2026", "source": "https://www.ucat.ac.uk/results/test-statistics/", "usuallyPublished": "October", "checked": "2026-12-22", "next": "2027-10-15"},
+    {"tool": "/iit-predictor", "data": "JoSAA closing ranks (IITs, open, gender-neutral, final round)", "cycle": "2026 round 5", "source": "https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx", "usuallyPublished": "June-July", "checked": "2026-12-22", "next": "2027-07-31"},
+    {"tool": "/iim-predictor", "data": "IIM published minimum CAT percentiles (7 IIMs)", "cycle": "2026-28 batch", "source": "Each IIM's admission policy", "usuallyPublished": "August-December", "checked": "2026-12-22", "next": "2027-08-31"},
+    {"tool": "/entrance-exams", "data": "Exam directory & 2027-cycle dates", "cycle": "2027", "source": "Each exam's official website", "usuallyPublished": "Rolling", "checked": "2026-12-22", "next": "2027-01-22"},
+    {"tool": "/cuet", "data": "CUET (UG) programme mappings", "cycle": "2026", "source": "https://cuet.nta.nic.in", "usuallyPublished": "Spring", "checked": "2026-12-22", "next": "2027-03-01"},
+    {"tool": "/ucas-points-calculator", "data": "UCAS Tariff", "cycle": "Current", "source": "https://www.ucas.com/ucas/tariff-calculator", "usuallyPublished": "Late summer", "checked": "2026-12-22", "next": "2027-09-01"}
+  ]
+}
