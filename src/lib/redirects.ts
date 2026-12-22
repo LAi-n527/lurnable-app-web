@@ -62,6 +62,8 @@ export const redirectList: R[] = [
   r("/is-university-counselling-worth-it", "/advisory"),
   r("/advisory/decision-clarity-call", FRONT_DESK),
   r("/about", "https://www.lurnable.com/about"),
+  // Institutional IP notice belongs with the schools platform; Terms §4 covers copyright & trade marks here.
+  r("/intellectual-property", "/terms-of-service#s4"),
   r("/frameworks", "https://www.lurnable.com/about"),
   r("/career-education-decision-intelligence", "https://www.lurnable.com/about"),
   r("/course-explorer-info", "/career-assessments"),
