@@ -14,7 +14,7 @@ const G = [
   ['What Comes After GCSEs?', 'Post-GCSE Pathways Quiz', '/post-gcse'],
   ['What Should I Do After University?', 'After Graduation Quiz', '/after-graduation'] ] },
  { k: 'unis', title: 'Universities & Admissions', bg: '#fdeceb', ink: '#b42318', next: 'UEP', nextHref: '/uep', items: [
-  ['How Do My Grades Compare With Entry Requirements?', 'Admission Calculator', '/admission-calculator'],
+  ['Which Admission Calculator Do I Need?', 'Admission Chances Guide', '/admission-calculator'],
   ['Which Uni Is My Number One?', 'University XI', '/university-xi'],
   ['Which Uni Wins Head-to-Head?', 'Compare Universities', '/compare'],
   ['Which Courses Fit Me?', 'Course Explorer', '/course-explorer'],
@@ -29,6 +29,7 @@ const G = [
   ['Which Cambridge College Suits Me?', 'Cambridge College Selector', '/cambridge-college-selector'],
   ['How Do I Compare for Oxford?', 'Oxford Calculator', '/oxford-calculator'],
   ['How Do I Compare for Cambridge?', 'Cambridge Calculator', '/cambridge-calculator'],
+  ['Which Colleges Made the Most Offers in My Subject?', 'College Explorer by Subject', '/oxbridge-college-explorer'],
   ['How Competitive Is Each College, by Subject?', 'Oxbridge Observatory', '/oxbridge-observatory'],
   ['What Is Each College Really Like?', 'College Profiles', '/colleges/oxford'] ] },
  { k: 'medicine', title: 'Medicine', bg: '#effcd2', ink: '#3d5a00', next: 'UEP', nextHref: '/uep', items: [
