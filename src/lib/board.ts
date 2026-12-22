@@ -17,11 +17,11 @@ export class DCLogic {
 }
 
 /** Runs a board's logic as a React hook; any setState re-renders the page. */
-export function useBoard(Logic: new (p: Record<string, unknown>) => DCLogic) {
+export function useBoard(Logic: new (p: Record<string, unknown>) => DCLogic, props: Record<string, unknown> = {}) {
   const [, bump] = useState(0);
   const ref = useRef<DCLogic | null>(null);
   if (!ref.current) {
-    const inst = new Logic({});
+    const inst = new Logic(props);
     const set = inst.setState.bind(inst);
     inst.setState = (patch) => {
       set(patch);

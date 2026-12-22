@@ -222,6 +222,9 @@ class Emit:
                 for m in BIND.finditer(v):
                     self.bound(m.group(1))
             name = ATTR.get(k, k)
+            # Option values stay plain; a bound select value is controlled (it changes with state).
+            if k == "value" and (n.tag == "option" or (n.tag == "select" and v and BIND.fullmatch(v.strip()))):
+                name = "value"
             parts.append(f"{name}={attr_val(k, v)}")
         open_ = "<" + n.tag + ("" if not parts else " " + " ".join(parts))
         if n.tag in VOID or (not n.kids and n.tag in ("path", "circle", "rect", "line", "polyline", "polygon", "stop", "ellipse")):
@@ -255,8 +258,8 @@ import {{ FormHost }} from "@/components/FormHost";
 import {{ Taster }} from "@/components/Taster";
 import {{ Component as Logic }} from "./{comp}Logic";
 
-export default function {comp}View() {{
-  const v: any = useBoard(Logic);
+export default function {comp}View(props: Record<string, unknown> = {{}}) {{
+  const v: any = useBoard(Logic, props);
   const {{ {", ".join(keys)} }} = v;
   return (<>{body}</>);
 }}
