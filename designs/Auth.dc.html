@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign In · Lurnable.app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1e174d;text-decoration:none}a:hover{opacity:.85}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;color:#1e174d;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;box-sizing:border-box}
+.cmp{border-collapse:separate;border-spacing:0;overflow:clip}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="font-family:Figtree,system-ui,sans-serif;color:#4a4470;background:#fff;width:100%">
+
+<header id="top" style="background:#1e174d">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="#" style="display:flex;align-items:center;gap:10px"><svg width="36" height="36" viewBox="0 0 300 300" role="img" aria-label="Lurnable" style="border-radius:9px;flex:none"><rect width="300" height="300" fill="#2b2366"/><g fill="#fe0000"><path d="M111 23.5H179.5L127.5 223H58Z"/><path d="M171.5 153H241.5L224.5 219C219.5 238 208 254 192 264C177 272 160 275 142.5 276L140 251.2C155 249 166 243 173 235C176.5 231 178.8 227 179.5 223.4H152.5Z"/></g></svg><span style="font:800 21px Figtree,sans-serif;color:#fff">Lurnable</span></a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px;font-weight:600">
+<a href="#assess" style="color:#fff">Career Assessments</a>
+<a href="#advisory" style="color:#fff">Advisory Programmes</a>
+<a href="#results" style="color:#fff">Impact &amp; Outcomes</a>
+<a href="#" style="color:#fff">Free Tools</a>
+<a href="/auth" aria-current="page" style="color:#c8f560">Sign In</a>
+<a href="#" style="background:#c8f560;color:#1e174d;padding:10px 16px;border-radius:10px;font-weight:800">Book a Free Consultation</a>
+</nav>
+</div>
+<div class="wrap" style="padding-top:30px;padding-bottom:44px">
+<div style="font-size:14px;color:#c9c3ec"><a href="/" style="color:#c9c3ec">Lurnable</a> › <span style="color:#fff">Sign In</span></div>
+<h1 style="color:#fff;font-size:50px;line-height:1.06;font-weight:800;margin-top:14px">Welcome to <span style="color:#c8f560">Lurnable</span></h1>
+<p style="color:#c9c3ec;font-size:18px;margin:12px 0 0;max-width:640px">One Google Sign-In for Your Saved Tools, Shortlist &amp; Atlas Report.</p>
+</div>
+</header>
+<main id="main">
+
+<section class="wrap" style="padding-top:36px;padding-bottom:56px">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div style="flex:1 1 380px;min-width:0;border:1.5px solid #eeecf6;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:16px">
+<h2 style="font-size:28px;font-weight:800">Sign In or Create Your Free Account</h2>
+<x-google></x-google>
+<p style="font-size:15px;margin:0">New Here? Google Creates Your Free Account When You Continue.</p>
+<div style="background:#f7f6fc;border-radius:14px;padding:14px 16px;font-size:14px;color:#1e174d;font-weight:600">For Students 13+ With Their Own Account · Younger Students Join Through a Parent</div>
+<p style="font-size:13px;margin:0">By Continuing You Agree to Our <a href="/terms-of-service" style="color:#4f46e5;font-weight:700">Terms</a> &amp; <a href="/privacy-policy" style="color:#4f46e5;font-weight:700">Privacy Policy</a>.</p>
+</div>
+<div style="flex:1 1 340px;min-width:0;background:#eefad4;border-radius:22px;padding:30px;display:flex;gap:20px;align-items:center">
+<div style="flex:1 1 auto;min-width:0">
+<div style="font-size:14px;font-weight:800;color:#3d5a00">Waiting for You Inside</div>
+<ul style="list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:12px;font-size:16px;color:#1e174d;font-weight:700">
+<li style="display:flex;gap:10px"><span style="color:#3d5a00">✓</span>Your Shortlist of Careers, Courses &amp; Universities</li>
+<li style="display:flex;gap:10px"><span style="color:#3d5a00">✓</span>Every Free Tool Result, Saved</li>
+<li style="display:flex;gap:10px"><span style="color:#3d5a00">✓</span>Your Lurnable Atlas Report</li>
+<li style="display:flex;gap:10px"><span style="color:#3d5a00">✓</span>Atri, Ready to Help With Your Next Step</li>
+</ul>
+</div>
+<img src="/brand/atri.webp" alt="" width="120" height="160" style="flex:none;width:120px;height:auto">
+</div>
+</div>
+</section>
+</main>
+<footer style="background:#1e174d;color:#c9c3ec">
+<div class="wrap" style="padding-top:40px;padding-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;font-size:14px">
+<div><div style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 300 300" role="img" aria-label="Lurnable" style="border-radius:8px;flex:none"><rect width="300" height="300" fill="#2b2366"/><g fill="#fe0000"><path d="M111 23.5H179.5L127.5 223H58Z"/><path d="M171.5 153H241.5L224.5 219C219.5 238 208 254 192 264C177 272 160 275 142.5 276L140 251.2C155 249 166 243 173 235C176.5 231 178.8 227 179.5 223.4H152.5Z"/></g></svg><span style="font:800 19px Figtree,sans-serif;color:#fff">Lurnable</span></div><p style="margin:10px 0 0">Decision Intelligence for Education &amp; Careers</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Career Assessments</div><a href="#" style="color:#fff">Lurnable Atlas</a><a href="#" style="color:#fff">Compare Prices</a><a href="#" style="color:#fff">Join the Waitlist</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Advisory Programmes</div><a href="#" style="color:#fff">Polymaths</a><a href="#" style="color:#fff">UCP</a><a href="#" style="color:#fff">UEP</a><a href="#" style="color:#fff">Impact &amp; Outcomes</a><a href="#" style="color:#fff">Lurnable for Good</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Free Tools</div><a href="#" style="color:#fff">Careers &amp; Subjects</a><a href="#" style="color:#fff">Universities</a><a href="#" style="color:#fff">Oxford &amp; Cambridge</a><a href="#" style="color:#fff">Medicine</a><a href="#" style="color:#fff">Data &amp; Guides</a></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="color:#c8f560;font-weight:800">Lurnable</div><a href="#" style="color:#fff">About</a><a href="#" style="color:#fff">Meet Atri</a><a href="#" style="color:#fff">Contact</a><a href="#" style="color:#fff">Clued</a><a href="#" style="color:#fff">Linkuble</a></div>
+</div>
+<div class="wrap" style="border-top:1px solid #3a3270;padding-top:16px;padding-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px"><span>© 2026 Lurnable Ltd · UKPRN 10089493</span><span style="display:flex;gap:18px"><a href="#" style="color:#c9c3ec">Privacy</a><a href="#" style="color:#c9c3ec">Terms</a><a href="#" style="color:#c9c3ec">Cookies</a></span></div>
+</footer>
+<a href="#top" aria-label="Back to Top" style="position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;background:#c8f560;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(30,23,77,.25);z-index:50"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="#1e174d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2398}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
