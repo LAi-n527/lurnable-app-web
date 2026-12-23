@@ -186,6 +186,13 @@ class Emit:
             self.used.add("Taster")
             style = a.get("style")
             return "<Taster" + (" style=" + css_obj(style) if style else "") + " />"
+        if n.tag == "x-save":
+            self.used.add("SaveResult")
+            self.bound("s")
+            return "<SaveResult tool=" + json.dumps(a.get("data-tool", "tool")) + " result={s} />"
+        if n.tag == "x-atlas-status":
+            self.used.add("AtlasStatus")
+            return "<AtlasStatus />"
         if n.tag == "x-google":
             self.used.add("GoogleSignIn")
             return "<GoogleSignIn />"
@@ -264,7 +271,7 @@ def main():
         links = {k: (v.replace("audience=parent", "programme=" + prog) if "lurnable.ai/ask" in v else v) for k, v in links.items()}
     e = Emit(links)
     body = "".join(e.node(k) for k in p.root.kids)
-    keys = sorted(e.used - e.loopvars - {"css", "linkFor", "FormHost", "Taster", "AtlasBuy", "AtlasWhen", "AtriLauncher", "GoogleSignIn", "true", "false", "null", "undefined", "React", "String", "Math", "JSON"})
+    keys = sorted(e.used - e.loopvars - {"css", "linkFor", "FormHost", "Taster", "AtlasBuy", "AtlasWhen", "AtriLauncher", "GoogleSignIn", "SaveResult", "AtlasStatus", "true", "false", "null", "undefined", "React", "String", "Math", "JSON"})
     view = f'''"use client";
 // Generated from the approved design ({os.path.basename(src)}) by scripts/dc2tsx.py. Edit the design, then regenerate.
 /* eslint-disable */
@@ -276,6 +283,7 @@ import {{ Taster }} from "@/components/Taster";
 import {{ AtlasBuy, AtlasWhen }} from "@/components/AtlasSale";
 import {{ AtriLauncher }} from "@/components/AtriLauncher";
 import {{ GoogleSignIn }} from "@/components/GoogleSignIn";
+import {{ SaveResult, AtlasStatus }} from "@/components/FamilyBridge";
 import {{ Component as Logic }} from "./{comp}Logic";
 
 export default function {comp}View(props: Record<string, unknown> = {{}}) {{
