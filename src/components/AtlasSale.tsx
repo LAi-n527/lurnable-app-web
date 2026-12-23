@@ -81,6 +81,7 @@ export function AtlasWhen({ when, children }: { when: "soon" | "sale" | "bought"
   const list = useProducts();
   const [bought, setBought] = useState(false);
   useEffect(() => { setBought(new URLSearchParams(location.search).has("bought")); }, []);
+  if (list === null && !bought) return null; // wait for the sale state, so nothing flickers
   const onSale = !!list?.some((p) => p.available);
   const state = bought ? "bought" : onSale ? "sale" : "soon";
   if (state !== when) return null;
