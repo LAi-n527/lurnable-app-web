@@ -4,9 +4,9 @@
 // exactly as they are. This page only restyles the door.
 import { useEffect, useState } from "react";
 
-// Where a signed-in visitor goes when the address names no safe page. Today that is the old dashboard;
-// at launch this becomes "/api/handoff/family" (the new family dashboard), on Nithya's go-ahead.
-const DEFAULT_AFTER = "/decide-dashboard";
+// Where a signed-in visitor goes when the address names no safe page: the new family dashboard
+// (via the hand-off; school-linked accounts are sent back to their usual page by the old app).
+const DEFAULT_AFTER = "/api/handoff/family";
 
 // Only same-site paths, never back to /auth (that would loop) and never another site.
 function safeTarget(raw: string | null): string | null {
