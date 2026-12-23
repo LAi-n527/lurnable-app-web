@@ -1,9 +1,10 @@
 "use client";
 // Makes the Atri mascot on the home page do something: a small card with three ways to get help.
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { openAtriChat } from "@/components/AtriChat";
 
 const LINKS = [
-  { label: "Ask Atri a Question", note: "Our AI Coach, Any Time", href: "/atri-ai", primary: true },
+  { label: "Ask Atri a Question", note: "Our AI Coach, Any Time", href: "#atri", primary: true, chat: true },
   { label: "Message Us on WhatsApp", note: "+44 7830 850845", href: "https://wa.me/447830850845", external: true },
   { label: "Book a Free Consultation", note: "Talk It Through With Our Team", href: "https://lurnable.ai/ask?source=lurnable.app&audience=parent", external: true },
 ];
@@ -44,6 +45,7 @@ export function AtriLauncher({ children }: { children: ReactNode }) {
             <a
               key={l.label}
               href={l.href}
+              onClick={"chat" in l && l.chat ? (e) => { e.preventDefault(); setOpen(false); openAtriChat(); } : undefined}
               {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               style={{ display: "flex", flexDirection: "column", gap: 2, borderRadius: 12, padding: "11px 14px", textDecoration: "none", background: l.primary ? "#1e174d" : "#f7f6fc", color: l.primary ? "#fff" : "#1e174d" }}
             >

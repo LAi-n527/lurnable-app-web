@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./board.css";
 import { Consent } from "@/components/Consent";
+import { AtriChat } from "@/components/AtriChat";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lurnable.app"),
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body id="top">
         {children}
         <Consent />
+        <AtriChat />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_LD) }} />
       </body>
