@@ -1,5 +1,17 @@
 import type { NextConfig } from "next";
 import { redirectList, noindexPaths } from "./src/lib/redirects";
+import { assertNotProtected } from "./src/lib/protected";
+
+assertNotProtected(redirectList.map((r) => r.source), "Redirects");
+assertNotProtected(noindexPaths, "Hide-from-Google rules");
+// No page or API route of this site may be built over a B2B/Aalam path.
+{
+  const fs = require("fs") as typeof import("fs");
+  const walk = (d: string, base = ""): string[] =>
+    fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? [base + "/" + e.name, ...walk(d + "/" + e.name, base + "/" + e.name)] : []);
+  assertNotProtected(walk(__dirname + "/src/app"), "Pages of this site");
+}
 
 // Public pages are prerendered; the few server routes (/api/atlas/*) keep secrets off the browser.
 // Only the paths listed for this site are sent here; everything else stays on the current Replit app.
