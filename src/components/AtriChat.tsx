@@ -74,18 +74,24 @@ export function AtriChat() {
     setText("");
     setBusy(true);
     try {
-      if (!readCookie("csrf_token")) await fetch("/api/csrf-token", { credentials: "include" });
-      const r = await fetch("/api/lurnai/chat", {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json", "x-csrf-token": readCookie("csrf_token") },
-        body: JSON.stringify({
-          messages: next.filter((m) => m !== HELLO).slice(-8),
-          conversationId,
-          page: window.location.pathname,
-          pageContext: "public-website",
-        }),
+      const body = JSON.stringify({
+        messages: next.filter((m) => m !== HELLO).slice(-8),
+        conversationId,
+        page: window.location.pathname,
+        pageContext: "public-website",
       });
+      const ask = async (fresh: boolean) => {
+        if (fresh || !readCookie("csrf_token")) await fetch("/api/csrf-token", { credentials: "include", cache: "no-store" });
+        return fetch("/api/lurnai/chat", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", "x-csrf-token": readCookie("csrf_token") },
+          body,
+        });
+      };
+      // One quiet retry with a fresh security token if the first try fails for any reason but the daily limit.
+      let r = await ask(false).catch(() => null);
+      if (!r || (!r.ok && r.status !== 429)) r = await ask(true);
       const data = await r.json().catch(() => ({}));
       if (data.conversationId) setConversationId(data.conversationId);
       const reply =
