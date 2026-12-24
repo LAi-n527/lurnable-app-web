@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./board.css";
 import { Consent } from "@/components/Consent";
 import { AtriChat } from "@/components/AtriChat";
+import { Festive } from "@/components/Festive";
 import { OutboundTags } from "@/components/OutboundTags";
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <body id="top">
+        <Festive />
         {children}
         <Consent />
         <AtriChat />
