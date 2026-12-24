@@ -41,11 +41,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ signin_url: `/api/auth/google?redirect=${encodeURIComponent(back)}` }, { status: 401 });
   }
 
+  // lurnable.ai charges the fixed local price for this country (GBP, INR, AED, EUR, else USD).
+  const country = (req.headers.get("x-vercel-ip-country") ?? "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2);
   const r = await fetch(`${ATLAS_BASE}/api/atlas/checkout`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${secret}` },
     body: JSON.stringify({
       product,
+      ...(country ? { country } : {}),
       buyer: user.name ? user : { email: user.email },
       return_url: `${SITE}/career-assessments?bought=${product}#price`,
       cancel_url: `${SITE}/career-assessments#price`,

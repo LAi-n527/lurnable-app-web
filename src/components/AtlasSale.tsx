@@ -3,7 +3,8 @@
 // Buy shows for a product only when lurnable.ai says it's available; otherwise Join the Waitlist.
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
-type Product = { id: "atlas" | "full"; name: string; amount_minor: number; currency: string; available: boolean };
+type Money = { amount_minor: number; currency: string };
+type Product = { id: "atlas" | "full"; name: string; amount_minor: number; currency: string; available: boolean; local?: Money };
 
 let cache: Promise<Product[]> | null = null;
 function products(): Promise<Product[]> {
@@ -20,9 +21,14 @@ function useProducts() {
   return list;
 }
 
-const money = (p: Product) =>
-  new Intl.NumberFormat("en-GB", { style: "currency", currency: p.currency, minimumFractionDigits: p.amount_minor % 100 ? 2 : 0 })
-    .format(p.amount_minor / 100);
+// The price charged: the local amount lurnable.ai set for the visitor's country (£49, ₹5,000, $49, AED 199, €49).
+const SYMBOL: Record<string, string> = { GBP: "£", INR: "₹", USD: "$", EUR: "€", AED: "AED " };
+const money = (p: Product) => {
+  const m = p.local ?? { amount_minor: p.amount_minor, currency: p.currency };
+  const v = m.amount_minor / 100;
+  const n = v.toLocaleString(m.currency === "INR" ? "en-IN" : "en-GB", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  return (SYMBOL[m.currency] ?? m.currency + " ") + n;
+};
 
 async function checkout(product: string): Promise<string | null> {
   const r = await fetch("/api/atlas/checkout", {
