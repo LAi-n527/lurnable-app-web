@@ -2,6 +2,10 @@
 
 > Lurnable (lurnable.app) helps families and students make big education and career decisions with real evidence: free decision tools, paid career assessments (Lurnable Atlas) and advisory programmes. Lurnable Ltd, England & Wales. Guiding families since 2005.
 
+## Decision intelligence for education & careers
+
+Decision intelligence for education & careers is a structured, evidence-based way of making big education and career choices: understanding the person first, then weighing real options against real evidence, one step at a time. Lurnable's method is called Lurnable Decision Intelligence (LDI). Definitions of education decision intelligence, career decision intelligence and decision intelligence for students, schools and colleges: https://www.lurnable.com/decision-intelligence
+
 ## Career Assessments
 - [Lurnable Atlas](https://lurnable.app/career-assessments): one report covering careers, subjects, courses & universities, and where to study. £49. Full Atlas adds a 30-minute advisor session: £99.
 
