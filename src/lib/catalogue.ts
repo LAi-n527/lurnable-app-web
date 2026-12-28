@@ -27,7 +27,7 @@ export type Topic = (typeof TOPICS)[number];
 
 /** Claims other Lurnable sites may repeat word for word. Anything else needs approval. */
 export const APPROVED_CLAIMS = [
-  "Guiding Families & Students Since 2005",
+  "Guiding Education Decisions Since 2005",
   "25,000 Students & Parents Reached",
   "Top Universities Worldwide Have Made Our Students Offers",
   "Funded by Innovate UK",

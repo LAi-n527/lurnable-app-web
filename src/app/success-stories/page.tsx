@@ -4,7 +4,7 @@ import View from "@/views/ImpactView";
 
 export const metadata: Metadata = withSeo({
   title: { absolute: 'Impact & Outcomes · Offers From Top Universities Worldwide' },
-  description: 'Where Lurnable students have received offers, the books and projects they have published, and what families say. Guiding families since 2005.',
+  description: 'Where Lurnable students have received offers, the books and projects they have published, and what families say. Guiding education decisions since 2005.',
   alternates: { canonical: 'https://lurnable.app/success-stories' },
 });
 
