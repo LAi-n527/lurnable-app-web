@@ -21,6 +21,20 @@ export const STAGES = {
 } as const;
 export type Stage = keyof typeof STAGES;
 
+/** The same four topics as Clued's article feed (clued.media/feed.json), so an article can be matched to a tool or product. */
+export const TOPICS = ["Careers", "AI & Work", "Choosing a Path", "Study Abroad"] as const;
+export type Topic = (typeof TOPICS)[number];
+
+/** Claims other Lurnable sites may repeat word for word. Anything else needs approval. */
+export const APPROVED_CLAIMS = [
+  "Guiding Families & Students Since 2005",
+  "25,000 Students & Parents Reached",
+  "Top Universities Worldwide Have Made Our Students Offers",
+  "Funded by Innovate UK",
+  "No Commissions From Universities",
+  "Prices Shown Up Front",
+];
+
 export type Money = { amount_minor: number; currency: string };
 
 export type Product = {
@@ -41,6 +55,11 @@ export type Product = {
   /** Where the visitor buys or enquires. For enquiries, add `source` (see the integration handover). */
   action_url: string;
   consultation_url: string;
+  cta_label: string;
+  topics: Topic[];
+  /** What the page must not be made to promise, and who it doesn't suit. */
+  limits: string[];
+  related: string[];
   faqs: { q: string; a: string }[];
 };
 
@@ -58,6 +77,9 @@ export const PRODUCTS: Product[] = [
     duration: "Online, at the student's own pace. No completion time is published.",
     how_to_buy: "online_checkout", payment: "One payment by card (Stripe), after signing in with Google.",
     page_url: `${SITE}/career-assessments`, action_url: `${SITE}/career-assessments#price`, consultation_url: consult("advisory"),
+    cta_label: "See Prices & Buy", topics: ["Careers", "Choosing a Path", "Study Abroad"],
+    limits: ["Shows career fields that suit a student and why; it does not name one exact job.", "It is a starting point for a decision, not a prediction of grades, offers or jobs."],
+    related: ["full", "ucp"],
     faqs: [
       { q: "Who is it for?", a: "Young people from first subject choices to their first job." },
       { q: "What about Classes 6–8?", a: "A shorter, simpler Atlas that explores interests, strengths and subjects. Course, college and country choices come later. A parent gives consent and sees the report. Same price." },
@@ -76,6 +98,9 @@ export const PRODUCTS: Product[] = [
     duration: "Online, at the student's own pace, plus a 30-minute session and a check-in after 6 months.",
     how_to_buy: "online_checkout", payment: "One payment by card (Stripe), after signing in with Google.",
     page_url: `${SITE}/career-assessments`, action_url: `${SITE}/career-assessments#price`, consultation_url: consult("advisory"),
+    cta_label: "See Prices & Buy", topics: ["Careers", "Choosing a Path", "Study Abroad"],
+    limits: ["As Lurnable Atlas.", "Includes one 30-minute advisor session, not ongoing advice."],
+    related: ["atlas", "ucp"],
     faqs: [{ q: "Can we talk to someone afterwards?", a: "Yes. Full Atlas includes a 30-minute session with a Lurnable advisor, and anyone can book a free consultation." }],
   },
   {
@@ -88,6 +113,9 @@ export const PRODUCTS: Product[] = [
     duration: "Fortnightly 60-minute sessions, for up to three years.",
     how_to_buy: "free_consultation", payment: "Agreed after a free consultation; a written Proposal & Invoice is sent.",
     page_url: `${SITE}/polymaths`, action_url: consult("polymaths"), consultation_url: consult("polymaths"),
+    cta_label: "Book a Free Consultation", topics: ["Careers", "Choosing a Path"],
+    limits: ["Do not describe sessions as one-to-one; they may run in small groups.", "Not for a student who must choose subjects or apply now: suggest UCP or UEP."],
+    related: ["ucp"],
     faqs: [
       { q: "Is Polymaths one-to-one?", a: "Sessions may run one-to-one or in small groups. We'll explain the options in your free consultation." },
       { q: "Can we join from outside the UK?", a: "Yes. Sessions run online, so families join from anywhere." },
@@ -103,6 +131,9 @@ export const PRODUCTS: Product[] = [
     duration: "12+ weeks: a weekly session of about 45 minutes, plus 1–2 hours of activities.",
     how_to_buy: "free_consultation", payment: "One payment, agreed after a free consultation; a written Proposal & Invoice is sent.",
     page_url: `${SITE}/ucp`, action_url: consult("ucp"), consultation_url: consult("ucp"),
+    cta_label: "Book a Free Consultation", topics: ["Careers", "Choosing a Path"],
+    limits: ["Never described as free to start; the consultation is free, the programme is paid.", "A student already applying to university is better suited to UEP."],
+    related: ["atlas", "uep"],
     faqs: [
       { q: "What happens after 12 weeks?", a: "Most families finish with clear decisions. Some move on to UEP when university applications get closer." },
       { q: "How much time does it take?", a: "About 45 minutes a week in session, plus 1–2 hours of activities." },
@@ -120,6 +151,9 @@ export const PRODUCTS: Product[] = [
     duration: "One or two years; intensive, planned around exams and term dates.",
     how_to_buy: "free_consultation", payment: "Agreed after a free consultation; a written Proposal & Invoice is sent.",
     page_url: `${SITE}/uep`, action_url: consult("uep"), consultation_url: consult("uep"),
+    cta_label: "Book a Free Consultation", topics: ["Choosing a Path", "Study Abroad"],
+    limits: ["No promise of a university place; every offer is the student's own achievement.", "Lurnable never writes personal statements or assessed work.", "Under 15, or no direction chosen yet: suggest UCP."],
+    related: ["ucp"],
     faqs: [
       { q: "One year or two?", a: "Two years gives more time for a bigger Signature Project. We'll advise in your free consultation." },
       { q: "Does it work around exams?", a: "Yes. UEP is intensive but planned around each student's school calendar." },
@@ -146,7 +180,7 @@ export const PROGRAMME_PRICES: Record<"polymaths" | "ucp" | "uep", { label: stri
 
 export type Tool = {
   id: string; name: string; question: string; group: string; url: string;
-  stages: Stage[]; countries: string[]; for_parents: boolean;
+  stages: Stage[]; countries: string[]; topics: Topic[]; for_parents: boolean;
   free: true; registration: "none" | "required";
   /** live: works without signing in, new design. live_old_design: works, old design. sign_up_page: opens a sign-up page, not a tool. */
   status: "live" | "live_old_design" | "sign_up_page";
@@ -174,7 +208,7 @@ const G: Record<string, Row[]> = {
     ["Shortlist Builder", "Which Universities Should Be on My List?", "/shortlist-builder", ["y12_13"], ALL, "uep", { status: "live_old_design", recommend: false }],
     ["LSE Calculator", "How Do I Compare for LSE?", "/lse-calculator", ["y12_13"], ["GB"], "uep"],
     ["Imperial Calculator", "How Do I Compare for Imperial?", "/imperial-calculator", ["y12_13"], ["GB"], "uep"],
-    ["Ivy League Calculator", "How Do I Compare for the Ivy League?", "/ivy-calculator", ["y12_13"], ["US"], "uep"],
+    ["Ivy League Calculator", "How Do I Compare for the Ivy League?", "/ivy-calculator", ["y12_13"], ["US"], "uep", { topics: ["Study Abroad"] }],
     ["UCAS Points Calculator", "How Many UCAS Points Do I Have?", "/ucas-points-calculator", ["y12_13"], ["GB"], "uep"],
     ["GPA Converter", "What Is My GPA in UK Grades?", "/gpa-converter", ["y12_13", "university"], ["GB", "US", "IN"], "uep"],
   ],
@@ -210,20 +244,25 @@ const G: Record<string, Row[]> = {
     ["IIM Observatory", "How Do IIM Undergraduate Routes Compare?", "/iim-observatory", ["y12_13"], ["IN"], "uep"],
     ["CUET Hub", "Which Courses Can I Reach Through CUET?", "/cuet", ["y12_13"], ["IN"], "uep"],
     ["India Career ROI", "Is My Indian Degree Worth the Cost?", "/india-roi", ["y12_13"], ["IN"], "uep", { for_parents: true }],
-    ["IIT vs The World", "How Does IIT Compare With the World?", "/iit-vs-world", ["y12_13"], ["IN"], "uep", { for_parents: true }],
+    ["IIT vs The World", "How Does IIT Compare With the World?", "/iit-vs-world", ["y12_13"], ["IN"], "uep", { topics: ["Study Abroad", "Choosing a Path"], for_parents: true }],
     ["Entrance Exams Guide", "Which Entrance Exams Should I Know About?", "/entrance-exams", ["y10_11", "y12_13"], ["IN"], "uep", { for_parents: true }],
   ],
+};
+
+const TOPIC_OF: Record<string, Topic[]> = {
+  "Careers & Subjects": ["Careers", "Choosing a Path"],
+  "Study Abroad": ["Study Abroad"],
 };
 
 export const TOOLS: Tool[] = Object.entries(G).flatMap(([group, rows]) =>
   rows.map(([name, question, path, stages, countries, next_step, extra]) => ({
     id: path.slice(1).replace(/\//g, "-"), name, question, group, url: SITE + path, stages, countries,
-    for_parents: false, free: true as const, registration: "none" as const, status: "live" as const, recommend: true, next_step, ...extra,
+    topics: TOPIC_OF[group] ?? ["Choosing a Path" as const], for_parents: false, free: true as const, registration: "none" as const, status: "live" as const, recommend: true, next_step, ...extra,
   })));
 
 /** The free first step of Atlas: on the Career Assessments page, no sign-up, nothing saved. */
 export const FREE_STEP = {
   id: "free-step", name: "What Kind of Work Fits Me?", question: "What Kind of Work Fits Me?", group: "Career Assessments",
   url: `${SITE}/career-assessments#free-step`, stages: ["y7_9", "y10_11", "y12_13", "university"] as Stage[], countries: ["GB", "IN", "AE"],
-  for_parents: true, free: true as const, registration: "none" as const, status: "live" as const, recommend: true, next_step: "atlas" as const,
+  topics: ["Careers"] as Topic[], for_parents: true, free: true as const, registration: "none" as const, status: "live" as const, recommend: true, next_step: "atlas" as const,
 };
