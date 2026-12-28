@@ -21,3 +21,6 @@ npm install
 npm run dev      # http://localhost:3200
 npm run build    # static site in out/
 ```
+
+## Public feeds (contract v1)
+Read-only JSON for Clued, Linkuble and other Lurnable sites: `/feeds/products.json`, `/feeds/tools.json`, `/feeds/pricing.json`, `/feeds/availability.json`. Content lives in `src/lib/catalogue.ts`; Atlas prices and sale state come live from lurnable.ai. When you change a tool on `/games` or a price on a page, change the catalogue too; `npm run check:feeds` fails if they differ. This repo and the feeds are public: published facts only.
