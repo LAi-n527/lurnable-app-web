@@ -6,7 +6,6 @@ constructor(p){ super(p); this.state = { cat: 'all', q: '' }; }
 renderVals() {
 const G = [
  { k: 'careers', title: 'Careers & Subjects', bg: '#eef0ff', ink: '#4f46e5', next: 'Lurnable Atlas, Then UCP', nextHref: '/career-assessments', items: [
-  ['Which Careers Suit Me?', 'Career Explorer', '/career-explorer'],
   ["Which Career Type Am I?", 'Career Draft', '/career-draft'],
   ['How Do I Get There?', 'Ambition Engine', '/ambition-engine'],
   ['Which Subjects Should I Take?', 'Subject Builder', '/subject-builder'],
@@ -16,8 +15,6 @@ const G = [
   ['Which Admission Calculator Do I Need?', 'Admission Chances Guide', '/admission-calculator'],
   ['Which Uni Is My Number One?', 'University XI', '/university-xi'],
   ['Which Uni Wins Head-to-Head?', 'Compare Universities', '/compare'],
-  ['Which Courses Fit Me?', 'Course Explorer', '/course-explorer'],
-  ['Which Universities Should Be on My List?', 'Shortlist Builder', '/shortlist-builder'],
   ['How Do I Compare for LSE?', 'LSE Calculator', '/lse-calculator'],
   ['How Do I Compare for Imperial?', 'Imperial Calculator', '/imperial-calculator'],
   ['How Do I Compare for the Ivy League?', 'Ivy League Calculator', '/ivy-calculator'],
@@ -43,8 +40,7 @@ const G = [
   ["What's My Freedom Number?", 'Freedom Number', '/freedom-number'],
   ['Should I Take a Gap Year?', 'Gap Year Planner', '/gap-year-planner'] ] },
  { k: 'abroad', title: 'Study Abroad', bg: '#e6f6f3', ink: '#0f766e', next: 'UEP', nextHref: '/uep', items: [
-  ['Where Should I Study? Find My Best-Fit Country', 'Country Map', '/where-to-study'],
-  ['What Is It Like to Study in Each Country?', 'Country Guides', '/countries'] ] },
+  ['Where Should I Study? Find My Best-Fit Country', 'Country Map', '/where-to-study'] ] },
  { k: 'india', title: 'India Entrance & Admissions', bg: '#fff1e8', ink: '#c2410c', next: 'UEP', nextHref: '/uep', items: [
   ['Which IIT Could I Get?', 'IIT Predictor', '/iit-predictor'],
   ['Which IIMs Does My CAT Score Clear?', 'IIM Predictor', '/iim-predictor'],

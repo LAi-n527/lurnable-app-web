@@ -182,7 +182,7 @@ export type Tool = {
   id: string; name: string; question: string; group: string; url: string;
   stages: Stage[]; countries: string[]; topics: Topic[]; for_parents: boolean;
   free: true; registration: "none" | "required";
-  /** live: works without signing in, new design. live_old_design: works, old design. sign_up_page: opens a sign-up page, not a tool. */
+  /** live: works without signing in, in the current design. The other values are for a tool that isn't ready to feature. */
   status: "live" | "live_old_design" | "sign_up_page";
   /** Whether other sites should feature it now. */
   recommend: boolean;
@@ -193,7 +193,6 @@ type Row = [name: string, question: string, path: string, stages: Stage[], count
 const ALL = ["ALL"];
 const G: Record<string, Row[]> = {
   "Careers & Subjects": [
-    ["Career Explorer", "Which Careers Suit Me?", "/career-explorer", ["y7_9", "y10_11", "y12_13"], ALL, "atlas", { status: "sign_up_page", registration: "required", recommend: false }],
     ["Career Draft", "Which Career Type Am I?", "/career-draft", ["y7_9", "y10_11", "y12_13"], ALL, "atlas"],
     ["Ambition Engine", "How Do I Get There?", "/ambition-engine", ["y7_9", "y10_11", "y12_13"], ALL, "atlas"],
     ["Subject Builder", "Which Subjects Should I Take?", "/subject-builder", ["y7_9", "y10_11"], ALL, "atlas"],
@@ -204,8 +203,6 @@ const G: Record<string, Row[]> = {
     ["Admission Chances Guide", "Which Admission Calculator Do I Need?", "/admission-calculator", ["y12_13"], ALL, "uep"],
     ["University XI", "Which Uni Is My Number One?", "/university-xi", ["y10_11", "y12_13"], ALL, "uep"],
     ["Compare Universities", "Which Uni Wins Head-to-Head?", "/compare", ["y12_13"], ALL, "uep"],
-    ["Course Explorer", "Which Courses Fit Me?", "/course-explorer", ["y12_13"], ALL, "uep", { status: "sign_up_page", registration: "required", recommend: false }],
-    ["Shortlist Builder", "Which Universities Should Be on My List?", "/shortlist-builder", ["y12_13"], ALL, "uep", { status: "live_old_design", recommend: false }],
     ["LSE Calculator", "How Do I Compare for LSE?", "/lse-calculator", ["y12_13"], ["GB"], "uep"],
     ["Imperial Calculator", "How Do I Compare for Imperial?", "/imperial-calculator", ["y12_13"], ["GB"], "uep"],
     ["Ivy League Calculator", "How Do I Compare for the Ivy League?", "/ivy-calculator", ["y12_13"], ["US"], "uep", { topics: ["Study Abroad"] }],
@@ -236,7 +233,6 @@ const G: Record<string, Row[]> = {
   ],
   "Study Abroad": [
     ["Country Map", "Where Should I Study? Find My Best-Fit Country", "/where-to-study", ["y10_11", "y12_13", "university"], ALL, "uep", { for_parents: true }],
-    ["Country Guides", "What Is It Like to Study in Each Country?", "/countries", ["y12_13", "university"], ALL, "uep", { status: "live_old_design", recommend: false }],
   ],
   "India Entrance & Admissions": [
     ["IIT Predictor", "Which IIT Could I Get?", "/iit-predictor", ["y12_13"], ["IN"], "uep"],
