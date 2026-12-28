@@ -14,7 +14,7 @@ export default function AtriView() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "24px" }}><a href="/atri-ai" style={{ background: "#c8f560", color: "#1e174d", padding: "15px 22px", borderRadius: "12px", fontWeight: 800 }} >Ask Atri</a><a href="https://lurnable.ai/ask?source=lurnable.app&audience=parent" style={{ background: "#fff", color: "#1e174d", padding: "15px 22px", borderRadius: "12px", fontWeight: 800 }} target="_blank" rel="noopener noreferrer">Talk to Our Team</a></div>
           </div>
           <div style={{ flex: "1 1 300px", minWidth: 0, display: "flex", justifyContent: "center" }}>
-            <img src="/brand/atri.webp" alt="Atri, Lurnable's AI coach" width={456} height={565} style={{ width: "min(240px, 56vw)", height: "auto" }} />
+            <img src="/brand/atri.webp" alt="Atri, Lurnable's AI coach" width={456} height={565} style={{ width: "clamp(130px, 34vw, 240px)", height: "auto" }} />
           </div>
         </div>
       </header>
