@@ -14,6 +14,9 @@ export const redirectList: R[] = [
   r("/study-destination", "/where-to-study"),
   r("/career-roi", "/university-roi"),
 
+  // Meet Atri: one address
+  r("/atri", "/atri-ai"),
+
   // News & blog → Clued
   r("/news", CLUED),
   r("/news/:path*", CLUED),
