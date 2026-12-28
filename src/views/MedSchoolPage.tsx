@@ -7,21 +7,21 @@ import { withSeo } from "@/lib/seo";
 import { MED_SCHOOLS, MED_THRESHOLDS, type MedSchool, type MedCourse } from "@/lib/medSchools";
 import { tc } from "@/views/CollegeProfileView";
 
-const H = "#1e174d";
-const TINT = ["#eef0ff", "#effcd2", "#fef6e1", "#fdeee8", "#e6f6f3", "#f3efff"];
-const row = { display: "flex", justifyContent: "space-between", gap: "12px", padding: "11px 0", borderBottom: "1px solid #eeecf6", fontSize: "15px" } as const;
-const clean = (s: string) => tc((s || "").replace(/\s*\|\s*/g, ", ").replace(/\.$/, ""));
-const tests = (c: MedCourse) => (!c.tests || /^none/i.test(c.tests) ? "Not Stated" : clean(c.tests));
-const interview = (c: MedCourse) => (c.interview ? clean(c.interview) : "Not Stated");
+export const H = "#1e174d";
+export const TINT = ["#eef0ff", "#effcd2", "#fef6e1", "#fdeee8", "#e6f6f3", "#f3efff"];
+export const row = { display: "flex", justifyContent: "space-between", gap: "12px", padding: "11px 0", borderBottom: "1px solid #eeecf6", fontSize: "15px" } as const;
+export const clean = (s: string) => tc((s || "").replace(/\s*\|\s*/g, ", ").replace(/\.$/, ""));
+export const tests = (c: MedCourse) => (!c.tests || /^none/i.test(c.tests) ? "Not Stated" : clean(c.tests));
+export const interview = (c: MedCourse) => (c.interview ? clean(c.interview) : "Not Stated");
 const verified = (c: MedCourse) => c.status === "MSC 2027 verified";
-const day = (iso: string) => { const d = new Date(iso + "T12:00:00Z"); return isNaN(+d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+export const day = (iso: string) => { const d = new Date(iso + "T12:00:00Z"); return isNaN(+d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 // The course record's SJT rule, else a specific rule published with this course's UCAT figures.
-const sjtRule = (s: MedSchool, c: MedCourse) => c.sjt || MED_THRESHOLDS.find((t) => t.inst === s.name && t.code === c.code && t.sjt && !/^see /i.test(t.sjt))?.sjt || "";
+export const sjtRule = (s: MedSchool, c: MedCourse) => c.sjt || MED_THRESHOLDS.find((t) => t.inst === s.name && t.code === c.code && t.sjt && !/^see /i.test(t.sjt))?.sjt || "";
 const school = (slug: string) => MED_SCHOOLS.find((s) => s.slug === slug)!;
-const thresholds = (s: MedSchool, code?: string) => MED_THRESHOLDS.filter((t) => t.inst === s.name && (!code || t.code === code));
-const ld = (items: [string, string][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+export const thresholds = (s: MedSchool, code?: string) => MED_THRESHOLDS.filter((t) => t.inst === s.name && (!code || t.code === code));
+export const ld = (items: [string, string][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 
-function Frame({ kicker, title, sub, lead, glance, children, crumbs }: { kicker: string; title: string; sub: string; lead: string; glance: [string, string][]; children: React.ReactNode; crumbs: [string, string][] }) {
+export function Frame({ kicker, title, sub, lead, glance, children, crumbs }: { kicker: string; title: string; sub: string; lead: string; glance: [string, string][]; children: React.ReactNode; crumbs: [string, string][] }) {
   return (
     <div style={{ fontFamily: "Figtree,system-ui,sans-serif", color: "#4a4470", background: "#fff", width: "100%" }}>
       <header id="top" style={{"background": "#1e174d"}}> <div className="wrap" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "justifyContent": "space-between", "gap": "16px", "paddingTop": "16px", "paddingBottom": "16px"}}> <a href="/" style={{"display": "flex", "alignItems": "center", "gap": "10px"}}><svg width="36" height="36" viewBox="0 0 300 300" role="img" aria-label="Lurnable" style={{"borderRadius": "9px", "flex": "none"}}><rect width="300" height="300" fill="#2b2366" /><g fill="#fe0000"><path d="M111 23.5H179.5L127.5 223H58Z" /><path d="M171.5 153H241.5L224.5 219C219.5 238 208 254 192 264C177 272 160 275 142.5 276L140 251.2C155 249 166 243 173 235C176.5 231 178.8 227 179.5 223.4H152.5Z" /></g></svg><span style={{"font": "800 21px Figtree,sans-serif", "color": "#fff"}}>Lurnable</span></a> <nav aria-label="Main" style={{"display": "flex", "flexWrap": "wrap", "alignItems": "center", "gap": "24px", "fontSize": "15px", "fontWeight": "600"}}> <a href="/career-assessments" style={{"color": "#fff"}}>Career Assessments</a> <a href="/advisory" style={{"color": "#fff"}}>Advisory Programmes</a> <a href="/success-stories" style={{"color": "#fff"}}>{"Impact & Outcomes"}</a> <a href="/games" style={{"color": "#fff"}}>Free Tools</a> <a href="/auth" style={{"color": "#c9c3ec"}}>Sign In</a> <a href="https://lurnable.ai/ask?source=lurnable.app&audience=parent" style={{"background": "#c8f560", "color": "#1e174d", "padding": "10px 16px", "borderRadius": "10px", "fontWeight": "800"}} target="_blank" rel="noopener noreferrer">Book a Free Consultation</a> </nav> </div>
@@ -54,7 +54,7 @@ function Frame({ kicker, title, sub, lead, glance, children, crumbs }: { kicker:
   );
 }
 
-function Thresholds({ list }: { list: ReturnType<typeof thresholds> }) {
+export function Thresholds({ list }: { list: ReturnType<typeof thresholds> }) {
   if (!list.length) return null;
   return (
     <section className="wrap" style={{ paddingTop: "40px" }}>
@@ -72,7 +72,7 @@ function Thresholds({ list }: { list: ReturnType<typeof thresholds> }) {
   );
 }
 
-function CheckFirst({ c }: { c?: MedCourse }) {
+export function CheckFirst({ c }: { c?: MedCourse }) {
   return (
     <section className="wrap" style={{ paddingTop: "40px" }}>
       <div style={{ background: "#fef6e1", borderRadius: "22px", padding: "24px", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center", justifyContent: "space-between" }}>

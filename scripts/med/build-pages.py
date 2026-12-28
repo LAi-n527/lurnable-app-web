@@ -25,6 +25,9 @@ ts += "export type MedSchool = { slug: string; name: string; city: string; natio
 ts += "export type MedThreshold = { inst: string; code: string; year: number; group: string; score: number; type: string; sjt: string; scale: number; url: string };\n"
 ts += f"export const MED_GENERATED = {json.dumps(d['generated_on'])};\n"
 ts += "export const MED_SCHOOLS: MedSchool[] = " + json.dumps(schools, ensure_ascii=False, indent=1) + ";\n"
+stats = [{k: v for k, v in x.items()} for x in d["ucat_statistics"]]
+ts += "export type UcatStats = { test_year: number; status: string; as_of: string; candidates: number | null; score_scale: number; mean: number; d1: number; d2: number; d3: number; d4: number; d5: number; d6: number; d7: number; d8: number; d9: number; sjt_band1_pct: number; sjt_band2_pct: number; sjt_band3_pct: number; sjt_band4_pct: number; source_url: string; note: string };\n"
+ts += "export const UCAT_STATS: UcatStats[] = " + json.dumps(stats, ensure_ascii=False, indent=1) + ";\n"
 ts += "export const MED_THRESHOLDS: MedThreshold[] = " + json.dumps(thr, ensure_ascii=False, indent=1) + ";\n"
 open(os.path.join(ROOT, "src/lib/medSchools.ts"), "w").write(ts)
 base = os.path.join(ROOT, "src/app/medical-schools")

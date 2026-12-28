@@ -1800,6 +1800,55 @@ export const MED_SCHOOLS: MedSchool[] = [
   ]
  }
 ];
+export type UcatStats = { test_year: number; status: string; as_of: string; candidates: number | null; score_scale: number; mean: number; d1: number; d2: number; d3: number; d4: number; d5: number; d6: number; d7: number; d8: number; d9: number; sjt_band1_pct: number; sjt_band2_pct: number; sjt_band3_pct: number; sjt_band4_pct: number; source_url: string; note: string };
+export const UCAT_STATS: UcatStats[] = [
+ {
+  "test_year": 2026,
+  "status": "Final",
+  "as_of": "2026-09-24",
+  "candidates": 42359,
+  "score_scale": 2700,
+  "mean": 1918,
+  "d1": 1590,
+  "d2": 1700,
+  "d3": 1780,
+  "d4": 1850,
+  "d5": 1920,
+  "d6": 1980,
+  "d7": 2050,
+  "d8": 2140,
+  "d9": 2250,
+  "sjt_band1_pct": 15,
+  "sjt_band2_pct": 40,
+  "sjt_band3_pct": 34,
+  "sjt_band4_pct": 11,
+  "source_url": "https://www.ucat.ac.uk/results/test-statistics/",
+  "note": "Final 2026 statistics (valid to 24 September 2026), checked on the UCAT site 28 December 2026."
+ },
+ {
+  "test_year": 2025,
+  "status": "Final",
+  "as_of": "2025 final",
+  "candidates": null,
+  "score_scale": 2700,
+  "mean": 1891,
+  "d1": 1580,
+  "d2": 1680,
+  "d3": 1760,
+  "d4": 1820,
+  "d5": 1880,
+  "d6": 1950,
+  "d7": 2010,
+  "d8": 2100,
+  "d9": 2220,
+  "sjt_band1_pct": 21,
+  "sjt_band2_pct": 39,
+  "sjt_band3_pct": 29,
+  "sjt_band4_pct": 10,
+  "source_url": "https://www.ucat.ac.uk/results/test-statistics-2025/",
+  "note": "2025 was the first year without Abstract Reasoning; do not directly compare raw totals with pre-2025 /3600 scores."
+ }
+];
 export const MED_THRESHOLDS: MedThreshold[] = [
  {
   "inst": "University of Edinburgh",
