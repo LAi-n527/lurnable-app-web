@@ -4,6 +4,7 @@ import { Consent } from "@/components/Consent";
 import { AtriChat } from "@/components/AtriChat";
 import { Festive } from "@/components/Festive";
 import { OutboundTags } from "@/components/OutboundTags";
+import { MobileMenu } from "@/components/MobileMenu";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lurnable.app"),
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Consent />
         <AtriChat />
         <OutboundTags />
+        <MobileMenu />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_LD) }} />
       </body>
