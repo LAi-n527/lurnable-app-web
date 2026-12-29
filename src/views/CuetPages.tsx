@@ -12,7 +12,7 @@ export const ROBOTS = { index: false, follow: true };
 // Names arrive in capitals for many universities: show them in Title Case.
 const SMALL = new Set(["OF", "AND", "THE", "FOR", "IN", "AT", "ON", "TO", "&"]);
 const ACR = new Set(["IILM", "IIMT", "IIS", "JECRC", "JIS", "TERI", "DIT", "KIET", "HRIT", "TISS", "DTBU", "ICFAI", "NCR", "BLR", "HYD", "MP", "UP", "SRM", "GLA", "CGC", "CMR", "DBS", "BML", "ASBM", "IFTM", "ITM", "AKS", "ICAR", "HNB", "IIT"]);
-const tidy = (s: string) => s.replace(/[A-Za-z]+/g, (w) => (ACR.has(w.toUpperCase()) ? w.toUpperCase() : w)).replace(/\(([a-z])/g, (_, c) => "(" + c.toUpperCase()).replace(/-([a-z])/g, (_, c) => "-" + c.toUpperCase()).replace(/\bDR\./g, "Dr.").replace(/\bK\.r\./g, "K.R.");
+const tidy = (s: string) => s.replace(/[A-Za-z]+/g, (w) => (ACR.has(w.toUpperCase()) ? w.toUpperCase() : w)).replace(/\(([a-z])/g, (_, c) => "(" + c.toUpperCase()).replace(/-([a-z])/g, (_, c) => "-" + c.toUpperCase()).replace(/\bDR\./g, "Dr.").replace(/\bDr\.(?=[A-Za-z])/g, "Dr. ").replace(/\b(?:[A-Za-z]\.){2,}/g, (m) => m.toUpperCase());
 export const uniName = (raw: string) => tidy(uniBase(raw));
 const uniBase = (raw: string) => {
   const s = raw.replace(/(\S)\(/g, "$1 (").replace(/\s+/g, " ").trim();
