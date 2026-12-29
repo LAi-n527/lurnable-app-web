@@ -1,11 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { CUET_RESERVED } from "@/lib/cuetData";
 
 // Switch-over: every request handed to the old Replit app carries a secret header, so the old app can
 // refuse anything that didn't come through lurnable.app (Vercel's "restrict your origin" method).
 // `set` replaces any value a visitor sends, so it can't be forged. Off until ORIGIN_SECRET is set.
 const SECRET = process.env.ORIGIN_SECRET || "";
 
+// Our own pages never need the old app's secret header.
+const stripped = (r: NextRequest) => {
+  const h = new Headers(r.headers);
+  h.delete("x-origin-secret");
+  return h;
+};
+
 export function proxy(request: NextRequest) {
+  // CUET (29 Dec 2026): every course page (/cuet/<university>/<course>) and university page
+  // (/cuet/university/<slug>) is drawn by one template in this site. Other /cuet/* addresses are untouched.
+  const p = request.nextUrl.pathname;
+  const direct = p.match(/^\/cuet-template\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/);
+  if (direct) return NextResponse.redirect(new URL(direct[2] ? "/cuet/" + direct[1] + "/" + direct[2] : "/cuet/university/" + direct[1], request.url), 308);
+  const uni = p.match(/^\/cuet\/university\/([a-z0-9-]+)\/?$/);
+  if (uni) return NextResponse.rewrite(new URL("/cuet-template/" + uni[1], request.url), { request: { headers: stripped(request) } });
+  const course = p.match(/^\/cuet\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/);
+  if (course && !CUET_RESERVED.has(course[1])) {
+    return NextResponse.rewrite(new URL("/cuet-template/" + course[1] + "/" + course[2], request.url), { request: { headers: stripped(request) } });
+  }
+
   const headers = new Headers(request.headers);
   if (SECRET) headers.set("x-origin-secret", SECRET);
   else headers.delete("x-origin-secret");
