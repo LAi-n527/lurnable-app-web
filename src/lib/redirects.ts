@@ -17,6 +17,30 @@ export const redirectList: R[] = [
   // Meet Atri: one address
   r("/atri", "/atri-ai"),
 
+  // Old medical school addresses → the rebuilt school pages (29 Dec 2026)
+  r("/medical-schools/brighton-sussex-medical-school", "/medical-schools/brighton-and-sussex-medical-school"),
+  r("/medical-schools/brunel-university", "/medical-schools/brunel-university-of-london"),
+  r("/medical-schools/edge-hill-university-foundation-year", "/medical-schools/edge-hill-university"),
+  r("/medical-schools/kent-medway-medical-school", "/medical-schools/kent-and-medway-medical-school"),
+  r("/medical-schools/kings-college-london-graduate-entry", "/medical-schools/kings-college-london"),
+  r("/medical-schools/newcastle-university-graduate-entry", "/medical-schools/newcastle-university"),
+  r("/medical-schools/norwich-medical-school-uea", "/medical-schools/university-of-east-anglia"),
+  r("/medical-schools/queen-mary-university-london", "/medical-schools/queen-mary-university-of-london"),
+  r("/medical-schools/queen-mary-university-london-graduate-entry", "/medical-schools/queen-mary-university-of-london"),
+  r("/medical-schools/st-georges-university-london", "/medical-schools/city-st-georges-university-of-london"),
+  r("/medical-schools/st-georges-university-london-graduate-entry", "/medical-schools/city-st-georges-university-of-london"),
+  r("/medical-schools/ucl", "/medical-schools/university-college-london"),
+  r("/medical-schools/uclan", "/medical-schools/university-of-lancashire"),
+  r("/medical-schools/uclan-foundation-year", "/medical-schools/university-of-lancashire"),
+  r("/medical-schools/university-of-leicester-foundation-year", "/medical-schools/university-of-leicester"),
+  r("/medical-schools/university-of-liverpool-graduate-entry", "/medical-schools/university-of-liverpool"),
+  r("/medical-schools/university-of-nottingham-foundation-year", "/medical-schools/university-of-nottingham"),
+  r("/medical-schools/university-of-nottingham-graduate-entry", "/medical-schools/university-of-nottingham"),
+  r("/medical-schools/university-of-sheffield-graduate-entry", "/medical-schools/university-of-sheffield"),
+  r("/medical-schools/university-of-southampton-graduate-entry", "/medical-schools/university-of-southampton"),
+  r("/medical-schools/university-of-st-andrews-gateway", "/medical-schools/university-of-st-andrews"),
+  r("/medical-schools/university-of-st-andrews-graduate-entry", "/medical-schools/university-of-st-andrews"),
+
   // News & blog → Clued
   r("/news", CLUED),
   r("/news/:path*", CLUED),
