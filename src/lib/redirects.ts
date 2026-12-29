@@ -30,6 +30,7 @@ export const redirectList: R[] = [
   r("/medical-schools/st-georges-university-london", "/medical-schools/city-st-georges-university-of-london"),
   r("/medical-schools/st-georges-university-london-graduate-entry", "/medical-schools/city-st-georges-university-of-london"),
   r("/medical-schools/ucl", "/medical-schools/university-college-london"),
+  r("/medical-schools/compare", "/medical-schools"),
   r("/medical-schools/uclan", "/medical-schools/university-of-lancashire"),
   r("/medical-schools/uclan-foundation-year", "/medical-schools/university-of-lancashire"),
   r("/medical-schools/university-of-leicester-foundation-year", "/medical-schools/university-of-leicester"),
