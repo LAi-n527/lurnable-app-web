@@ -90,9 +90,7 @@ export function ComparePairPage({ slug }: { slug: string }) {
               <tbody>{outRows.map(([t, f]) => <tr key={t} style={{ borderBottom: "1px solid rgba(30,23,77,.1)" }}><td style={{ padding: "12px", fontWeight: 800, verticalAlign: "top" }}>{t}</td>{[a, b].map((u) => <td key={u.n} style={{ padding: "12px", verticalAlign: "top" }}>{f(u)}</td>)}</tr>)}</tbody>
             </table>
           </div>
-          <p style={{ fontSize: "13px", marginTop: "10px" }}>{uk
-            ? "Whole-University Figures From the Discover Uni Dataset (OfS/HESA, CC BY 4.0): Continuation (OfS), Graduate Outcomes (HESA, 15 Months After Graduating), Earnings (DfE LEO, 5 Years On), National Student Survey (OfS) & TEF 2023 (OfS). Your Course Can Differ: Check It on Discover Uni."
-            : "Whole-University Figures From the U.S. Department of Education College Scorecard. Net Price Is the Average for Aided US Students; International Students Usually Pay More."}{" The LIRA Profile Is Lurnable's Own Reading of These Figures, Out of 100 With Its Confidence. It Is Not a Ranking."}</p>
+          <p style={{ fontSize: "13px", marginTop: "10px" }}>Whole-University Figures; Your Course Can Differ. LIRA Is a Profile, Not a Ranking.</p>
         </section>}
         <section className="wrap" style={{ paddingTop: "40px" }}>
           <div style={{ fontSize: "14px", fontWeight: 800, color: "#4f46e5" }}>Before You Choose</div>
@@ -107,7 +105,7 @@ export function ComparePairPage({ slug }: { slug: string }) {
             {more.map((x, k) => <a key={x.slug} href={"/compare/" + x.slug} style={{ background: TINT[k % TINT.length], borderRadius: "14px", padding: "14px 16px", color: H }}><div style={{ fontWeight: 800 }}>{UNIS[x.a].n.replace(/ \(.*\)$/, "") + " vs " + UNIS[x.b].n.replace(/ \(.*\)$/, "")}</div><div style={{ fontSize: "13px" }}>{x.t}</div></a>)}
           </div>
         </section>}
-        <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: " + TABLE[a.table] + (uk ? ", Full Table" : ", Published 18 June 2026") + ". Checked " + UNI_CHECKED + ". Group Membership From the Russell Group, Ivy League & Group of Eight. Lurnable Does Not Rank Universities."}</p></section>
+        <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Checked " + UNI_CHECKED + " · "}<a href="/data-sources#s2" style={{ fontWeight: 800, color: "#4f46e5" }}>Sources &amp; Method →</a></p></section>
       </Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["Compare Universities", BASE + "/compare"], [a.n + " vs " + b.n, BASE + "/compare/" + slug]])) }} />
     </>
