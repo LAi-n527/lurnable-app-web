@@ -4,7 +4,7 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import { MED_SCHOOLS, MED_THRESHOLDS, UCAT_STATS, type MedCourse, type MedSchool, type MedThreshold } from "@/lib/medSchools";
-import { Frame, Thresholds, CheckFirst, H, TINT, clean, tests, interview, day, sjtRule, ld } from "@/views/MedSchoolPage";
+import { Frame, Thresholds, CheckFirst, H, TINT, clean, tests, interview, day, sjtRule, ld, yrs } from "@/views/MedSchoolPage";
 import { tc } from "@/views/CollegeProfileView";
 
 type Entry = { s: MedSchool; c: MedCourse; slug: string };
@@ -50,7 +50,7 @@ export function ucatSchoolPage(slug: string) {
     return (<>
       <Frame crumbs={[["UCAT", "/ucat"], ["UCAT by Medical School", "/ucat/medical-schools"], [e.s.name, ""]]} kicker="UCAT · 2027 Entry" title={"UCAT for " + e.s.name} sub={label(e)}
         lead={"How This Course Uses the UCAT, Its SJT Rule & Any UCAT Figures the University Has Published."}
-        glance={[["Admissions Test", tests(e.c)], ["SJT Rule", sjt ? clean(sjt) : "None Published"], ["Interview", interview(e.c)], ["Course Length", e.c.years + " Years"]]}>
+        glance={[["Admissions Test", tests(e.c)], ["SJT Rule", sjt ? clean(sjt) : "None Published"], ["Interview", interview(e.c)], ["Course Length", yrs(e.c.years)]]}>
         <section className="wrap" style={{ paddingTop: "40px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "14px" }}>
             <div style={{ background: "#eef0ff", borderRadius: "20px", padding: "22px" }}><div style={{ fontSize: "14px", fontWeight: 800, color: "#4f46e5" }}>How the UCAT Is Used</div><p style={{ fontSize: "16px", margin: "8px 0 0", color: H }}>{e.c.use ? clean(e.c.use) : "Not Stated. Check the Official Course Page."}</p></div>

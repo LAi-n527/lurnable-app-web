@@ -14,6 +14,8 @@ export const clean = (s: string) => tc((s || "").replace(/\s*\|\s*/g, ", ").repl
 export const tests = (c: MedCourse) => (!c.tests || /^none/i.test(c.tests) ? "Not Stated" : clean(c.tests));
 export const interview = (c: MedCourse) => (c.interview ? clean(c.interview) : "Not Stated");
 const verified = (c: MedCourse) => c.status === "MSC 2027 verified";
+export const yrs = (n: number) => n + (n === 1 ? " Year" : " Years");
+export const ctype = (t: string) => (t === "Gateway/Foundation" ? "Gateway & Foundation" : tc(t));
 export const day = (iso: string) => { const d = new Date(iso + "T12:00:00Z"); return isNaN(+d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
 // The course record's SJT rule, else a specific rule published with this course's UCAT figures.
 export const sjtRule = (s: MedSchool, c: MedCourse) => c.sjt || MED_THRESHOLDS.find((t) => t.inst === s.name && t.code === c.code && t.sjt && !/^see /i.test(t.sjt))?.sjt || "";
@@ -106,7 +108,7 @@ export function schoolPage(slug: string) {
               {s.courses.map((c, i) => (
                 <a key={c.slug} href={"/medical-schools/" + s.slug + "/" + c.slug} style={{ background: TINT[i % TINT.length], borderRadius: "18px", padding: "20px", display: "flex", flexDirection: "column", gap: "6px" }}>
                   <span style={{ font: "800 19px 'Bricolage Grotesque',sans-serif", color: H }}>{c.title + (c.code ? " (" + c.code + ")" : "")}</span>
-                  <span style={{ fontSize: "15px", color: H }}>{tc(c.type) + " · " + c.years + " Years"}</span>
+                  <span style={{ fontSize: "15px", color: H }}>{ctype(c.type) + " · " + yrs(c.years)}</span>
                   <span style={{ fontSize: "14px" }}>{"Test: " + tests(c) + " · Interview: " + interview(c)}</span>
                   <span style={{ fontSize: "15px", fontWeight: 800, color: "#4f46e5", marginTop: "4px" }}>{"See the Course →"}</span>
                 </a>
@@ -115,7 +117,7 @@ export function schoolPage(slug: string) {
           </section>
           <Thresholds list={thresholds(s)} />
           <CheckFirst c={s.courses[0]} />
-          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Sources: Medical Schools Council Course List for Autumn 2027 Entry & Each University's Published UCAT Figures. Checked " + (s.courses[0]?.checked || "") + "."}</p></section>
+          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Sources: Medical Schools Council Course List for Autumn 2027 Entry & Each University's Published UCAT Figures. Checked " + day(s.courses[0]?.checked || "") + "."}</p></section>
         </Frame>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["Medical Schools", "https://lurnable.app/medical-schools"], [s.name, "https://lurnable.app/medical-schools/" + s.slug]])) }} />
       </>
@@ -138,8 +140,8 @@ export function coursePage(slug: string, course: string) {
     return (
       <>
         <Frame crumbs={[["Medical Schools", "/medical-schools"], [s.name, "/medical-schools/" + s.slug], [label, ""]]} kicker={"Medicine Course · Starts " + c.start} title={label} sub={s.name}
-          lead={tc(c.type) + " Medicine in " + s.city + ": How the Test & Interview Work for 2027 Entry."}
-          glance={[["Course Type", tc(c.type)], ["Length", c.years + " Years"], ["Admissions Test", tests(c)], ["Interview", interview(c)]]}>
+          lead={ctype(c.type) + " Medicine in " + s.city + ": How the Test & Interview Work for 2027 Entry."}
+          glance={[["Course Type", ctype(c.type)], ["Length", yrs(c.years)], ["Admissions Test", tests(c)], ["Interview", interview(c)]]}>
           <section className="wrap" style={{ paddingTop: "40px" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "14px" }}>
               <div style={{ background: "#eef0ff", borderRadius: "20px", padding: "22px" }}><div style={{ fontSize: "14px", fontWeight: 800, color: "#4f46e5" }}>How the Test Is Used</div><p style={{ fontSize: "16px", margin: "8px 0 0", color: H }}>{c.use ? clean(c.use) : "Not Stated. Check the Official Course Page."}</p></div>
@@ -154,7 +156,7 @@ export function coursePage(slug: string, course: string) {
             <section className="wrap" style={{ paddingTop: "40px" }}>
               <h2 style={{ fontSize: "28px", fontWeight: 800 }}>{"Other Courses at " + s.name}</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "12px", marginTop: "14px" }}>
-                {others.map((x, i) => (<a key={x.slug} href={"/medical-schools/" + s.slug + "/" + x.slug} style={{ background: TINT[i % TINT.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: H }}>{x.title + (x.code ? " (" + x.code + ")" : "")}</span><span style={{ fontSize: "14px" }}>{tc(x.type) + " · " + x.years + " Years"}</span></a>))}
+                {others.map((x, i) => (<a key={x.slug} href={"/medical-schools/" + s.slug + "/" + x.slug} style={{ background: TINT[i % TINT.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: H }}>{x.title + (x.code ? " (" + x.code + ")" : "")}</span><span style={{ fontSize: "14px" }}>{ctype(x.type) + " · " + yrs(x.years)}</span></a>))}
               </div>
             </section>
           )}

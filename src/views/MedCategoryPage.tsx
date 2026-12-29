@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import { MED_SCHOOLS, type MedCourse, type MedSchool } from "@/lib/medSchools";
-import { Frame, H, TINT, ld, tests, interview } from "@/views/MedSchoolPage";
+import { Frame, H, TINT, ld, tests, interview, yrs, ctype } from "@/views/MedSchoolPage";
 import { tc } from "@/views/CollegeProfileView";
 
 type Cat = { name: string; title: string; kicker: string; lead: string; pick: (s: MedSchool, c: MedCourse) => boolean };
@@ -43,8 +43,8 @@ export function categoryPage(key: string) {
               {rows.map(({ s, c }, i) => (
                 <a key={s.slug + c.slug} href={"/medical-schools/" + s.slug + "/" + c.slug} style={{ background: TINT[i % TINT.length], borderRadius: "18px", padding: "20px", display: "flex", flexDirection: "column", gap: "6px" }}>
                   <span style={{ font: "800 19px 'Bricolage Grotesque',sans-serif", color: H }}>{s.name}</span>
-                  <span style={{ fontSize: "15px", color: H }}>{c.title + (c.code ? " (" + c.code + ")" : "") + " · " + c.years + " Years"}</span>
-                  <span style={{ fontSize: "14px" }}>{tc(c.type) + " · Test: " + tests(c) + " · Interview: " + interview(c)}</span>
+                  <span style={{ fontSize: "15px", color: H }}>{c.title + (c.code ? " (" + c.code + ")" : "") + " · " + yrs(c.years)}</span>
+                  <span style={{ fontSize: "14px" }}>{ctype(c.type) + " · Test: " + tests(c) + " · Interview: " + interview(c)}</span>
                 </a>
               ))}
             </div>
