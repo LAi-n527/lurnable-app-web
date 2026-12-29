@@ -47,4 +47,15 @@ export async function cuetUniversity(slug: string): Promise<{ institution: CuetI
 }
 
 // Old app pages under /cuet/<word>/<x> that are not a university + course (left to the old app).
-export const CUET_RESERVED = new Set(["university", "universities", "subjects", "subject", "family", "families", "compare", "check-eligibility", "papers", "paper", "state", "states", "type", "types", "course", "courses", "programme", "programmes", "guide", "guides", "faq", "news", "search"]);
+export const CUET_RESERVED = new Set(["university", "universities", "subjects", "subject", "family", "families", "compare", "check-eligibility", "paper-planner", "papers", "paper", "state", "states", "type", "types", "course", "courses", "programme", "programmes", "guide", "guides", "faq", "news", "search"]);
+
+// Programme search (finder & paper planner). At most 100 a page; cached daily per query.
+type ProgPage = { programmes: CuetListProg[]; pagination: { total: number; pages: number }; families: string[] };
+export async function cuetProgrammes(o: { search?: string; family?: string; pages?: number }) {
+  const q = (page: number) => "/api/cuet/programmes?limit=100&page=" + page + (o.search ? "&search=" + encodeURIComponent(o.search.slice(0, 60)) : "") + (o.family ? "&family=" + encodeURIComponent(o.family) : "");
+  const first = await get<ProgPage>(q(1));
+  if (!first || !first.programmes) return null;
+  const n = Math.max(0, Math.min(first.pagination?.pages || 1, o.pages || 1) - 1);
+  const rest = await Promise.all(Array.from({ length: n }, (_, k) => get<ProgPage>(q(k + 2))));
+  return { programmes: [...first.programmes, ...rest.flatMap((r) => r?.programmes || [])], total: first.pagination?.total || 0, families: first.families || [] };
+}
