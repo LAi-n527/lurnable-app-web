@@ -3,9 +3,9 @@ import { withSeo } from "@/lib/seo";
 import View from "@/views/AdmissionView";
 
 export const metadata: Metadata = withSeo({
-  title: { absolute: "Admission Chances Calculator · Find the Right Tool for Your University · Lurnable" },
+  title: { absolute: "Admission Chances Calculator: What Are My Chances of Getting In? · Lurnable" },
   description:
-    "Admission chances for Oxford, Cambridge, LSE, Imperial, Medicine, the Ivy League, IIT and IIM: pick where you're applying and use the free tool built for it, with published figures.",
+    "Free admission chances calculator: check your predicted grades against published offers and success rates for Oxford, Cambridge, LSE and Imperial, plus Medicine, the Ivy League, IIT and IIM.",
   alternates: { canonical: "https://lurnable.app/admission-calculator" },
 });
 
