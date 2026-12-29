@@ -1,6 +1,7 @@
 // Medical school category pages (29 Dec 2026): replace the old app's /medical-schools/<category> lists
 // (London, Scotland, Wales, Northern Ireland, Graduate Entry, Gateway, 4/5/6-Year). Data: src/lib/medSchools.ts.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { MED_SCHOOLS, type MedCourse, type MedSchool } from "@/lib/medSchools";
 import { Frame, H, TINT, ld, tests, interview, yrs, ctype } from "@/views/MedSchoolPage";
@@ -68,7 +69,7 @@ export function categoryPage(key: string) {
               {others.map(([x, o]) => <a key={x} href={"/medical-schools/" + x} style={{ background: "#eef0ff", color: H, borderRadius: "99px", padding: "10px 16px", fontWeight: 700 }}>{o.name}</a>)}
             </div>
           </section>
-          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: Medical Schools Council Course List for Autumn 2027 Entry. Always Confirm Entry Rules With Each University."}</p></section>
+          <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
         </Frame>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["Medical Schools", "https://lurnable.app/medical-schools"], [k.title, "https://lurnable.app" + path]])) }} />
       </>

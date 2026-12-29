@@ -47,7 +47,7 @@ s.hasLead = !!s.lead; s.hasStats = !!(s.stats && s.stats.length); s.hasBars = !!
 s.hasRows = !!(s.rows && s.rows.length); s.hasList = !!(s.list && s.list.length);
 (s.rows || []).forEach(r => { if (!r.bs) r.bs = r.band ? bandStyle(r.band) : 'font-weight:800'; if (r.band && !r.b) r.b = r.band; if (!r.n) r.n = ''; });
 out.s = s;
-out.source = 'Sources: ' + "Each University\u2019s Class of 2030 Admissions Figures, as Published Through 2026." + ' Checked ' + CHECKED + '.';
+out.source = 'Checked ' + CHECKED;
 return out;
 }
 }

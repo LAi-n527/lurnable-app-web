@@ -105,7 +105,7 @@ export function ComparePairPage({ slug }: { slug: string }) {
             {more.map((x, k) => <a key={x.slug} href={"/compare/" + x.slug} style={{ background: TINT[k % TINT.length], borderRadius: "14px", padding: "14px 16px", color: H }}><div style={{ fontWeight: 800 }}>{UNIS[x.a].n.replace(/ \(.*\)$/, "") + " vs " + UNIS[x.b].n.replace(/ \(.*\)$/, "")}</div><div style={{ fontSize: "13px" }}>{x.t}</div></a>)}
           </div>
         </section>}
-        <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Checked " + UNI_CHECKED + " · "}<a href="/data-sources#s2" style={{ fontWeight: 800, color: "#4f46e5" }}>Sources &amp; Method →</a></p></section>
+        <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Checked " + UNI_CHECKED + " · "}<a href="/data-sources#s3" style={{ fontWeight: 800, color: "#4f46e5" }}>Sources &amp; Method →</a></p></section>
       </Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["Compare Universities", BASE + "/compare"], [a.n + " vs " + b.n, BASE + "/compare/" + slug]])) }} />
     </>

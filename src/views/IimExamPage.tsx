@@ -2,6 +2,7 @@
 // does not list. Built from the approved IIM programme data (src/lib/iim.ts): each lists the IIM programmes
 // whose entrance route names the test.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { IIM_PROGS, IIM_CHECKED } from "@/lib/iim";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
@@ -50,7 +51,7 @@ export function iimExamPage(code: string) {
               ))}
             </div>
           </section>
-          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: Each IIM's Official Undergraduate Admission Pages, Compiled by Lurnable. Checked " + IIM_CHECKED + ". Always Confirm With the Institute."}</p></section>
+          <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={IIM_CHECKED} to="s5" /></section>
         </Frame>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["Entrance Exams", "https://lurnable.app/entrance-exams"], [t.n, "https://lurnable.app" + path]])) }} />
       </>

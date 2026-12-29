@@ -24,6 +24,6 @@ const s = { title: r.n,
   bars: [ { label: r.n, value: gbp(r.m), bar: bar(r.m, '#4f46e5') }, { label: 'All Subjects', value: gbp(ALL), bar: bar(ALL, '#c9c3ec') } ] };
 return { checked: CHECKED, options: D.map(x => ({ v: x.n, l: x.n })), subject: st.subject, lengths, s,
   pickSubject: (e) => this.setState({ subject: e.target.value }),
-  source: 'Sources: Department for Education, Graduate Labour Market Outcomes (2023–24 Tax Year); GOV.UK Student Finance 2026–27 & Loan Repayment. Checked ' + CHECKED + '.' };
+  source: 'Checked ' + CHECKED };
 }
 }

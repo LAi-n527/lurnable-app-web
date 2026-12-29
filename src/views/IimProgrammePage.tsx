@@ -2,6 +2,7 @@
 // Data: src/lib/iim.ts (approved IIM Observatory data). The old tool pages (admissions-radar, route-finder,
 // undergraduate-admissions-2027) are not rebuilt here and still fall through to the old app.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { IIM_PROGS, IIM_CHECKED } from "@/lib/iim";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
@@ -41,7 +42,7 @@ export function iimPage(slug: string) {
               {more.map((x, i) => <a key={x.slug} href={"/iim-observatory/" + x.slug} style={{ background: TINT[i % TINT.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: H }}>{x.prog}</span><span style={{ fontSize: "14px" }}>{x.inst + " · " + t(x.years)}</span></a>)}
             </div>
           </section>
-          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: " + p.inst + "'s Official Undergraduate Admission Pages, Compiled by Lurnable. Checked " + IIM_CHECKED + ". Rules Change Each Cycle: Always Confirm With the Institute."}</p></section>
+          <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={IIM_CHECKED} to="s5" /></section>
         </Frame>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["IIM Observatory", "https://lurnable.app/iim-observatory"], [p.inst + " " + p.prog, "https://lurnable.app" + path]])) }} />
       </>

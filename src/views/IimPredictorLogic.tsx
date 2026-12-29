@@ -43,7 +43,7 @@ s.hasLead = !!s.lead; s.hasStats = !!(s.stats && s.stats.length); s.hasBars = !!
 s.hasRows = !!(s.rows && s.rows.length); s.hasList = !!(s.list && s.list.length);
 (s.rows || []).forEach(r => { if (!r.bs) r.bs = r.band ? bandStyle(r.band) : 'font-weight:800'; if (r.band && !r.b) r.b = r.band; if (!r.n) r.n = ''; });
 out.s = s;
-out.source = 'Sources: ' + "Each IIM\u2019s Published Admission Policy for the 2026\u201328 Batch (IIM Ahmedabad: 2027\u201329); General Category Minimums." + ' Checked ' + CHECKED + '.';
+out.source = 'Checked ' + CHECKED;
 return out;
 }
 }

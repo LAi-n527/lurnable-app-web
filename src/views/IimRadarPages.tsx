@@ -1,6 +1,7 @@
 // IIM Admissions Radar (/iim-observatory/admissions-radar) and IIM Undergraduate Admissions 2027 guide
 // (/iim-observatory/undergraduate-admissions-2027), 29 Dec 2026. Data: src/lib/iim.ts & src/lib/iimRadar.ts.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { IIM_PROGS, type IimProg } from "@/lib/iim";
 import { RADAR, FAMS, KEY_DATES, RADAR_CHECKED, type RadarRow } from "@/lib/iimRadar";
@@ -19,7 +20,7 @@ const head = (k: string, t: string, sub?: string) => <><div style={{ fontSize: "
 const out = (h: string, t: string) => <a href={h} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 800, color: "#4f46e5" }}>{t + " →"}</a>;
 const line = (k: string, v: string, strong = false) => <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "6px 0", borderBottom: "1px solid rgba(30,23,77,.08)", fontSize: "14px" }}><span>{k}</span>{strong ? <strong style={{ textAlign: "right" }}>{v}</strong> : <span style={{ textAlign: "right" }}>{v}</span>}</div>;
 const warn = <section className="wrap" style={{ paddingTop: "30px" }}><div style={{ background: "#fde8e8", borderRadius: "16px", padding: "16px 20px", color: H }}><strong>A Test Score Doesn&apos;t Apply for You.</strong> Most IIMs Need Their Own Application As Well As the Test: Check Both Steps for Every Programme.</div></section>;
-const src = <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"2027 Dates: IIM Indore IPM Admissions Page (Announcement of 9 November 2026) & IIM Bangalore UG Admissions FAQ, Checked " + RADAR_CHECKED + ". Last Year's Dates Are Timing Only, Not 2027 Dates. Always Confirm With Each IIM."}</p></section>;
+const src = <section className="wrap" style={{ paddingTop: "18px" }}><SourcesLink checked={RADAR_CHECKED} to="s5" /></section>;
 const crumb = (t: string, path: string) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["IIM Observatory", BASE + "/iim-observatory"], [t, BASE + path]])) }} />;
 
 function Card({ p, r, k }: { p: IimProg; r: RadarRow; k: number }) {

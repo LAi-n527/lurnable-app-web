@@ -43,7 +43,7 @@ s.hasLead = !!s.lead; s.hasStats = !!(s.stats && s.stats.length); s.hasBars = !!
 s.hasRows = !!(s.rows && s.rows.length); s.hasList = !!(s.list && s.list.length);
 (s.rows || []).forEach(r => { if (!r.bs) r.bs = r.band ? bandStyle(r.band) : 'font-weight:800'; if (r.band && !r.b) r.b = r.band; if (!r.n) r.n = ''; if (!r.h) r.h = undefined; });
 out.s = s;
-out.source = 'Sources: ' + "Cambridge College Profiles Compiled by Lurnable From Each College\u2019s Own Information." + ' Checked ' + CHECKED + '.';
+out.source = 'Checked ' + CHECKED;
 return out;
 }
 }

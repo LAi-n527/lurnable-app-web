@@ -2,6 +2,7 @@
 // and university page (/cuet/university/<slug>). Data comes from src/lib/cuetData.ts at request time.
 // These pages stay out of Google (noindex), as approved on 22 Dec 2026.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { notFound } from "next/navigation";
 import { cuetUniversity, type CuetProg, type CuetInst } from "@/lib/cuetData";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
@@ -29,7 +30,7 @@ const xii = (p: CuetProg) => (p.classXiiRequirements.length ? p.classXiiRequirem
 export const when = (d: string) => { const m = d.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/); return m ? Number(m[1]) + " " + ["January","February","March","April","May","June","July","August","September","October","November","December"][Number(m[2]) - 1] + " " + m[3] : d; };
 export const BAND = { t: "Planning for CUET?", d: "UEP Helps Students Choose Papers, Courses & Universities With an Advisor.", prog: "uep" };
 const card = (bg: string, c: string, t: string, body: React.ReactNode) => <div style={{ background: bg, borderRadius: "20px", padding: "22px" }}><div style={{ fontSize: "14px", fontWeight: 800, color: c }}>{t}</div><div style={{ fontSize: "16px", marginTop: "8px", color: H }}>{body}</div></div>;
-const src = (i: CuetInst, verified: string) => <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: NTA CUET (UG) " + i.cycle + " Participating Universities List, Compiled by Lurnable. Last Verified " + verified + ". Always Confirm With the University's Current Notice."}</p></section>;
+const src = (i: CuetInst, verified: string) => <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={verified} to="s5" /></section>;
 
 export async function courseMetadata(u: string, c: string): Promise<Metadata> {
   const d = await cuetUniversity(u);

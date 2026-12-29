@@ -1,6 +1,7 @@
 // College profile (28 Dec 2026): replaces the old app's /colleges/oxford/[id] and /colleges/cambridge/[id] pages.
 // Data: src/lib/colleges.ts (approved hub & selector data). No alumni names, no scores without a source.
 import { AtlasWhen } from "@/components/AtlasSale";
+import { SourcesLink } from "@/components/SourcesLink";
 import { COLLEGES, COLLEGES_CHECKED, type College } from "@/lib/colleges";
 
 const SMALL = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"]);
@@ -76,7 +77,7 @@ export default function CollegeProfileView({ uni, c }: { uni: "oxford" | "cambri
               <a key={x.id} href={"/colleges/" + uni + "/" + x.id} style={{ background: tint[i % tint.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: "#1e174d" }}>{x.n}</span><span style={{ fontSize: "14px" }}>{x.ug.toLocaleString("en-GB") + " Undergraduates"}</span></a>
             ))}
           </div>
-          <p style={{ fontSize: "13px", margin: "14px 0 0" }}>{"College Facts Checked " + COLLEGES_CHECKED + ". Always Confirm on the "}<a href={u.az} target="_blank" rel="noopener noreferrer" style={{ color: "#4f46e5", fontWeight: 700 }}>{"University of " + u.name + " College Pages"}</a>.</p>
+          <SourcesLink checked={COLLEGES_CHECKED} to="s3" style={{ margin: "14px 0 0" }} />
         </section>
 
         <section className="wrap" style={{ paddingTop: "44px", paddingBottom: "52px" }}>
