@@ -18,4 +18,10 @@ for x in E:
     d = os.path.join(base, x["c"]); os.makedirs(d)
     with open(os.path.join(d, "page.tsx"), "w") as f:
         f.write('import { examPage } from "@/views/ExamPage";\nconst p = examPage(%s);\nexport const metadata = p.metadata;\nexport default p.Page;\n' % json.dumps(x["c"]))
-print(len(E), "exam pages, checked", checked)
+# IIM-only tests (29 Dec 2026), drawn from the IIM programme data by src/views/IimExamPage.tsx.
+IIM = ["IPMAT", "JIPMAT", "IIMB-UG-ADMISSIONS-TEST", "IIMK-BMS-APTITUDE-TEST", "IIM-UG-JEE-ROUTES"]
+for c in IIM:
+    d = os.path.join(base, c); os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "page.tsx"), "w") as f:
+        f.write('import { iimExamPage } from "@/views/IimExamPage";\nconst p = iimExamPage(%s);\nexport const metadata = p.metadata;\nexport default p.Page;\n' % json.dumps(c))
+print(len(E), "exam pages +", len(IIM), "IIM test pages, checked", checked)
