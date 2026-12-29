@@ -1,7 +1,7 @@
 // University head-to-head pages (/compare/<a>-vs-<b>), 29 Dec 2026. Published, checkable facts only: city, country,
 // group membership and one league table position (Complete University Guide 2027 for UK universities, read from the
 // CUG 2027 full table on 29 Dec 2026; QS World University Rankings 2027, published 18 June 2026, for US & Australian
-// universities). Lurnable's own outcome figures (LIRA, graduate outcomes) are added only once that dataset is approved.
+// universities). Outcome figures & LIRA profiles: src/lib/uniOutcomes.ts (added 29 Dec 2026).
 export const UNI_CHECKED = "29 December 2026";
 export type Uni = { n: string; city: string; land: string; group: string; table: "CUG" | "QS"; rank: string; site: string };
 const UK = (n: string, city: string, land: string, rank: string, site: string, rg = true): Uni => ({ n, city, land, group: rg ? "Russell Group" : "Not in the Russell Group", table: "CUG", rank, site });
