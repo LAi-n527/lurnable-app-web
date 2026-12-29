@@ -10,7 +10,14 @@ import { tc } from "@/views/CollegeProfileView";
 const BASE = "https://lurnable.app";
 export const ROBOTS = { index: false, follow: true };
 // Names arrive in capitals for many universities: show them in Title Case.
-export const uniName = (s: string) => (s === s.toUpperCase() ? tc(s.toLowerCase()) : s).replace(/\s+/g, " ").trim();
+const SMALL = new Set(["OF", "AND", "THE", "FOR", "IN", "AT", "ON", "TO", "&"]);
+export const uniName = (raw: string) => {
+  const s = raw.replace(/(\S)\(/g, "$1 (").replace(/\s+/g, " ").trim();
+  if (s !== s.toUpperCase()) return s;
+  // Keep short abbreviations such as MP, NCR, AP, SRM in capitals.
+  const keep = new Set(s.split(/[^A-Z]+/).filter((w) => (w.length >= 2 && w.length <= 4 && !SMALL.has(w) && !/[AEIOU]/.test(w.slice(1)) || ["UPES", "ICFAI", "AIIMS", "IIT", "NIT", "IIIT", "GLA", "VIT", "KIIT", "LNM"].includes(w)) && !["OM", "SHRI", "SRI"].includes(w)));
+  return tc(s.toLowerCase()).replace(/[A-Za-z]+/g, (w) => (keep.has(w.toUpperCase()) ? w.toUpperCase() : w));
+};
 export const progName = (s: string) => s.replace(/^[#*]+\s*/, "").replace(/\s+/g, " ").trim();
 export const papers = (p: CuetProg) => (p.cuetPapers.length ? p.cuetPapers.join(", ") : "Not Stated");
 const marks = (p: CuetProg) => (p.minimumMarks && p.minimumMarks >= 30 ? p.minimumMarks + "% in Class XII" : "See the Official Wording");
