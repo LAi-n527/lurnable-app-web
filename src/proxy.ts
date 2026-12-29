@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CUET_RESERVED } from "@/lib/cuetData";
+import { PAIR_SLUGS } from "@/lib/uniCompare";
 
 // Switch-over: every request handed to the old Replit app carries a secret header, so the old app can
 // refuse anything that didn't come through lurnable.app (Vercel's "restrict your origin" method).
@@ -30,6 +31,11 @@ export function proxy(request: NextRequest) {
   if (pv) return NextResponse.rewrite(new URL("/schools-template/provider/" + pv[1], request.url), { request: { headers: stripped(request) } });
   const listDirect = p.match(/^\/cuet-lists\/(.+)$/);
   if (listDirect) return NextResponse.redirect(new URL("/cuet/" + listDirect[1].replace(/^tools\//, ""), request.url), 308);
+  // University match-ups (29 Dec 2026): the pairs in src/lib/uniCompare.ts; any other /compare/<x> stays on the old app.
+  const cp = p.match(/^\/compare-pages\/([a-z0-9-]+)\/?$/);
+  if (cp) return NextResponse.redirect(new URL("/compare/" + cp[1], request.url), 308);
+  const pair = p.match(/^\/compare\/([a-z0-9-]+)\/?$/);
+  if (pair && PAIR_SLUGS.has(pair[1])) return NextResponse.rewrite(new URL("/compare-pages/" + pair[1], request.url), { request: { headers: stripped(request) } });
   const tool = p.match(/^\/cuet\/(compare|check-eligibility|paper-planner)\/?$/);
   if (tool) return NextResponse.rewrite(new URL("/cuet-lists/tools/" + tool[1] + request.nextUrl.search, request.url), { request: { headers: stripped(request) } });
   const list = p.match(/^\/cuet\/(?:(family|subjects)\/([a-z0-9-]+)|(universities|families))\/?$/);
