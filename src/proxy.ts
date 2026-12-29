@@ -29,7 +29,9 @@ export function proxy(request: NextRequest) {
   const pv = p.match(/^\/post-16\/provider\/(\d{5,7})\/?$/);
   if (pv) return NextResponse.rewrite(new URL("/schools-template/provider/" + pv[1], request.url), { request: { headers: stripped(request) } });
   const listDirect = p.match(/^\/cuet-lists\/(.+)$/);
-  if (listDirect) return NextResponse.redirect(new URL("/cuet/" + listDirect[1], request.url), 308);
+  if (listDirect) return NextResponse.redirect(new URL("/cuet/" + listDirect[1].replace(/^tools\//, ""), request.url), 308);
+  const tool = p.match(/^\/cuet\/(compare|check-eligibility|paper-planner)\/?$/);
+  if (tool) return NextResponse.rewrite(new URL("/cuet-lists/tools/" + tool[1] + request.nextUrl.search, request.url), { request: { headers: stripped(request) } });
   const list = p.match(/^\/cuet\/(?:(family|subjects)\/([a-z0-9-]+)|(universities|families))\/?$/);
   if (list) return NextResponse.rewrite(new URL("/cuet-lists/" + (list[3] || list[1] + "/" + list[2]), request.url), { request: { headers: stripped(request) } });
   const uni = p.match(/^\/cuet\/university\/([a-z0-9-]+)\/?$/);
