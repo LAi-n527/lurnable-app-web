@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { StoryForm } from "@/components/StoryForm";
+
+// Not public yet (founder, 29 Dec 2026): only /alumni?test=1 opens, for the test submission.
+// Set to true when the founder approves.
+const LIVE = false;
 
 export const metadata: Metadata = {
   title: { absolute: "Your Lurnable Story · Lurnable" },
@@ -17,6 +22,7 @@ const MARK = (
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ test?: string }> }) {
   const sp = await searchParams;
+  if (!LIVE && sp.test !== "1") notFound();
   return (
     <div style={{ fontFamily: "Figtree,system-ui,sans-serif", color: "#4a4470", background: "#fff", minHeight: "100vh" }}>
       <header id="top" style={{ background: "#1e174d" }}>
