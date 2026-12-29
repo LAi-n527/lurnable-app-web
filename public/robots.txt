@@ -347,9 +347,6 @@ Disallow: /engage
 Disallow: /school/
 Disallow: /advisor/
 
-# Crawl-delay for this block
-Crawl-delay: 10
-
 # Sitemaps
 Sitemap: https://lurnable.app/sitemap.xml
 
