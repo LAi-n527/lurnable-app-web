@@ -7,7 +7,7 @@ type Opt = [string, string];
 const H = "#1e174d";
 const MUTED = "#6b6690";
 
-const card: React.CSSProperties = { maxWidth: "640px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "22px" };
+const card: React.CSSProperties = { maxWidth: "640px", margin: "0 auto", padding: "0 10px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" };
 const q: React.CSSProperties = { border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", minWidth: 0 };
 const legend: React.CSSProperties = { fontSize: "16px", fontWeight: 800, color: H, padding: 0, marginBottom: "2px" };
 const note: React.CSSProperties = { fontSize: "13px", color: MUTED, margin: 0 };
@@ -140,7 +140,7 @@ export function StoryForm({ test = false }: { test?: boolean }) {
       <div style={{ background: "#f7f6fc", borderRadius: "16px", padding: "16px", display: "flex", flexDirection: "column", gap: "8px" }}>
         <div style={{ fontSize: "15px", fontWeight: 800, color: H }}>Your Privacy</div>
         <p style={{ ...note, color: "#4a4470" }}>
-          We collect your answers, name & email (and a parent&rsquo;s, if you&rsquo;re under 18). We match your email to our records to find your title & country, so a shared quote can be credited correctly; we never show these on this form. Your email & surname are never published, and nothing is shared until we&rsquo;ve checked it. To see or delete what you sent, email <a href="mailto:np@lurnable.com" style={{ color: H, fontWeight: 700 }}>np@lurnable.com</a>.
+          We collect your answers, name & email (and a parent&rsquo;s, if you&rsquo;re under 18). We match your email to our records to find your title & country, so a shared quote can be credited correctly; we never show these on this form. Your email & surname are never published, and nothing is shared until we&rsquo;ve checked it. To see or delete what you sent, email <a href="mailto:info@lurnable.com" style={{ color: H, fontWeight: 700 }}>info@lurnable.com</a>.
         </p>
         <label style={{ display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "15px", color: H, fontWeight: 700 }}>
           <input type="checkbox" checked={f.privacy_ack} onChange={(e) => set("privacy_ack")(e.target.checked)} required style={{ width: "20px", height: "20px", marginTop: "2px", flex: "none" }} />

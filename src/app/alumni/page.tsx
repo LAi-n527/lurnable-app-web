@@ -21,10 +21,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     <div style={{ fontFamily: "Figtree,system-ui,sans-serif", color: "#4a4470", background: "#fff", minHeight: "100vh" }}>
       <header id="top" style={{ background: "#1e174d" }}>
         <div className="wrap" style={{ paddingTop: "16px", paddingBottom: "34px" }}>
+          <div style={{ maxWidth: "640px", margin: "0 auto", padding: "0 10px", boxSizing: "border-box" }}>
           <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>{MARK}<span style={{ font: "800 20px Figtree,sans-serif", color: "#fff" }}>Lurnable</span></a>
           <h1 style={{ color: "#fff", fontSize: "clamp(34px, 7vw, 48px)", lineHeight: 1.08, fontWeight: 800, marginTop: "26px" }}>Your Lurnable Story</h1>
           <p style={{ color: "#c9c3ec", fontSize: "18px", margin: "10px 0 0", maxWidth: "560px" }}>Tell us how it was, and where life has taken you.</p>
           <p style={{ color: "#c8f560", fontSize: "14px", fontWeight: 700, margin: "12px 0 0" }}>Under 2 Minutes · No Sign-In</p>
+          </div>
         </div>
       </header>
       <main className="wrap" style={{ paddingTop: "28px", paddingBottom: "56px" }}>
