@@ -3,9 +3,9 @@
 Lists only pages we keep: the rebuilt pages in this site, plus the detail pages still served by
 the old app (college profiles, medical schools, UCAT, IIM Observatory, comparisons, exams...).
 Redirected pages (src/lib/redirects.ts), news, blog, CUET programme pages and post-16 provider
-pages are left out. Grammar schools keep their own sitemap, served by the old app.
+pages are left out. Grammar schools have their own sitemap (src/app/sitemap-grammar-schools.xml).
 
-Run: python3 scripts/build-sitemap.py [old-app-public-sitemap.xml] [old-static-paths.txt]
+Run: python3 scripts/build-sitemap.py public/sitemap-pages.xml  (the current file keeps the old app's pages)
 """
 import datetime, json, os, re, sys
 from xml.sax.saxutils import escape
@@ -14,12 +14,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://lurnable.app"
 TODAY = datetime.date.today().isoformat()
 
+# Internal template folders: their pages are served at public addresses by src/proxy.ts (added below)
+INTERNAL = {"api", "feeds", "cuet-lists", "cuet-template", "schools-template", "compare-pages"}
+
 # 1. Rebuilt pages in this site (static routes with a page.tsx)
 pages = set()
 for d, _, files in os.walk(os.path.join(ROOT, "src/app")):
     if "page.tsx" in files:
         rel = os.path.relpath(d, os.path.join(ROOT, "src/app"))
-        if "[" in rel or rel.startswith("api"):
+        if "[" in rel or rel.split("/")[0] in INTERNAL:
             continue
         pages.add("/" if rel == "." else "/" + rel)
 
@@ -42,6 +45,13 @@ pages.update(p["canonical_url"].replace(BASE, "") for p in med["programmes"])
 pages.update(["/where-to-study", "/grammar-schools", "/contact", "/data-sources", "/privacy-policy",
               "/terms-of-service", "/cookie-policy", "/intellectual-property"])
 
+# 5. Public addresses of template pages that Google may index (29 Dec 2026). CUET course, university, area &
+# paper pages and post-16 provider pages stay noindex; grammar pages are in their own sitemap.
+CUET_INDEXED = ["/cuet/universities", "/cuet/families", "/cuet/check-eligibility", "/cuet/paper-planner", "/cuet/compare"]
+pairs = re.findall(r'P\("([a-z0-9-]+-vs-[a-z0-9-]+)"', open(os.path.join(ROOT, "src/lib/uniCompare.ts")).read())
+pages.update("/compare/" + s for s in pairs)
+pages.update(CUET_INDEXED)
+
 # Drop redirected and hidden pages
 red = open(os.path.join(ROOT, "src/lib/redirects.ts")).read()
 exact, prefix, regex = set(), [], []
@@ -58,6 +68,8 @@ drop_prefix = prefix + ["/cuet/", "/post-16/provider/", "/auth", "/school", "/ap
 
 def keep(p):
     p = p.split("?")[0].split("#")[0]
+    if p in CUET_INDEXED:
+        return True
     if p in exact or any(p.startswith(x) for x in drop_prefix) or any(r.match(p) for r in regex):
         return False
     return True
