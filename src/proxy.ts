@@ -20,8 +20,8 @@ export function proxy(request: NextRequest) {
   const p = request.nextUrl.pathname;
   const direct = p.match(/^\/cuet-template\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/);
   if (direct) return NextResponse.redirect(new URL(direct[2] ? "/cuet/" + direct[1] + "/" + direct[2] : "/cuet/university/" + direct[1], request.url), 308);
-  // Grammar school profiles & list, and post-16 provider profiles (29 Dec 2026). The grammar route finder and
-  // compare tools stay on the old app.
+  // Grammar school profiles & list, and post-16 provider profiles (29 Dec 2026). The route finder & compare
+  // tools are static pages under src/app/grammar-schools.
   if (p.startsWith("/schools-template/")) return NextResponse.redirect(new URL("/", request.url), 308);
   const gs = p.match(/^\/grammar-schools\/([a-z0-9-]+-\d{6})\/?$/);
   if (gs) return NextResponse.rewrite(new URL("/schools-template/grammar/" + gs[1], request.url), { request: { headers: stripped(request) } });
