@@ -8,16 +8,16 @@ import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
 import { tc } from "@/views/CollegeProfileView";
 
 const BASE = "https://lurnable.app";
-const ROBOTS = { index: false, follow: true };
+export const ROBOTS = { index: false, follow: true };
 // Names arrive in capitals for many universities: show them in Title Case.
 export const uniName = (s: string) => (s === s.toUpperCase() ? tc(s.toLowerCase()) : s).replace(/\s+/g, " ").trim();
-const progName = (s: string) => s.replace(/^[#*]+\s*/, "").replace(/\s+/g, " ").trim();
-const papers = (p: CuetProg) => (p.cuetPapers.length ? p.cuetPapers.join(", ") : "Not Stated");
+export const progName = (s: string) => s.replace(/^[#*]+\s*/, "").replace(/\s+/g, " ").trim();
+export const papers = (p: CuetProg) => (p.cuetPapers.length ? p.cuetPapers.join(", ") : "Not Stated");
 const marks = (p: CuetProg) => (p.minimumMarks && p.minimumMarks >= 30 ? p.minimumMarks + "% in Class XII" : "See the Official Wording");
 const xii = (p: CuetProg) => (p.classXiiRequirements.length ? p.classXiiRequirements.join(", ") : "Not Stated");
 // "25-08-2026" → "25 August 2026"
-const when = (d: string) => { const m = d.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/); return m ? Number(m[1]) + " " + ["January","February","March","April","May","June","July","August","September","October","November","December"][Number(m[2]) - 1] + " " + m[3] : d; };
-const BAND = { t: "Planning for CUET?", d: "UEP Helps Students Choose Papers, Courses & Universities With an Advisor.", prog: "uep" };
+export const when = (d: string) => { const m = d.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/); return m ? Number(m[1]) + " " + ["January","February","March","April","May","June","July","August","September","October","November","December"][Number(m[2]) - 1] + " " + m[3] : d; };
+export const BAND = { t: "Planning for CUET?", d: "UEP Helps Students Choose Papers, Courses & Universities With an Advisor.", prog: "uep" };
 const card = (bg: string, c: string, t: string, body: React.ReactNode) => <div style={{ background: bg, borderRadius: "20px", padding: "22px" }}><div style={{ fontSize: "14px", fontWeight: 800, color: c }}>{t}</div><div style={{ fontSize: "16px", marginTop: "8px", color: H }}>{body}</div></div>;
 const src = (i: CuetInst, verified: string) => <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: NTA CUET (UG) " + i.cycle + " Participating Universities List, Compiled by Lurnable. Last Verified " + verified + ". Always Confirm With the University's Current Notice."}</p></section>;
 

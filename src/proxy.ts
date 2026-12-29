@@ -14,11 +14,16 @@ const stripped = (r: NextRequest) => {
 };
 
 export function proxy(request: NextRequest) {
-  // CUET (29 Dec 2026): every course page (/cuet/<university>/<course>) and university page
-  // (/cuet/university/<slug>) is drawn by one template in this site. Other /cuet/* addresses are untouched.
+  // CUET (29 Dec 2026): course pages (/cuet/<university>/<course>), university pages (/cuet/university/<slug>),
+  // course areas (/cuet/families, /cuet/family/<slug>), papers (/cuet/subjects/<slug>) and /cuet/universities are
+  // drawn by this site's CUET template. The CUET tools (compare, check-eligibility, paper-planner) stay on the old app.
   const p = request.nextUrl.pathname;
   const direct = p.match(/^\/cuet-template\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\/?$/);
   if (direct) return NextResponse.redirect(new URL(direct[2] ? "/cuet/" + direct[1] + "/" + direct[2] : "/cuet/university/" + direct[1], request.url), 308);
+  const listDirect = p.match(/^\/cuet-lists\/(.+)$/);
+  if (listDirect) return NextResponse.redirect(new URL("/cuet/" + listDirect[1], request.url), 308);
+  const list = p.match(/^\/cuet\/(?:(family|subjects)\/([a-z0-9-]+)|(universities|families))\/?$/);
+  if (list) return NextResponse.rewrite(new URL("/cuet-lists/" + (list[3] || list[1] + "/" + list[2]), request.url), { request: { headers: stripped(request) } });
   const uni = p.match(/^\/cuet\/university\/([a-z0-9-]+)\/?$/);
   if (uni) return NextResponse.rewrite(new URL("/cuet-template/" + uni[1], request.url), { request: { headers: stripped(request) } });
   const course = p.match(/^\/cuet\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/);
