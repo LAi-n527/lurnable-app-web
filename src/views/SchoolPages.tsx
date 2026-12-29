@@ -1,6 +1,7 @@
 // Grammar school profiles (/grammar-schools/<name-urn>), the grammar school list (/grammar-schools/search) and
 // post-16 provider profiles (/post-16/provider/<urn>) in the new design (29 Dec 2026). Data: src/lib/schoolsData.ts.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { notFound } from "next/navigation";
 import { grammarProfile, grammarSchools, post16Provider, show, type Metric } from "@/lib/schoolsData";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
@@ -52,7 +53,7 @@ export async function GrammarProfile({ slug }: { slug: string }) {
         <section className="wrap" style={{ paddingTop: "40px" }}>
           {card("#fde8e8", "#8a1c1c", "Check With the School", <><p style={{ margin: 0 }}>Test Dates, Entry Rules & How Places Are Given Change Every Year. Read the School&apos;s 2027 Admissions Page Before You Register.</p>{admissions && link(admissions, "2027 Admissions Page")}{site && link(site, "School Website")}</>)}
         </section>
-        <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Sources: " + (d.sources || []).map((x) => x.title).join(", ") + " (Department for Education), Compiled by Lurnable. Past Results Give Context; They Don't Predict an Offer."}</p></section>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s4" /></section>
       </Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["Grammar Schools", BASE + "/grammar-schools"], [s.name, BASE + "/grammar-schools/" + slug]])) }} />
     </>
@@ -85,7 +86,7 @@ export async function GrammarSearch() {
             </section>
           );
         })}
-        <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>Sources: DfE Get Information About Schools & School Performance Data, Compiled by Lurnable. Lurnable Does Not Rank Schools.</p></section>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s4" /></section>
       </Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["Grammar Schools", BASE + "/grammar-schools"], ["All Schools", BASE + "/grammar-schools/search"]])) }} />
     </>
@@ -133,7 +134,7 @@ export async function ProviderPage({ urn }: { urn: string }) {
         <section className="wrap" style={{ paddingTop: "40px" }}>
           {card("#fde8e8", "#8a1c1c", "Check With the College Now", <ul style={{ margin: 0, paddingLeft: "18px" }}>{d.verifyNow.map((v) => <li key={v}>{v}</li>)}</ul>)}
         </section>
-        <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Sources: " + Object.values(d.meta.source || {}).map((x) => x.name).join(" & ") + ", Compiled by Lurnable. Past Figures Give Context; They Don't Predict Your Results."}</p></section>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s4" /></section>
       </Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["Post-16 Routes", BASE + "/post-16"], [p.name, BASE + "/post-16/provider/" + urn]])) }} />
     </>

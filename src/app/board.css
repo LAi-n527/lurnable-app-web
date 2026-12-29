@@ -62,3 +62,20 @@ header nav[aria-label="Main"] a[href="/auth"]:hover { border-color: #c8f560; opa
   .mm-open nav[aria-label="Main"] a { display: block !important; padding: 13px 14px !important; border-radius: 10px; color: #fff !important; font-size: 17px; border: 0 !important; }
   .mm-open nav[aria-label="Main"] a:last-child { margin-top: 6px; background: #c8f560 !important; color: #1e174d !important; text-align: center; }
 }
+
+/* /data-sources tables: stacked rows on phones so nothing runs off the screen */
+.ds-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0 14px; }
+.ds-table th { text-align: left; font-size: 13px; color: #4f46e5; padding: 8px 10px 8px 0; border-bottom: 2px solid #e2dff2; }
+.ds-table td { overflow-wrap: anywhere; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid #eeecf6; font-size: 14px; line-height: 1.45; }
+.ds-table th:nth-child(1) { width: 34%; } .ds-table th:nth-child(2) { width: 28%; } .ds-table th:nth-child(3) { width: 15%; } .ds-table th:nth-child(4) { width: 23%; }
+.ds-table td b { color: #1e174d; }
+.ds-table a { color: #4f46e5; font-weight: 700; }
+@media (max-width: 640px) {
+  .ds-table thead { display: none; }
+  .ds-table, .ds-table tbody, .ds-table tr, .ds-table td { display: block; width: 100%; }
+  .ds-table tr { padding: 12px 0; border-bottom: 1px solid #e2dff2; }
+  .ds-table td { padding: 2px 0; border: 0; }
+  .ds-table td[data-l]::before { content: attr(data-l) ": "; font-weight: 700; color: #1e174d; }
+}
+/* "On This Page" boxes stay pinned on desktop only; on phones they would cover the content */
+@media (max-width: 720px) { nav.toc { position: static !important; } }

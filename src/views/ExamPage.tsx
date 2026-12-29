@@ -2,6 +2,7 @@
 // Data: src/lib/exams.ts, generated from the approved Entrance Exams hub data by scripts/exams/build-exam-pages.py.
 // Exams the hub does not list (the IIM-only tests) are not built here and still fall through to the old app.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { EXAMS, EXAMS_CHECKED } from "@/lib/exams";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
@@ -62,7 +63,7 @@ export function examPage(code: string) {
               {more.map((e, i) => <a key={e.c} href={"/entrance-exam/" + e.c} style={{ background: TINT[i % TINT.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: H }}>{e.n}</span><span style={{ fontSize: "14px" }}>{t(e.f)}</span></a>)}
             </div>
           </section>}
-          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: Official Exam Websites, Recorded by Lurnable. Checked " + EXAMS_CHECKED + ". Always Confirm With the Exam Body Before You Apply."}</p></section>
+          <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={EXAMS_CHECKED} to="s5" /></section>
         </Frame>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["Entrance Exams", "https://lurnable.app/entrance-exams"], [x.n, "https://lurnable.app" + path]])) }} />
       </>

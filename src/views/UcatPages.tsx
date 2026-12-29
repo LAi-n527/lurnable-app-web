@@ -2,6 +2,7 @@
 // Data: src/lib/medSchools.ts (UCAT final statistics & each university's published figures).
 // Rule: a past threshold is never shown as a future cut-off; every score keeps its own scale.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { MED_SCHOOLS, MED_THRESHOLDS, UCAT_STATS, type MedCourse, type MedSchool, type MedThreshold } from "@/lib/medSchools";
 import { Frame, Thresholds, CheckFirst, H, TINT, clean, tests, interview, day, sjtRule, ld, yrs } from "@/views/MedSchoolPage";
@@ -13,8 +14,6 @@ const S26 = UCAT_STATS.find((x) => x.test_year === 2026)!;
 const S25 = UCAT_STATS.find((x) => x.test_year === 2025)!;
 const DEC = (st: typeof S26) => [st.d1, st.d2, st.d3, st.d4, st.d5, st.d6, st.d7, st.d8, st.d9];
 const n = (x: number) => x.toLocaleString("en-GB");
-const SRC26 = <a href={S26.source_url} target="_blank" rel="noopener noreferrer" style={{ color: "#4f46e5", fontWeight: 700 }}>UCAT 2026 Test Statistics</a>;
-const SRC25 = <a href={S25.source_url} target="_blank" rel="noopener noreferrer" style={{ color: "#4f46e5", fontWeight: 700 }}>UCAT 2025 Test Statistics</a>;
 const BANDS: [string, number, number][] = [["1600-1690", 1600, 1690], ["1700-1790", 1700, 1790], ["1800-1890", 1800, 1890], ["1900-1990", 1900, 1990], ["2000-2090", 2000, 2090], ["2100-2190", 2100, 2190], ["2200-2290", 2200, 2290], ["2300-2390", 2300, 2390], ["2400-plus", 2400, 2700]];
 const crumb = (label: string): [string, string][] => [["UCAT", "/ucat"], [label, ""]];
 const page = (title: string, desc: string, path: string) => withSeo({ title: { absolute: title + " · Lurnable" }, description: desc, alternates: { canonical: "https://lurnable.app" + path } });
@@ -22,7 +21,6 @@ const crumbLd = (label: string, path: string) => <script type="application/ld+js
 const Sec = ({ k, t, children, sub }: { k?: string; t: string; sub?: string; children: React.ReactNode }) => (
   <section className="wrap" style={{ paddingTop: "40px" }}>{k && <div style={{ fontSize: "14px", fontWeight: 800, color: "#4f46e5" }}>{k}</div>}<h2 style={{ fontSize: "32px", fontWeight: 800, marginTop: "6px" }}>{t}</h2>{sub && <p style={{ fontSize: "15px", margin: "8px 0 0", maxWidth: "720px" }}>{sub}</p>}{children}</section>
 );
-const Note = ({ children }: { children: React.ReactNode }) => <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{children}</p></section>;
 const Cards = ({ items }: { items: { h: string; t: string; d: string }[] }) => (
   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: "12px", marginTop: "16px" }}>
     {items.map((x, i) => <a key={x.h} href={x.h} style={{ background: TINT[i % TINT.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: H }}>{x.t}</span><span style={{ fontSize: "14px" }}>{x.d}</span></a>)}
@@ -60,7 +58,7 @@ export function ucatSchoolPage(slug: string) {
         </section>
         <Thresholds list={MED_THRESHOLDS.filter((t) => t.inst === e.s.name && t.code === e.c.code)} />
         <CheckFirst c={e.c} />
-        <Note>{"Sources: "}<a href={e.c.msc} target="_blank" rel="noopener noreferrer" style={{ color: "#4f46e5", fontWeight: 700 }}>Medical Schools Council Course Page</a>{" (Checked " + day(e.c.checked) + ") · "}{SRC26}.</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={day(e.c.checked)} to="s2" /></section>
       </Frame>{crumbLd(e.s.name, path)}</>);
   }
   return { metadata, Page };
@@ -76,7 +74,7 @@ export function ucatIndexPage() {
         <Sec k="All Courses" t="Choose a Course">
           <Cards items={UCAT_COURSES.map((e) => ({ h: "/ucat/medical-schools/" + e.slug, t: e.s.name, d: label(e) }))} />
         </Sec>
-        <Note>{"Sources: Medical Schools Council Course List for 2027 Entry · "}{SRC26}.</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
       </Frame>{crumbLd("UCAT by Medical School", "/ucat/medical-schools")}</>);
   }
   return { metadata, Page };
@@ -99,7 +97,7 @@ export function ucatScorePage(band: string) {
         </Sec>
         {above.length > 0 && <Sec t="Courses With a Higher Published Minimum"><Table head={["Course", "Minimum", "Applies To"]} rows={above.map(mrow)} /></Sec>}
         <Sec k="Every Course" t="Check How Each School Uses the UCAT" sub="Many Schools Don't Publish a Fixed Minimum. See Each Course's Page."><Cards items={[{ h: "/ucat/medical-schools", t: "UCAT by Medical School", d: UCAT_COURSES.length + " Courses" }, { h: "/ucat/deciles", t: "UCAT Deciles", d: "2026 & 2025 Side by Side" }, { h: "/ucat/cut-offs", t: "Published UCAT Figures", d: "Every Threshold We Hold, With Sources" }]} /></Sec>
-        <Note>{"Sources: "}{SRC26}{" · "}{SRC25}{" · Each University's Published 2027 Minimum. Minimums Are Shown Only Where a University Publishes One."}</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
       </Frame>{crumbLd(nice, path)}</>);
   }
   return { metadata, Page };
@@ -120,7 +118,7 @@ export function ucatSjtPage(band?: number) {
         <Sec k="School Rules" t={band ? "Courses That Name Band " + band : "Courses With a Published SJT Rule"} sub="Rules Change Each Year. Check the Course Page Before You Apply.">
           {rules.length ? <Table head={["Course", "Published Rule"]} rows={rules.map(({ e, r }) => [<a href={"/ucat/medical-schools/" + e.slug} style={{ color: H }}>{e.s.name + " " + (e.c.code || "")}</a>, clean(r)])} /> : <p style={{ fontSize: "15px", marginTop: "12px" }}>{"No Course in Our Data Names This Band in a Published Rule."}</p>}
         </Sec>
-        <Note>{"Sources: "}{SRC26}{" · "}{SRC25}{" · Medical Schools Council & University Course Pages."}</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
       </Frame>{crumbLd(title, path)}</>);
   }
   return { metadata, Page };
@@ -134,7 +132,7 @@ export function ucatDecilesPage() {
         glance={[["2026 Tests", n(S26.candidates || 0)], ["2026 Mean", n(S26.mean)], ["2025 Mean", n(S25.mean)], ["2026 Top 10% From", n(S26.d9)]]}>
         <Sec k="Total Score" t="Decile by Decile"><Table head={["Percentile", "2026", "2025"]} rows={DEC(S26).map((v, i) => [(i + 1) * 10 + "th", n(v), n(DEC(S25)[i])])} /></Sec>
         <Sec k="Score Bands" t="Look Up a Score"><Cards items={BANDS.map(([b, lo, hi]) => ({ h: "/ucat/scores/" + b, t: hi >= 2700 ? n(lo) + "+" : n(lo) + "–" + n(hi), d: where(lo, S26) + " in 2026" }))} /></Sec>
-        <Note>{"Sources: "}{SRC26}{" (Final, Valid to " + day(S26.as_of) + ") · "}{SRC25}{". 2025 Was the First Year Without Abstract Reasoning, So Compare Only With 2025 Onwards."}</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
       </Frame>{crumbLd("Deciles", "/ucat/deciles")}</>);
   }
   return { metadata, Page };
@@ -148,7 +146,7 @@ export function ucat2026Page() {
         glance={[["Tests Taken", n(S26.candidates || 0)], ["Mean Score", n(S26.mean) + " / 2,700"], ["Middle Score", n(S26.d5)], ["SJT Band 1", S26.sjt_band1_pct + "%"]]}>
         <Sec k="Total Score" t="2026 at a Glance"><Table head={["Measure", "2026", "2025"]} rows={[["Mean", n(S26.mean), n(S25.mean)], ["10th Percentile", n(S26.d1), n(S25.d1)], ["Middle (50th)", n(S26.d5), n(S25.d5)], ["90th Percentile", n(S26.d9), n(S25.d9)]]} /></Sec>
         <Sec k="More" t="Keep Exploring"><Cards items={[{ h: "/ucat/deciles", t: "All Deciles", d: "2026 vs 2025" }, { h: "/ucat/sjt", t: "SJT Bands", d: "How Candidates Were Spread" }, { h: "/ucat/medical-schools", t: "UCAT by Medical School", d: UCAT_COURSES.length + " Courses" }]} /></Sec>
-        <Note>{"Sources: "}{SRC26}{" (Final, Valid to " + day(S26.as_of) + ") · "}{SRC25}{"."}</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
       </Frame>{crumbLd("2026 Results", "/ucat/2026")}</>);
   }
   return { metadata, Page };
@@ -164,7 +162,7 @@ export function ucatCutoffsPage() {
         <Sec k="Every Figure" t="By University" sub="Past Thresholds Are Not Next Year's Cut-Off. Scores on Different Scales Can't Be Compared.">
           <Table head={["University", "Course", "Entry Year", "Score", "What It Is"]} rows={list.map((t) => { const e = entryFor(t); return [e ? <a href={"/ucat/medical-schools/" + e.slug} style={{ color: H }}>{t.inst}</a> : t.inst, t.code, String(t.year), <span><a href={t.url} target="_blank" rel="noopener noreferrer" style={{ color: H, fontWeight: 800 }}>{n(t.score)}</a>{" / " + n(t.scale)}</span>, clean(t.type) + " · " + clean(t.group)]; })} />
         </Sec>
-        <Note>{"Each Score Links to Its Source. Schools Not Listed Haven't Published a Figure We Could Verify."}</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
       </Frame>{crumbLd("Published Figures", "/ucat/cut-offs")}</>);
   }
   return { metadata, Page };
@@ -178,7 +176,7 @@ export function ucatGradPage() {
       <Frame crumbs={crumb("Graduate Entry")} kicker="UCAT · Graduate Entry" title="UCAT for Graduate Entry" sub="2027 Entry" lead="Graduate-Entry Medicine Courses That Use the UCAT; Some Also Accept the GAMSAT."
         glance={[["Courses", String(list.length)], ["Typical Length", "4 Years"], ["2026 Middle Score", n(S26.d5)]]}>
         <Sec k="Courses" t="Graduate-Entry Courses Using the UCAT"><Table head={["Course", "Tests", "How the Test Is Used"]} rows={list.map((e) => [<a href={"/ucat/medical-schools/" + e.slug} style={{ color: H }}>{e.s.name + " " + (e.c.code || "")}</a>, tests(e.c), e.c.use ? clean(e.c.use) : "Not Stated"])} /></Sec>
-        <Note>{"Source: Medical Schools Council Course List for Autumn 2027 Entry."}</Note>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s2" /></section>
       </Frame>{crumbLd("Graduate Entry", "/ucat/graduate-entry")}</>);
   }
   return { metadata, Page };

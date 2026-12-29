@@ -56,7 +56,7 @@ s.hasLead = !!s.lead; s.hasStats = !!(s.stats && s.stats.length); s.hasBars = !!
 s.hasRows = !!(s.rows && s.rows.length); s.hasList = !!(s.list && s.list.length);
 (s.rows || []).forEach(r => { if (!r.bs) r.bs = r.band ? bandStyle(r.band) : 'font-weight:800'; if (r.band && !r.b) r.b = r.band; if (!r.n) r.n = ''; });
 out.s = s;
-out.source = 'Sources: ' + "LSE Programme Pages: 2025 Applications & Intake, 2027 Standard Offers; LSE Entry Requirements (TMUA)." + ' Checked ' + CHECKED + '.';
+out.source = 'Checked ' + CHECKED;
 return out;
 }
 }

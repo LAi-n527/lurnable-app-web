@@ -42,7 +42,7 @@ s.hasLead = !!s.lead; s.hasStats = !!(s.stats && s.stats.length); s.hasBars = !!
 s.hasRows = !!(s.rows && s.rows.length); s.hasList = !!(s.list && s.list.length);
 (s.rows || []).forEach(r => { if (!r.bs) r.bs = r.band ? bandStyle(r.band) : 'font-weight:800'; if (r.band && !r.b) r.b = r.band; if (!r.n) r.n = ''; });
 out.s = s;
-out.source = 'Sources: ' + "Lurnable Advisors\u2019 Summary of Common Routes." + ' Checked ' + CHECKED + '.';
+out.source = 'Checked ' + CHECKED;
 return out;
 }
 }

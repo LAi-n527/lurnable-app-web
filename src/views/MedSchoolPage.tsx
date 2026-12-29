@@ -2,6 +2,7 @@
 // /medical-schools/<school>/<course> pages. Data: src/lib/medSchools.ts (generated; MSC 2027 list & UCAT sources).
 // Grades & fees are not shown: they aren't field-verified yet, so every page sends families to the official source.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { AtlasWhen } from "@/components/AtlasSale";
 import { withSeo } from "@/lib/seo";
 import { MED_SCHOOLS, MED_THRESHOLDS, type MedSchool, type MedCourse } from "@/lib/medSchools";
@@ -117,7 +118,7 @@ export function schoolPage(slug: string) {
           </section>
           <Thresholds list={thresholds(s)} />
           <CheckFirst c={s.courses[0]} />
-          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Sources: Medical Schools Council Course List for Autumn 2027 Entry & Each University's Published UCAT Figures. Checked " + day(s.courses[0]?.checked || "") + "."}</p></section>
+          <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={day(s.courses[0]?.checked || "")} to="s2" /></section>
         </Frame>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["Medical Schools", "https://lurnable.app/medical-schools"], [s.name, "https://lurnable.app/medical-schools/" + s.slug]])) }} />
       </>
@@ -160,7 +161,7 @@ export function coursePage(slug: string, course: string) {
               </div>
             </section>
           )}
-          <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Source: "}<a href={c.msc} target="_blank" rel="noopener noreferrer" style={{ color: "#4f46e5", fontWeight: 700 }}>Medical Schools Council Course Page</a>{". Checked " + day(c.checked) + "."}</p></section>
+          <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={day(c.checked)} to="s2" /></section>
         </Frame>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["Medical Schools", "https://lurnable.app/medical-schools"], [s.name, "https://lurnable.app/medical-schools/" + s.slug], [label, "https://lurnable.app/medical-schools/" + s.slug + "/" + c.slug]])) }} />
       </>

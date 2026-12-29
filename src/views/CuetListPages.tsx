@@ -2,6 +2,7 @@
 // (/cuet/subjects/<slug>) and the universities list (/cuet/universities), in the same template as the
 // CUET course pages. Data: src/lib/cuetData.ts (old app's public CUET API, read-only, cached daily).
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { notFound } from "next/navigation";
 import { cuetFamily, cuetSubject, cuetInstitutions, cuetSlug, type CuetListProg } from "@/lib/cuetData";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
@@ -9,7 +10,7 @@ import { uniName, progName, papers, BAND, ROBOTS } from "@/views/CuetPages";
 
 const BASE = "https://lurnable.app";
 const CAP = 120;
-const SRC = <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>Source: NTA CUET (UG) 2026-27 Participating Universities Lists, Compiled by Lurnable. Always Confirm With Each University&apos;s Current Notice.</p></section>;
+const SRC = <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink to="s5" /></section>;
 const chip = (t: string, h: string) => <a key={h} href={h} style={{ background: "#eef0ff", color: H, borderRadius: "99px", padding: "8px 14px", fontWeight: 700, fontSize: "14px" }}>{t}</a>;
 const ldx = (items: [string, string][]) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["CUET", BASE + "/cuet"], ...items])) }} />;
 

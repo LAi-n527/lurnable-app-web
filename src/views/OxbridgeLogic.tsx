@@ -21,7 +21,7 @@ if (isOx) {
   offer = r[4];
   snap = { title: r[0] + ' at Oxford', offer: r[4],
     stats: [{ value: r[2] + '%', label: 'Successful', note: '2023–25 Average' }, { value: r[1] + '%', label: 'Interviewed', note: '2023–25 Average' }, { value: String(r[3]), label: 'Students a Year', note: 'Average Intake' }],
-    source: 'Source: University of Oxford Course Page · Checked ' + CHECKED,
+    source: 'Checked ' + CHECKED,
     url: 'https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/' + r[5] };
   col = { title: 'No College-by-Subject Figures From Oxford', hasTable: false,
     intro: 'Oxford Doesn\u2019t Publish Them, So We Don\u2019t Rank or Estimate Colleges for ' + r[0] + '.',
@@ -38,7 +38,7 @@ if (isOx) {
   offer = o ? o[0] : '';
   snap = { title: r[0] + ' at Cambridge', offer: o ? o[0] : 'See the Course Page',
     stats: [{ value: pct(r[1], r[2]), label: 'Offer Rate', note: '2025 Cycle' }, { value: r[1].toLocaleString('en-GB'), label: 'Applications', note: '2025 Cycle' }, { value: String(r[2]), label: 'Offers', note: '2025 Cycle' }],
-    source: 'Source: University of Cambridge Admissions Statistics, 2025 Cycle · Checked ' + CHECKED,
+    source: 'Checked ' + CHECKED,
     url: o ? 'https://www.undergraduate.study.cam.ac.uk/courses/' + o[1] : 'https://www.undergraduate.study.cam.ac.uk/courses' };
   const rows = D.cam[r[0]];
   const base = { bg: '#eef0ff', title: 'Same Standard Everywhere', text: 'Another College Can Offer You a Place Through the Winter Pool.' };
@@ -52,7 +52,7 @@ if (isOx) {
       intro: '2025 Cycle · Course-Wide Rate ' + pct(r[1], r[2]) + ' · Under 20 Applications Listed Last',
       rows: list, notes: [base, small],
       links: [{ label: 'Cambridge Statistics Dashboard', href: 'https://www.undergraduate.study.cam.ac.uk/apply/before/application-statistics' }, { label: 'Cambridge Admissions Statistics 2025 (PDF)', href: 'https://www.undergraduate.study.cam.ac.uk/sites/default/files/2026-05/ug_admissions_statistics_2025_cycle.pdf' }],
-      source: 'Source: University of Cambridge, 2025 Cycle · Checked ' + CHECKED };
+      source: 'Checked ' + CHECKED };
   } else {
     col = { title: 'College Figures for ' + r[0], hasTable: false,
       intro: 'See Cambridge\u2019s Dashboard for ' + r[0] + '. Subjects Marked ★ Show Them Here.',

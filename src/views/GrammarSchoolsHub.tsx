@@ -2,6 +2,7 @@
 // The directory, school profiles, route finder & compare pages (/grammar-schools/*) are not rebuilt here:
 // they read the old app's school data and still fall through to it.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
 
@@ -54,7 +55,7 @@ export default function Page() {
             {TOOLS.map(([t, h, d], i) => <a key={h} href={h} style={{ background: TINT[(i + 2) % TINT.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: H }}>{t}</span><span style={{ fontSize: "14px" }}>{d}</span></a>)}
           </div>
         </section>
-        <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Sources: GOV.UK & the School Admissions Code. Checked " + CHECKED + ". Dates Are the Usual Pattern: Always Confirm With Your School or Council."}</p></section>
+        <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={CHECKED} to="s4" /></section>
       </Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", "https://lurnable.app"], ["Grammar Schools", "https://lurnable.app/grammar-schools"]])) }} />
     </>

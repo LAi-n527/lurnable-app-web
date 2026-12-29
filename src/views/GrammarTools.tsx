@@ -3,6 +3,7 @@
 // Route data is still being checked, so these show only each route's name & type and the school's own admissions
 // page, never dates or whether a window is open.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { grammarSchools, grammarProfile, show, type GProfile, type Metric } from "@/lib/schoolsData";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
 import { tc } from "@/views/CollegeProfileView";
@@ -64,7 +65,7 @@ export async function RouteFinderPage({ sp }: { sp: SP }) {
           })}
         </section>}
         {check}
-        <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>Sources: DfE Get Information About Schools & Each School&apos;s Published Admissions Information, Compiled by Lurnable. Lurnable Does Not Rank Schools.</p></section>
+        <section className="wrap" style={{ paddingTop: "18px" }}><SourcesLink to="s4" /></section>
       </Frame>
       {crumb("Route Finder", "/grammar-schools/admissions-route-finder")}
     </>
@@ -114,7 +115,7 @@ export async function GrammarComparePage({ sp }: { sp: SP }) {
           <p style={{ fontSize: "13px", marginTop: "12px" }}>Past Results Give Context; They Don&apos;t Predict an Offer. A Dash Means the Figure Wasn&apos;t Published.</p>
         </section>}
         {check}
-        <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>Sources: DfE Get Information About Schools, Key Stage 4 & 16 to 18 Performance Data & Destination Measures, Compiled by Lurnable. Lurnable Does Not Rank Schools.</p></section>
+        <section className="wrap" style={{ paddingTop: "18px" }}><SourcesLink to="s4" /></section>
       </Frame>
       {crumb("Compare Schools", "/grammar-schools/compare")}
     </>

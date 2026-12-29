@@ -3,6 +3,7 @@
 // (/post-16/provider/…) and every other /post-16/* address are not built here and still fall through to the old app.
 // Facts checked 28 Dec 2026 against GOV.UK, the DfE Post-16 Pathways implementation plan and the IB.
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { withSeo } from "@/lib/seo";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
 
@@ -68,7 +69,7 @@ const RULES: [string, string][] = [
 const CTAS: [string, string][] = [["Take the Post-GCSE Quiz", "/post-gcse"], ["All Post-16 Routes", "/post-16"]];
 const BAND = { t: "Choosing After GCSEs?", d: "UCP Helps Students Match Subjects & Routes to the Careers They Want, With an Advisor.", prog: "ucp" };
 const card = (bg: string, c: string, t: string, d: string) => <div style={{ background: bg, borderRadius: "20px", padding: "22px" }}><div style={{ fontSize: "14px", fontWeight: 800, color: c }}>{t}</div><p style={{ fontSize: "16px", margin: "8px 0 0", color: H }}>{d}</p></div>;
-const src = <section className="wrap" style={{ paddingTop: "14px" }}><p style={{ fontSize: "13px", margin: 0 }}>{"Sources: GOV.UK, the Department for Education's Post-16 Pathways Plan & the IB. Checked " + P16_CHECKED + ". Always Confirm Courses & Entry Grades With the School or College."}</p></section>;
+const src = <section className="wrap" style={{ paddingTop: "14px" }}><SourcesLink checked={P16_CHECKED} to="s4" /></section>;
 const grid = (items: Path[]) => <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: "12px", marginTop: "16px" }}>{items.map((x, i) => <a key={x.slug} href={"/post-16/pathways/" + x.slug} style={{ background: TINT[i % TINT.length], borderRadius: "16px", padding: "16px 18px", display: "flex", flexDirection: "column", gap: "4px" }}><span style={{ font: "800 17px 'Bricolage Grotesque',sans-serif", color: H }}>{x.name}</span><span style={{ fontSize: "14px" }}>{x.kicker + " · " + x.glance[0][1]}</span></a>)}</div>;
 
 export function post16Hub() {

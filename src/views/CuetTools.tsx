@@ -2,6 +2,7 @@
 // university compare (/cuet/compare). Plain forms that run on the server: no sign-in, nothing stored.
 // Data: the old app's public CUET API through src/lib/cuetData.ts (read-only, cached daily).
 import type { Metadata } from "next";
+import { SourcesLink } from "@/components/SourcesLink";
 import { cuetProgrammes, cuetInstitutions, cuetUniversity, cuetSlug, type CuetProg } from "@/lib/cuetData";
 import { Frame, H, TINT, ld } from "@/views/MedSchoolPage";
 import { uniName, progName, BAND, when } from "@/views/CuetPages";
@@ -18,7 +19,7 @@ const field: React.CSSProperties = { width: "100%", border: "1px solid #d9d6ee",
 const label = (t: string, el: React.ReactNode, wide = false) => <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontWeight: 700, color: H, fontSize: "15px", gridColumn: wide ? "1 / -1" : undefined }}>{t}{el}</label>;
 const button = (t: string) => <button type="submit" style={{ background: H, color: "#fff", border: 0, borderRadius: "12px", padding: "15px 24px", font: "800 16px Figtree,sans-serif", cursor: "pointer", justifySelf: "start" }}>{t}</button>;
 const formBox = (children: React.ReactNode) => <section className="wrap" style={{ paddingTop: "40px" }}><form method="get" style={{ background: "#eef0ff", borderRadius: "20px", padding: "22px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "14px", alignItems: "end" }}>{children}</form></section>;
-const SRC = <section className="wrap" style={{ paddingTop: "18px" }}><p style={{ fontSize: "13px", margin: 0 }}>Source: NTA CUET (UG) 2026-27 Participating Universities Lists, Compiled by Lurnable. A Guide, Not a Decision: Always Confirm With Each University&apos;s Current Notice.</p></section>;
+const SRC = <section className="wrap" style={{ paddingTop: "18px" }}><SourcesLink to="s5" /></section>;
 const ldx = (items: [string, string][]) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld([["Lurnable", BASE], ["CUET", BASE + "/cuet"], ...items])) }} />;
 const head = (k: string, t: string, sub?: string) => <><div style={{ fontSize: "14px", fontWeight: 800, color: "#4f46e5" }}>{k}</div><h2 style={{ fontSize: "32px", fontWeight: 800, marginTop: "6px" }}>{t}</h2>{sub && <p style={{ margin: "6px 0 0" }}>{sub}</p>}</>;
 async function families() {
