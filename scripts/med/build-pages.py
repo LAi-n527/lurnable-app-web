@@ -42,7 +42,7 @@ for s in schools:
         open(os.path.join(cd, "page.tsx"), "w").write(f'import {{ coursePage }} from "@/views/MedSchoolPage";\nconst p = coursePage({json.dumps(s["slug"])}, {json.dumps(c["slug"])});\nexport const metadata = p.metadata;\nexport default p.Page;\n'); n += 1
 
 # Category pages (29 Dec 2026): London, nations, routes & course lengths. Keys must match CATS in src/views/MedCategoryPage.tsx.
-for k in ["london", "scotland", "wales", "northern-ireland", "graduate-entry", "gateway", "4-year", "5-year", "6-year"]:
+for k in ["london", "scotland", "wales", "northern-ireland", "graduate-entry", "gateway", "4-year", "5-year", "6-year", "admissions-tests", "gamsat", "interviews", "entry-requirements"]:
     cd = os.path.join(base, k); os.makedirs(cd, exist_ok=True)
     open(os.path.join(cd, "page.tsx"), "w").write(f'import {{ categoryPage }} from "@/views/MedCategoryPage";\nconst p = categoryPage({json.dumps(k)});\nexport const metadata = p.metadata;\nexport default p.Page;\n')
 print("pages", n, "schools", len(schools))
