@@ -63,7 +63,7 @@ for s in re.findall(r'r\("([^"]+)"', red):
     else:
         exact.add(s)
 drop_prefix = prefix + ["/cuet/", "/post-16/provider/", "/auth", "/school", "/api", "/dashboard",
-                        "/admin", "/hub/", "/grammar-schools/"]
+                        "/admin", "/hub/", "/grammar-schools/", "/alumni"]
 
 
 def keep(p):
