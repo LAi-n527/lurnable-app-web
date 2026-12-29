@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StoryForm } from "@/components/StoryForm";
 
-// Not public yet (founder, 29 Dec 2026): only /alumni?test=1 opens, for the test submission.
-// Set to true when the founder approves.
-const LIVE = false;
+// Public since 29 Dec 2026 (founder approved after the test submission). ?test=1 still marks a response as a test.
+
+const LIVE = true;
 
 export const metadata: Metadata = {
   title: { absolute: "Your Lurnable Story · Lurnable" },
