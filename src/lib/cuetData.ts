@@ -23,7 +23,14 @@ export type CuetSubject = { subject: { code: number; name: string; slug: string 
 const okSlug = (s: string) => /^[a-z0-9-]{2,120}$/.test(s);
 export const cuetFamily = (slug: string) => (okSlug(slug) ? get<CuetFamily>("/api/cuet/families/" + slug).then((j) => (j && j.family ? j : null)) : Promise.resolve(null));
 export const cuetSubject = (slug: string) => (okSlug(slug) ? get<CuetSubject>("/api/cuet/subjects/" + slug).then((j) => (j && j.subject ? j : null)) : Promise.resolve(null));
-export const cuetInstitutions = () => get<{ institutions: CuetInst[]; filters: { families: string[] } }>("/api/cuet/institutions?limit=500").then((j) => (j && j.institutions ? j : null));
+type InstPage = { institutions: CuetInst[]; filters: { families: string[] }; pagination: { pages: number } };
+// The API returns at most 100 a page, so read every page.
+export async function cuetInstitutions() {
+  const first = await get<InstPage>("/api/cuet/institutions?limit=100&page=1");
+  if (!first || !first.institutions) return null;
+  const rest = await Promise.all(Array.from({ length: Math.max(0, Math.min(first.pagination?.pages || 1, 20) - 1) }, (_, k) => get<InstPage>("/api/cuet/institutions?limit=100&page=" + (k + 2))));
+  return { institutions: [...first.institutions, ...rest.flatMap((r) => r?.institutions || [])], filters: first.filters };
+}
 // "Commerce & Finance" → "commerce-and-finance"; "Biology / Biological Science" → "biology-biological-science"
 export const cuetSlug = (s: string) => s.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
