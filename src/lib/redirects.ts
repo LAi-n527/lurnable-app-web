@@ -42,6 +42,9 @@ export const redirectList: R[] = [
   r("/medical-schools/university-of-st-andrews-gateway", "/medical-schools/university-of-st-andrews"),
   r("/medical-schools/university-of-st-andrews-graduate-entry", "/medical-schools/university-of-st-andrews"),
 
+  // IIM Route Finder merged into the IIM predictor (29 Dec 2026)
+  r("/iim-observatory/route-finder", "/iim-predictor"),
+
   // News & blog → Clued
   r("/news", CLUED),
   r("/news/:path*", CLUED),
