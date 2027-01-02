@@ -8,7 +8,7 @@ E=[dict(c=e['examCode'],n=e.get('shortName') or e['examName'],f=e['examName'],b=
 TY={'reg_open':'Registration Opens','reg_close':'Registration Closes','exam':'Exam','exam_date':'Exam','results':'Results','admit_card':'Admit Card','counselling':'Counselling'}
 D={}
 for x in d['D']: D.setdefault(x['examCode'],[]).append([x['deadlineDate'],TY.get(x['deadlineType'],x['deadlineType'].replace('_',' ').title()),1 if x.get('isConfirmed') else 0])
-spec=dict(comp='Exams', slug='entrance-exams', group='India Entrance & Admissions', crumb='Entrance Exams Guide',
+spec=dict(comp='Exams', slug='entrance-exams', checked='2 Jan 2027', group='India Entrance & Admissions', crumb='Entrance Exams Guide',
  h1=('Entrance Exams Guide: ','Which Exams Should I Know About?'), sub=str(len(E))+' Exams in India & Abroad, With the Next Key Date for Each.',
  badges=['2027 Cycle'], note='Dates Marked Expected Aren’t Confirmed Yet. Always Check the Official Website.',
  step1='Filter', step2='Exams to Know',
