@@ -3,7 +3,7 @@ import { withSeo, toolLd } from "@/lib/seo";
 import View from "@/views/GpaView";
 
 export const metadata: Metadata = withSeo({
-  title: { absolute: "GPA Converter \u00b7 2:1 = 3.3\u20133.6 GPA \u00b7 UK Degree Class, US GPA & Indian Marks \u00b7 Lurnable" },
+  title: { absolute: "GPA to UK Grades Converter: 2:1 = 3.3\u20133.6 GPA, US GPA & CGPA \u00b7 Lurnable" },
   description: "Convert UK degree classes and marks, US GPA, Indian percentages and CGPA. A First is roughly 3.7\u20134.0, a 2:1 3.3\u20133.6 and a 2:2 3.0\u20133.2. Free, instant, no sign-up.",
   alternates: { canonical: "https://lurnable.app/gpa-converter" },
 });

@@ -3,7 +3,7 @@ import { withSeo, toolLd } from "@/lib/seo";
 import View from "@/views/OxfordCollegesView";
 
 export const metadata: Metadata = withSeo({
-  title: { absolute: "Oxford Colleges List & Norrington Table: Every College Profiled \u00b7 Lurnable" },
+  title: { absolute: "Oxford Colleges: Full List, Norrington Table Rankings & Profiles \u00b7 Lurnable" },
   description: "Every Oxford undergraduate college: setting, size and who it suits, with a full profile for each, plus the last official Norrington Table (2021/22) and what it does and doesn't measure. Free.",
   alternates: { canonical: "https://lurnable.app/colleges/oxford" },
 });
