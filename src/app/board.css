@@ -85,3 +85,12 @@ header nav[aria-label="Main"] a[href="/auth"]:hover { border-color: #c8f560; opa
 .pick-grid > a:first-child { grid-column: span 2; }
 @media (max-width: 900px) { .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .pick-grid { grid-template-columns: minmax(0, 1fr); } .pick-grid > a:first-child { grid-column: auto; } }
+
+/* /data-sources: LDI cards and FAQs */
+.ldi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 12px 0 14px; }
+.ldi-card { background: #f7f6fc; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.ldi-card b { color: #1e174d; font-size: 16px; }
+.ds-faq { border: 1.5px solid #eeecf6; border-radius: 14px; padding: 14px 16px; margin: 0 0 10px; }
+.ds-faq summary { font-weight: 800; color: #1e174d; cursor: pointer; }
+.ds-faq p { margin: 8px 0 0; }
+.ds-link { color: #4f46e5; font-weight: 800; }
