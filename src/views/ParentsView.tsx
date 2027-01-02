@@ -19,17 +19,21 @@ function Card({ t, d, href, i }: { t: string; d: string; href?: string; i: numbe
 }
 
 const DECISIONS: [string, string, string][] = [
-  ["GCSE Options", "Start From What Your Child Enjoys & Where It Could Lead", "/careers"],
+  ["GCSE Options", "Start From What Your Child Enjoys & Where It Could Lead", GUIDES + "/choosing-your-gcse-options"],
   ["Stream After 10th", "Science, Commerce or Arts: Match the Stream to the Careers", GUIDES + "/choosing-your-stream-after-10th"],
   ["Course After 12th", "Compare Courses With Their Real Entry Requirements", GUIDES + "/choosing-a-course-after-12th"],
   ["University & Course", "Look at Entry Data Together Before You Shortlist", "/uk-universities"],
-  ["Studying Abroad", "Start With Why, Then Choose the Country", "/where-to-study"],
+  ["Studying Abroad", "Start With Why, Then Choose the Country", GUIDES + "/studying-abroad-4-p-method"],
   ["Career Direction", "Explore What the Work Is Really Like, Side by Side", "/careers"],
 ];
 const STAGE_GUIDES: [string, string, string][] = [
+  ["Choosing Your GCSE Options", "What's Compulsory, What You Choose & Why It Matters", GUIDES + "/choosing-your-gcse-options"],
+  ["Choosing Your A Levels", "Pick Subjects Your Child Enjoys & Check Where They Lead", GUIDES + "/choosing-your-a-levels"],
   ["Choosing Your Stream After 10th", "Science, Commerce or Arts, & What Each Leads To", GUIDES + "/choosing-your-stream-after-10th"],
   ["Choosing a Course After 12th", "Diplomas, Degrees & the Entrance Exams Behind Them", GUIDES + "/choosing-a-course-after-12th"],
+  ["Options After A Levels", "University, Apprenticeships, Technical Courses & More", GUIDES + "/your-options-after-a-levels"],
   ["Applying Through UCAS", "The 2027 Deadlines, Choices & Personal Statement", GUIDES + "/ucas"],
+  ["Studying Abroad: The 4-P Method", "Purpose, Post-Study Plans, Place & Preparation", GUIDES + "/studying-abroad-4-p-method"],
   ["Entrance Exam Guides", "Dates, Eligibility & How Each Exam Works", GUIDES + "#entrance-tests"],
 ];
 const SEE: [string, string][] = [
