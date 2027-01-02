@@ -201,6 +201,7 @@ const G: Record<string, Row[]> = {
   ],
   "Universities & Admissions": [
     ["Admission Chances Guide", "Which Admission Calculator Do I Need?", "/admission-calculator", ["y12_13"], ALL, "uep"],
+    ["UK Universities", "Which UK Universities Should I Look At?", "/uk-universities", ["y12_13"], ["GB"], "uep"],
     ["University XI", "Which Uni Is My Number One?", "/university-xi", ["y10_11", "y12_13"], ALL, "uep"],
     ["Compare Universities", "Which Uni Wins Head-to-Head?", "/compare", ["y12_13"], ALL, "uep"],
     ["LSE Calculator", "How Do I Compare for LSE?", "/lse-calculator", ["y12_13"], ["GB"], "uep"],
@@ -216,7 +217,8 @@ const G: Record<string, Row[]> = {
     ["Cambridge Calculator", "How Do I Compare for Cambridge?", "/cambridge-calculator", ["y12_13"], ["GB"], "uep"],
     ["College Explorer by Subject", "Which Colleges Made the Most Offers in My Subject?", "/oxbridge-college-explorer", ["y12_13"], ["GB"], "uep"],
     ["Oxbridge Observatory", "How Competitive Is Each College, by Subject?", "/oxbridge-observatory", ["y12_13"], ["GB"], "uep"],
-    ["College Profiles", "What Is Each College Really Like?", "/colleges/oxford", ["y12_13"], ["GB"], "uep"],
+    ["Oxford Colleges & Norrington Table", "What Is Each Oxford College Really Like?", "/colleges/oxford", ["y12_13"], ["GB"], "uep"],
+    ["Cambridge Colleges", "What Is Each Cambridge College Really Like?", "/colleges/cambridge", ["y12_13"], ["GB"], "uep"],
   ],
   "Medicine": [
     ["Medicine Application Planner", "How Does My UCAT Compare? Plan My Medicine Application", "/medicine-chances", ["y12_13"], ["GB"], "uep"],
