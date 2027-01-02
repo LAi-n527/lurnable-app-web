@@ -750,4 +750,4 @@ export const EXAMS: Exam[] = [
 "u": "https://www.jlpt.jp"
 }
 ];
-export const EXAMS_CHECKED = "22 Dec 2026";
+export const EXAMS_CHECKED = "2 Jan 2027";

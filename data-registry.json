@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2027-01-02",
  "note": "Every official figure the free tools use. The monthly check compares each source with what we hold and reports what changed.",
  "sources": [
   {
@@ -17,8 +17,8 @@
    "cycle": "From 30 Nov 2026",
    "source": "https://www.gov.uk/student-visa/money",
    "usuallyPublished": "When changed",
-   "checked": "2026-12-22",
-   "next": "2027-01-22"
+   "checked": "2027-01-02",
+   "next": "2027-02-02"
   },
   {
    "tool": "/university-roi",
@@ -80,8 +80,8 @@
    "cycle": "Class of 2030",
    "source": "Each university's admissions announcement",
    "usuallyPublished": "March-November",
-   "checked": "2026-12-22",
-   "next": "2027-01-22"
+   "checked": "2027-01-02",
+   "next": "2027-02-02"
   },
   {
    "tool": "/medicine-chances, /ucat",
@@ -116,8 +116,8 @@
    "cycle": "2027",
    "source": "Each exam's official website",
    "usuallyPublished": "Rolling",
-   "checked": "2026-12-22",
-   "next": "2027-01-22"
+   "checked": "2027-01-02",
+   "next": "2027-02-02"
   },
   {
    "tool": "/cuet",
