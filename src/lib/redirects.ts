@@ -14,6 +14,10 @@ export const redirectList: R[] = [
   r("/study-destination", "/where-to-study"),
   r("/career-roi", "/university-roi"),
 
+  // Guides live on my.lurnable.app, readable signed out (founder, 31 Dec 2026)
+  r("/guides", "https://my.lurnable.app/guides"),
+  r("/guides/:slug", "https://my.lurnable.app/guides/:slug"),
+
   // Meet Atri: one address
   r("/atri", "/atri-ai"),
 
