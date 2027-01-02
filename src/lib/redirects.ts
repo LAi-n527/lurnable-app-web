@@ -17,6 +17,15 @@ export const redirectList: R[] = [
   // Guides live on my.lurnable.app, readable signed out (founder, 31 Dec 2026)
   r("/guides", "https://my.lurnable.app/guides"),
   r("/guides/:slug", "https://my.lurnable.app/guides/:slug"),
+  // Courses, universities, degree subjects & opportunities live on my.lurnable.app (founder, 2 Jan 2027).
+  // The old app had no working page at these addresses; its own detail pages (numeric ids) stay on Replit.
+  r("/courses", "https://my.lurnable.app/courses"),
+  r("/courses/search", "https://my.lurnable.app/courses/search"),
+  r("/universities", "https://my.lurnable.app/universities"),
+  r("/universities/:country(uk|us|india|canada|australia|germany|singapore|uae|ireland|netherlands|new-zealand|china|philippines|russia|georgia|kazakhstan|kyrgyzstan|uzbekistan|bangladesh)", "https://my.lurnable.app/universities/:country"),
+  r("/subjects", "https://my.lurnable.app/subjects"),
+  r("/subjects/:slug([a-z][a-z-]*)", "https://my.lurnable.app/subjects/:slug"),
+  r("/opportunities", "https://my.lurnable.app/opportunities"),
 
   // Meet Atri: one address
   r("/atri", "/atri-ai"),
